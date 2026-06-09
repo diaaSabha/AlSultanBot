@@ -1,0 +1,44 @@
+# Mega Step r40.0 — Install and Run
+
+```powershell
+python tools\audit_step_r40_0_read_only_private_design_rso_preflight.py
+python -m unittest tests.test_read_only_private_design_contract_regime_policy_rso_preflight_hardening -v
+python -u -m data.read_only_private_design_contract_regime_policy_rso_preflight_hardening --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected approval:
+
+```text
+r40_status=READ_ONLY_PRIVATE_DESIGN_CONTRACT_REGIME_POLICY_RSO_PREFLIGHT_HARDENING_COMPLETED
+r40_decision=READ_ONLY_PRIVATE_DESIGN_CONTRACT_REGIME_POLICY_RSO_PREFLIGHT_READY_FOR_OPERATOR_REVIEW_NO_RUNTIME_ACTIVATION
+version=0.45.7.38-r40.0
+source_r39_decision=READ_ONLY_PRIVATE_ARCHITECTURE_REGIME_RSO_PIPELINE_ORDER_AUDIT_READY_FOR_DESIGN_REVIEW_NO_RUNTIME_ACTIVATION
+source_r39_passed=True
+design_contract_fail_count=0
+regime_policy_review_count>=1
+failed_regime_policy_action_count>=1
+rso_preflight_rule_count>=9
+rso_preflight_rule_fail_count=0
+checkpoint_order_rule_count>=4
+checkpoint_order_rule_fail_count=0
+readiness_gate_fail_count=0
+architecture_review_only=True
+design_review_only=True
+read_only_private_runtime_activation_allowed=False
+real_credentials_loaded=False
+api_key_input_allowed=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+real_order_submitted=False
+live_trading_enabled=False
+r40_passed=True
+critical_gate_fail_count=0
+high_gate_fail_count=0
+next_operator_design_review_allowed=True
+next_private_runtime_activation_allowed=False
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

@@ -1,0 +1,43 @@
+# Step r13.32-r2 — Install and Run
+
+```powershell
+python tools\audit_step_r13_32_r2_warning_separated_rerun.py
+python -m unittest tests.test_exit_repair_lifecycle_shadow_warning_separated_rerun -v
+python -u -m research.exit_repair_lifecycle_shadow_warning_separated_rerun --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+exit_repair_lifecycle_shadow_warning_separated_rerun_status=EXIT_REPAIR_LIFECYCLE_SHADOW_WARNING_SEPARATED_RERUN_COMPLETED
+exit_repair_lifecycle_shadow_warning_separated_rerun_decision=EXIT_REPAIR_LIFECYCLE_SHADOW_WARNING_SEPARATED_RERUN_READY_FOR_CONTROLLED_PAPER_MODE_READINESS_REVIEW
+version=0.45.6.85-r13.32-r2
+target_candidate_id=COMBINED_BALANCED_BREATHING_ROOM
+warning_separated_record_count=120
+pass_evidence_count=84
+warning_evidence_count=36
+blocked_evidence_count=0
+pass_evidence_share_percent=70.0
+warning_evidence_share_percent=30.0
+blocked_evidence_share_percent=0.0
+false_improvement_count=36
+false_improvement_percent=30.0
+positive_delta_count=120
+positive_delta_share_percent=100.0
+repaired_shadow_total_net_pnl_usd=30.5265626
+shadow_delta_total_net_pnl_usd=36.756324
+evidence_classification_coverage_percent=100.0
+threshold_lowering_applied=False
+paper_close_order_created=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_controlled_paper_mode_readiness_review_allowed=True
+next_runtime_exit_logic_change_allowed=False
+next_paper_close_order_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

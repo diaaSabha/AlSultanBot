@@ -1,0 +1,9 @@
+
+python tools/audit_r60_6_position_manager_v2.py
+python -m unittest tests.test_position_manager_v2_r60_6
+python -u -m data.institutional_position_manager_r60_6 --overwrite --progress
+
+Get-Content memory\institutional_runner_v2\r60_6_position_manager_contract.json
+Get-Content memory\institutional_runner_v2\r60_6_position_manager_scenarios_latest.json
+Get-Content memory\institutional_runner_v2\r60_6_position_manager_scenarios_latest.csv
+Get-Content memory\institutional_runner_v2\r60_6_source_of_truth.json

@@ -1,0 +1,49 @@
+{
+  "active_modules": [
+    "core.canonical_contracts",
+    "core.governance",
+    "data.csv_loader",
+    "data.condition_labeler",
+    "monitoring.diagnostics"
+  ],
+  "research_only_modules": [
+    "strategy.condition_gates",
+    "strategy.trigger_contracts",
+    "exit.models",
+    "risk.research_risk",
+    "orchestrator.research_pipeline",
+    "research.context_expectancy_review",
+    "research.professional_labeling_architecture",
+    "research.professional_triple_barrier_labeler",
+    "research.contextual_trigger_filter_smoke",
+    "research.context_filter_calibration_threshold_sweep",
+    "research.walk_forward_prep_review",
+    "research.retained_context_walk_forward_validation",
+    "research.adaptive_market_intelligence_mega_step",
+    "research.adaptive_market_intelligence_report_reader",
+    "research.market_state_labeler_validation_diagnostics"
+  ],
+  "frozen_legacy_concepts": [
+    "legacy_scanner_score_only_runtime",
+    "legacy_regime_enums",
+    "legacy_fixed_exit_engine",
+    "legacy_ai_advisory_adapter"
+  ],
+  "forbidden_shortcuts": [
+    "primary_result_scaled_benchmark",
+    "fixture_marked_as_real_network_evidence",
+    "runtime_claim_without_bridge_contract"
+  ],
+  "research_only": [
+    "research/contextual_trigger_filter_smoke.py",
+    "research/context_expectancy_review.py",
+    "research/professional_labeling_architecture.py",
+    "research/professional_triple_barrier_labeler.py",
+    "research/context_filter_calibration_threshold_sweep.py",
+    "research/walk_forward_prep_review.py",
+    "research/retained_context_walk_forward_validation.py",
+    "research/adaptive_market_intelligence_mega_step.py",
+    "research/adaptive_market_intelligence_report_reader.py",
+    "research/market_state_labeler_validation_diagnostics.py"
+  ]
+}

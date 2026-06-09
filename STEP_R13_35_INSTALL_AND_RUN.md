@@ -1,0 +1,44 @@
+# Step r13.35 — Install and Run
+
+```powershell
+python tools\audit_step_r13_35_simulated_close_fill_dry_run.py
+python -m unittest tests.test_exit_repair_simulated_close_fill_dry_run_review_mega_pack -v
+python -u -m research.exit_repair_simulated_close_fill_dry_run_review_mega_pack --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+exit_repair_simulated_close_fill_dry_run_status=EXIT_REPAIR_SIMULATED_CLOSE_FILL_DRY_RUN_REVIEW_MEGA_PACK_COMPLETED
+exit_repair_simulated_close_fill_dry_run_decision=EXIT_REPAIR_SIMULATED_CLOSE_FILL_DRY_RUN_READY_FOR_LOCAL_PAPER_EXIT_SIMULATION_EVALUATION_REVIEW
+version=0.45.6.90-r13.35
+target_candidate_id=COMBINED_BALANCED_BREATHING_ROOM
+source_contract_decision=EXIT_REPAIR_LOCAL_PAPER_EXIT_SIMULATION_CONTRACT_READY_FOR_SIMULATED_CLOSE_FILL_DRY_RUN_REVIEW
+source_warning_rerun_decision=EXIT_REPAIR_LIFECYCLE_SHADOW_WARNING_SEPARATED_RERUN_READY_FOR_CONTROLLED_PAPER_MODE_READINESS_REVIEW
+source_warning_separated_record_count=120
+simulated_close_fill_count=120
+pass_evidence_simulated_fill_count=84
+warning_evidence_simulated_fill_count=36
+blocked_evidence_simulated_fill_count=0
+simulated_close_fill_total_net_pnl_usd>0
+simulated_close_fill_delta_total_usd>0
+simulated_fill_coverage_percent=100.0
+pnl_reconciliation_pass_percent=100.0
+risk_envelope_pass_percent=100.0
+no_order_audit_pass_percent=100.0
+paper_close_order_created=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_local_paper_exit_simulation_evaluation_review_allowed=True
+next_runtime_exit_logic_change_allowed=False
+next_paper_close_order_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

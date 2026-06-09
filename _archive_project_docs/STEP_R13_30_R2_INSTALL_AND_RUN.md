@@ -1,0 +1,48 @@
+# Step r13.30-r2-r2 — Install and Run
+
+```powershell
+python tools\audit_step_r13_30_r2_cost_aware_exit_repair.py
+python -m unittest tests.test_cost_aware_exit_profitability_repair_attribution -v
+python -u -m research.cost_aware_exit_profitability_repair_attribution --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+cost_aware_exit_profitability_repair_attribution_status=COST_AWARE_EXIT_PROFITABILITY_REPAIR_ATTRIBUTION_COMPLETED
+cost_aware_exit_profitability_repair_attribution_decision=COST_AWARE_EXIT_PROFITABILITY_REPAIR_ATTRIBUTION_READY_FOR_EXIT_LOGIC_REPAIR_CANDIDATE_SIMULATION
+source_paper_exit_decision_count>0
+attributed_exit_count>0
+attribution_coverage_percent=100.0
+repair_candidate_count>0
+gross_pnl_usd=<printed>
+total_fee_usd=<printed>
+total_slippage_cost_usd=<printed>
+total_cost_drag_usd=<printed>
+net_realized_pnl_usd=<printed>
+profit_factor=<printed>
+cost_drag_to_gross_profit_percent=<printed>
+fees_exceed_gross_profit=<printed>
+expectancy_after_costs_positive=<printed>
+primary_failure_mode=<printed>
+winner_breathing_room_attribution_created=True
+mandatory_breathing_room_candidates_applied=True
+time_decay_relaxation_candidate_created=True
+atr_based_trailing_expansion_candidate_created=True
+hold_veto_noise_filter_candidate_created=True
+exit_cost_attribution_records_created=True
+exit_cost_bucket_attribution_created=True
+exit_profitability_repair_candidates_created=True
+paper_close_order_created=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_exit_logic_repair_candidate_simulation_allowed=True
+next_robustness_monte_carlo_walk_forward_review_allowed=False
+next_paper_close_order_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

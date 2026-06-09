@@ -1,0 +1,12 @@
+﻿R58.1-r6 MANUAL REGIME GATE PROOF ONLY
+
+Purpose:
+- Proved EXTREME_BULL manual regime blocks SHORT.
+- Proved FUNDING_UNWIND_SHORT is rejected.
+- Proved legacy observation loop works.
+- Proved no private/signed/order/live trading.
+
+Not approved as final profitability proof.
+Not dynamic regime.
+Not adaptive market brain.
+Next: r59.0 Institutional Dynamic Regime System + Adaptive Edge Router.

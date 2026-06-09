@@ -1,0 +1,2 @@
+context_family,candidate_count,passed_candidate_count,best_candidate_params_json,best_event_count,best_expectancy_usd,best_profit_factor,best_positive_label_share_percent,decision
+BREAKOUT_VOLUME_CONFIRMATION,2,2,"{""breakout_min_volume_ratio"": 1.25, ""require_breakout"": true}",80,1.0,80000000000000.0,100.0,KEEP_BEST_CALIBRATED_THRESHOLD

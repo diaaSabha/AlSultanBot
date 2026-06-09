@@ -1,0 +1,40 @@
+# Mega Step r32.0 r3 — Install and Run
+
+```powershell
+python tools\audit_step_r32_0_r3_source_commit_review.py
+python -m unittest tests.test_calibrated_repair_candidate_source_commit_review -v
+python -u -m data.calibrated_repair_candidate_source_commit_review --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+source_commit_status=CALIBRATED_REPAIR_CANDIDATE_SOURCE_COMMIT_REVIEW_COMPLETED
+source_commit_decision=CALIBRATED_REPAIR_CANDIDATE_SOURCE_COMMIT_READY_FOR_DEFAULT_PAPER_POLICY_REVIEW_NO_ACTIVATION
+version=0.45.7.30-r32.0-r3
+source_r32_r2_r1_decision=REPAIR_CANDIDATE_BOUNDARY_CALIBRATION_READY_FOR_SOURCE_COMMIT_REVIEW_NO_ACTIVATION
+source_r32_r2_r1_candidate_id=R32R2R1-CAL-0003
+source_r32_r2_r1_network_used=True
+source_r32_r2_r1_public_data_source=BINANCE_PUBLIC_KLINES
+committed_candidate_id=R32R2R1-CAL-0003
+committed_candidate_profile=STRICT_BOUNDARY_COOLING
+committed_candidate_scope=SOURCE_COMMIT_REVIEW_ONLY
+committed_candidate_activation_scope=NO_ACTIVATION
+calibrated_candidate_source_committed=True
+calibrated_candidate_activation_allowed=False
+calibrated_candidate_default_policy_activation=False
+default_policy_change_applied=False
+runtime_policy_change_applied=False
+source_commit_review_passed=True
+critical_gate_fail_count=0
+high_gate_fail_count=0
+next_default_paper_policy_review_allowed=True
+next_policy_activation_allowed=False
+next_real_credential_allowed=False
+next_private_endpoint_execution_allowed=False
+next_order_endpoint_activation_allowed=False
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

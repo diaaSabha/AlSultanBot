@@ -1,0 +1,37 @@
+AlSultanBot r58.1-r5 — Operations Cycle Inspector / Read-Only Runtime Forensics
+
+Run from project root:
+cd C:\Users\Razer\Desktop\AlSultanBot_CleanFull_Rebuild_v0_45_4_2
+
+1) Audit:
+python tools/audit_r58_1_r5_operations_cycle_inspector.py
+
+2) Targeted unittest:
+python -m unittest tests.test_operations_cycle_inspector_r58_1_r5
+
+3) Inspect latest 20 cycles while r58.1-r4 is running:
+python -u -m data.operations_cycle_inspector_r58_1_r5 --overwrite --progress --write-html --last-cycles 20
+
+4) Open inspector HTML:
+Start-Process memory\auto_edge_discovery_engine_r56\r58_1_r5_operations_cycle_inspector\operations_inspection_dashboard.html
+
+5) Inspect a specific cycle range:
+python -u -m data.operations_cycle_inspector_r58_1_r5 --overwrite --progress --write-html --from-cycle 100 --to-cycle 140
+
+6) Save a named snapshot, for example after 60 cycles:
+python -u -m data.operations_cycle_inspector_r58_1_r5 --progress --write-html --from-cycle 1 --to-cycle 60 --snapshot-label cycles_1_to_60
+
+Open named snapshot:
+Start-Process memory\auto_edge_discovery_engine_r56\r58_1_r5_operations_cycle_inspector\snapshots\cycles_1_to_60\operations_inspection_dashboard.html
+
+7) Watch mode: refresh inspection every 60 seconds in a second PowerShell window:
+python -u -m data.operations_cycle_inspector_r58_1_r5 --overwrite --progress --write-html --last-cycles 30 --watch --interval-seconds 60
+
+This inspector is read-only:
+- No network
+- No runner logic changes
+- No private endpoints
+- No signed requests
+- No order endpoints
+- No real orders
+- No live trading

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>AlSultanBot r18.5 Professional Dashboard</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#020912;--panel:#061523;--panel2:#081c2d;--line:#0d3a52;--cyan:#07d9ff;--cyan2:#0b8dff;--green:#30e982;--red:#ff5268;--yellow:#ffd166;--text:#dff7ff;--muted:#8ea9bb}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 86% 4%,#0b3757 0,#06111c 28%,#02060c 72%);color:var(--text);font-family:Segoe UI,Roboto,Arial,sans-serif;overflow-x:hidden}
+.shell{display:grid;grid-template-columns:188px minmax(860px,1fr) 345px;min-height:100vh}
+.sidebar{background:#030b13cc;border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;color:var(--cyan);font-weight:900;font-size:22px;margin-bottom:28px} .logo-mark{width:34px;height:34px;border:1px solid var(--cyan);border-radius:12px;display:grid;place-items:center;box-shadow:0 0 28px #07d9ff66}
+.nav a{display:flex;gap:11px;align-items:center;padding:13px 12px;border-radius:11px;text-decoration:none;color:var(--text);margin:7px 0;border:1px solid transparent} .nav a.active,.nav a:hover{background:linear-gradient(90deg,#083351,#071827);border-color:#0e8dbb;box-shadow:inset 0 0 24px #07d9ff17}
+.main{padding:18px} .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px} h1,h2,h3,p{margin:0} h1{font-size:27px} h2{font-size:15px;margin-bottom:12px} .muted{color:var(--muted);font-size:12px} .cyan{color:var(--cyan)} .good{color:var(--green)} .bad{color:var(--red)} .warn{color:var(--yellow)} .info{color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px} .card{background:linear-gradient(180deg,rgba(8,28,45,.94),rgba(4,14,24,.96));border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 12px 34px #0008, inset 0 0 28px #07d9ff08} .span3{grid-column:span 3} .span4{grid-column:span 4} .span5{grid-column:span 5} .span6{grid-column:span 6} .span7{grid-column:span 7} .span8{grid-column:span 8} .span12{grid-column:span 12}
+.bot-core{display:grid;grid-template-columns:160px 1fr;gap:18px;align-items:center} .radar{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;border:1px solid #0dd6ff;background:radial-gradient(circle,#0ca8d15a,#04111c 60%);box-shadow:0 0 48px #07d9ff69;position:relative;font-size:50px} .radar:before,.radar:after{content:"";position:absolute;border:1px solid #0dd6ff55;border-radius:50%} .radar:before{inset:24px} .radar:after{inset:48px}
+.mode-row{display:flex;gap:8px;margin:10px 0} .mode{padding:10px 34px;border-radius:9px;border:1px solid var(--line);background:#071827;font-weight:800} .mode.active{border-color:var(--cyan);background:#063754;color:#fff} .mode.locked{border-color:#7b2534;background:#2a1018;color:#ff9bac}
+.btns{display:grid;grid-template-columns:repeat(2,1fr);gap:8px} .btn{border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--text);font-weight:800;background:#0a1d2c;cursor:pointer} .btn.safe{background:linear-gradient(180deg,#0b78aa,#064966);border-color:#0bd1ff} .btn.locked{background:#241018;color:#ff9bac;border-color:#80293a;cursor:not-allowed}
+.metric{font-size:25px;font-weight:900} .submetric{font-size:12px;color:var(--muted);margin-top:6px} .chart{height:230px;width:100%;background:linear-gradient(180deg,#06192a,#03111c);border:1px solid #0a3248;border-radius:14px;padding:8px} .wallet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px} .wallet-card{background:#061523;border:1px solid #0e3249;border-radius:14px;padding:12px} .wallet-title{font-size:22px;font-weight:900;margin:5px 0 10px} .wallet-row{display:flex;justify-content:space-between;margin:7px 0} .bar{height:8px;border-radius:999px;background:#0b2839;overflow:hidden;margin-top:8px} .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green))}
+table{width:100%;border-collapse:collapse;font-size:12px} td,th{border-bottom:1px solid #0c2e42;padding:9px 7px;text-align:left} th{color:#9eb7c6;font-weight:700} .pill{padding:3px 8px;border:1px solid #245;border-radius:999px;font-size:11px} .pill.good{border-color:#18a864;background:#06341f} .pill.warn{border-color:#9d7200;background:#332704} .pill.info{border-color:#078aad;background:#062536}
+.side{background:#020912cc;border-left:1px solid var(--line);padding:18px} .brand-panel{min-height:330px;text-align:center;border:1px solid var(--line);border-radius:18px;background:radial-gradient(circle at top,#0b4164aa,#06111c 64%);padding:28px 18px;position:sticky;top:18px} .emblem{font-size:58px;text-shadow:0 0 35px #07d9ff;margin-bottom:12px} .tag-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px} .health-row,.lock-row{display:flex;justify-content:space-between;border-bottom:1px solid #0c2e42;padding:8px 0;font-size:13px} .mini-logo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px} .mini-logo{height:72px;border:1px solid #0e8dbb;border-radius:14px;display:grid;place-items:center;font-size:30px;background:#061827;box-shadow:0 0 24px #07d9ff18}
+@media(max-width:1200px){.shell{grid-template-columns:1fr}.sidebar,.side{position:relative;height:auto;border:0}.grid{grid-template-columns:repeat(6,1fr)}.span3,.span4,.span5,.span6,.span7,.span8,.span12{grid-column:span 6}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar"><div class="logo"><div class="logo-mark">♛</div><div>AlSultanBot<br><span class="muted">v18.5 UI Polish</span></div></div><nav class="nav"><a class="active" href="#dash">▦ Dashboard</a><a href="#markets">⌁ Markets</a><a href="#wallets">◈ Wallets</a><a href="#marks">◎ Mark PnL</a><a href="#trades">▤ Paper Trades</a><a href="#governance">🛡 Governance</a><a href="#settings">⚙ Settings</a></nav><p class="muted" style="position:absolute;bottom:18px">● System Healthy · Read Only</p></aside>
+<main class="main" id="dash">
+<div class="top"><div><h1>Professional Stream Runtime Dashboard</h1><p class="muted">Candidate: COMBINED_BALANCED_BREATHING_ROOM · Public Stream Cache · Paper Wallet Only</p></div><div class="muted">Mode: <span class="cyan">PAPER / READ ONLY</span><br>Generated: 2026-05-31T11:34:26.219043+00:00</div></div>
+<section class="grid">
+<div class="card span5"><h2>Bot Status</h2><div class="bot-core"><div class="radar">🤖</div><div><h1 class="good">MONITORING</h1><p class="muted">Live public data display · Stream cache active · Execution locked</p><div class="mode-row"><span class="mode active">PAPER</span><span class="mode locked">LIVE LOCKED</span></div><div class="btns"><button class="btn safe" data-route="/api/ui-data">Refresh View</button><button class="btn safe" data-route="/api/stream-health">Stream Health</button><button class="btn safe" data-route="/api/stream-cache">Stream Cache</button><button class="btn safe" data-route="/api/mark-updates">Mark Updates</button><button class="btn safe" data-route="#governance">Open Governance</button><button class="btn safe" data-route="/api/export-index">Export View Index</button><button class="btn safe" data-route="#paper-mode">PAPER Mode</button><button class="btn locked" disabled title="Locked.">🔒 LIVE Mode</button><button class="btn locked" disabled title="Locked.">🔒 Start Live Trading</button><button class="btn locked" disabled title="Locked.">🔒 Submit Order</button><button class="btn locked" disabled title="Locked.">🔒 Close Position</button><button class="btn locked" disabled title="Locked.">🔒 API Key Input</button></div></div></div></div>
+<div class="card span3"><h2>Stream Health</h2><div class="metric good">100.0%</div><p class="submetric">heartbeat / reconnect / fallback / stale detector</p><div class="health-row">
+            <span>heartbeat</span>
+            <b class="good">OK</b>
+        </div><div class="health-row">
+            <span>reconnect_policy</span>
+            <b class="good">READY</b>
+        </div><div class="health-row">
+            <span>stale_stream_detector</span>
+            <b class="good">READY</b>
+        </div><div class="health-row">
+            <span>rest_refresh_fallback</span>
+            <b class="good">OK</b>
+        </div><div class="health-row">
+            <span>paper_wallet_mark_price_update</span>
+            <b class="good">READY</b>
+        </div></div>
+<div class="card span2"><h2>Stream Events</h2><div class="metric">5</div><p class="submetric">cache rows</p><br><h2>REST Fallback</h2><div class="metric good">0 fail</div><p class="submetric">0 requests</p></div>
+<div class="card span2"><h2>Mark PnL</h2><div class="metric good">$1,172.44</div><p class="submetric">stream mark update only</p><br><h2>Orders</h2><div class="metric bad">LOCKED</div><p class="submetric">no external submit</p></div>
+<div class="card span7"><h2>Performance / Mark Price Sparkline</h2><svg class="chart" viewBox="0 0 980 230"><polygon points="0,220 0.0,174.8 140.0,155.6 280.0,173.2 420.0,157.1 560.0,201.0 700.0,9.0 840.0,184.4 980.0,24.1 980,220" fill="#07d9ff22"></polygon><polyline points="0.0,174.8 140.0,155.6 280.0,173.2 420.0,157.1 560.0,201.0 700.0,9.0 840.0,184.4 980.0,24.1" fill="none" stroke="#07d9ff" stroke-width="3"></polyline></svg></div>
+<div class="card span5" id="wallets"><h2>Virtual Wallets</h2><div class="wallet-grid"><div class="wallet-card">
+            <div class="muted">Virtual Wallet</div>
+            <div class="wallet-title">$1,000.00</div>
+            <div class="wallet-row"><span>Equity</span><b>$999.79</b></div>
+            <div class="wallet-row"><span>Used</span><b>$250.00</b></div>
+            <div class="bar"><span style="width:25.0%"></span></div>
+        </div><div class="wallet-card">
+            <div class="muted">Virtual Wallet</div>
+            <div class="wallet-title">$10,000.00</div>
+            <div class="wallet-row"><span>Equity</span><b>$9,997.90</b></div>
+            <div class="wallet-row"><span>Used</span><b>$2,500.00</b></div>
+            <div class="bar"><span style="width:25.0%"></span></div>
+        </div></div></div>
+<div class="card span6" id="markets"><h2>Top Markets / Stream Cache</h2><table><thead><tr><th>Symbol</th><th>Source</th><th>Last Price</th><th>Heartbeat</th><th>Fallback</th></tr></thead><tbody><tr>
+            <td>BTCUSDT</td>
+            <td>fixture_stream_event</td>
+            <td>68,000.00</td>
+            <td><span class="pill good">True</span></td>
+            <td><span class="pill info">False</span></td>
+        </tr><tr>
+            <td>ETHUSDT</td>
+            <td>fixture_stream_event</td>
+            <td>3,500.00</td>
+            <td><span class="pill good">True</span></td>
+            <td><span class="pill info">False</span></td>
+        </tr><tr>
+            <td>SOLUSDT</td>
+            <td>fixture_stream_event</td>
+            <td>160</td>
+            <td><span class="pill good">True</span></td>
+            <td><span class="pill info">False</span></td>
+        </tr><tr>
+            <td>BNBUSDT</td>
+            <td>fixture_stream_event</td>
+            <td>590</td>
+            <td><span class="pill good">True</span></td>
+            <td><span class="pill info">False</span></td>
+        </tr><tr>
+            <td>ADAUSDT</td>
+            <td>fixture_stream_event</td>
+            <td>0.48</td>
+            <td><span class="pill good">True</span></td>
+            <td><span class="pill info">False</span></td>
+        </tr></tbody></table></div>
+<div class="card span6" id="marks"><h2>Paper Wallet Mark Price Updates</h2><table><thead><tr><th>Wallet</th><th>Symbol</th><th>Entry</th><th>Mark</th><th>Stream PnL</th><th>Status</th></tr></thead><tbody><tr><td>R18-0-WALLET-001000</td><td>BNBUSDT</td><td>723.29</td><td>590</td><td class="bad">$-11.52</td><td><span class="pill good">Paper</span></td></tr><tr><td>R18-0-WALLET-001000</td><td>ADAUSDT</td><td>0.2362</td><td>0.48</td><td class="good">$64.51</td><td><span class="pill good">Paper</span></td></tr><tr><td>R18-0-WALLET-001000</td><td>BTCUSDT</td><td>73,822.00</td><td>68,000.00</td><td class="bad">$-4.93</td><td><span class="pill good">Paper</span></td></tr><tr><td>R18-0-WALLET-001000</td><td>SOLUSDT</td><td>82.63</td><td>160</td><td class="good">$58.52</td><td><span class="pill good">Paper</span></td></tr><tr><td>R18-0-WALLET-010000</td><td>BNBUSDT</td><td>723.29</td><td>590</td><td class="bad">$-115.18</td><td><span class="pill good">Paper</span></td></tr><tr><td>R18-0-WALLET-010000</td><td>ADAUSDT</td><td>0.2362</td><td>0.48</td><td class="good">$645.11</td><td><span class="pill good">Paper</span></td></tr><tr><td>R18-0-WALLET-010000</td><td>BTCUSDT</td><td>73,822.00</td><td>68,000.00</td><td class="bad">$-49.29</td><td><span class="pill good">Paper</span></td></tr><tr><td>R18-0-WALLET-010000</td><td>SOLUSDT</td><td>82.63</td><td>160</td><td class="good">$585.21</td><td><span class="pill good">Paper</span></td></tr></tbody></table></div>
+<div class="card span8" id="trades"><h2>Recent Paper Trades</h2><table><thead><tr><th>Wallet</th><th>Symbol</th><th>Side</th><th>Notional</th><th>Unrealized</th><th>Status</th></tr></thead><tbody><tr><td>R18-0-WALLET-001000</td><td>BNBUSDT</td><td>BUY_PAPER</td><td>$62.50</td><td>$0.01</td><td><span class="pill good">Closed/Paper</span></td></tr><tr><td>R18-0-WALLET-001000</td><td>ADAUSDT</td><td>BUY_PAPER</td><td>$62.50</td><td>$0.01</td><td><span class="pill good">Closed/Paper</span></td></tr><tr><td>R18-0-WALLET-001000</td><td>BTCUSDT</td><td>BUY_PAPER</td><td>$62.50</td><td>$0.01</td><td><span class="pill good">Closed/Paper</span></td></tr><tr><td>R18-0-WALLET-001000</td><td>SOLUSDT</td><td>BUY_PAPER</td><td>$62.50</td><td>$0.01</td><td><span class="pill good">Closed/Paper</span></td></tr><tr><td>R18-0-WALLET-010000</td><td>BNBUSDT</td><td>BUY_PAPER</td><td>$625.00</td><td>$0.12</td><td><span class="pill good">Closed/Paper</span></td></tr><tr><td>R18-0-WALLET-010000</td><td>ADAUSDT</td><td>BUY_PAPER</td><td>$625.00</td><td>$0.12</td><td><span class="pill good">Closed/Paper</span></td></tr><tr><td>R18-0-WALLET-010000</td><td>BTCUSDT</td><td>BUY_PAPER</td><td>$625.00</td><td>$0.08</td><td><span class="pill good">Closed/Paper</span></td></tr></tbody></table></div>
+<div class="card span4" id="governance"><h2>Governance Locks</h2><div class="lock-row"><span>api_key_input_allowed</span><b class="good">False</b></div><div class="lock-row"><span>private_endpoint_used</span><b class="good">False</b></div><div class="lock-row"><span>signed_request_used</span><b class="good">False</b></div><div class="lock-row"><span>order_endpoint_used</span><b class="good">False</b></div><div class="lock-row"><span>external_submit_allowed</span><b class="good">False</b></div><div class="lock-row"><span>real_order_request_created</span><b class="good">False</b></div><div class="lock-row"><span>real_order_submitted</span><b class="good">False</b></div><div class="lock-row"><span>live_trading_enabled</span><b class="good">False</b></div></div>
+</section>
+</main>
+<aside class="side"><div class="brand-panel"><div class="emblem">♛</div><h1>AlSultanBot</h1><p class="cyan">AI-Powered Trading Companion</p><div class="tag-row"><span class="pill good">Stream Cache</span><span class="pill good">REST Fallback</span><span class="pill good">Read Only</span><span class="pill warn">Orders Locked</span></div><div class="mini-logo-grid"><div class="mini-logo">▴</div><div class="mini-logo">🦅</div><div class="mini-logo">♛</div></div><p class="muted" style="margin-top:22px">Intelligent. Disciplined. Paper-Only.</p><p class="muted">No API Key · No Private Routes · No Real Orders</p></div></aside>
+</div>
+<script>
+document.querySelectorAll('.btn.safe').forEach(btn=>btn.addEventListener('click',()=>{const route=btn.dataset.route;if(route==='/api/ui-data'){location.reload();return;}if(route&&route.startsWith('#')){document.querySelector(route)?.scrollIntoView({behavior:'smooth'});return;}if(route){window.open(route,'_blank');}}));
+</script>
+</body></html>

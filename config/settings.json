@@ -1,0 +1,279 @@
+{
+  "project": {
+    "name": "AlSultanBot CleanFull Market State Labeler Validation + State Transition Diagnostics",
+    "version": "0.45.4.2",
+    "step": "45.4.2-market-state-labeler-validation-state-transition-diagnostics",
+    "mode": "CLEANFULL_MARKET_STATE_LABELER_VALIDATION_NO_RUNTIME",
+    "approved_baseline_reference": "CleanFull v0.45.4.1 Adaptive Market Intelligence Report Reader + Decision Explainability Review / No Runtime"
+  },
+  "governance": {
+    "design_only": true,
+    "research_diagnostic_only": true,
+    "runtime_enabled": false,
+    "network_used": false,
+    "public_network_requests_executed": false,
+    "api_key_required": false,
+    "api_key_input_allowed": false,
+    "private_endpoints_allowed": false,
+    "signed_requests_allowed": false,
+    "account_route_allowed": false,
+    "execution_route_allowed": false,
+    "withdrawal_route_allowed": false,
+    "real_order_request_created": false,
+    "real_order_submitted": false,
+    "paper_order_request_created": false,
+    "paper_order_fill_created": false,
+    "live_trading_enabled": false,
+    "ml_introduced": false,
+    "ev_introduced": false,
+    "kelly_introduced": false,
+    "leverage_execution_introduced": false,
+    "strategy_router_activated": false,
+    "orchestrator_bridge_created": false,
+    "risk_engine_final_authority": true
+  },
+  "canonical": {
+    "conditions": [
+      "CONFIRMED_RANGE",
+      "TREND_CONTINUATION",
+      "BREAKOUT_BUILDUP",
+      "CHAOS_OR_UNCLEAR"
+    ],
+    "fee_round_trip_bps": 20.0,
+    "allowed_timeframes": [
+      "5m",
+      "15m",
+      "1h"
+    ],
+    "allowed_symbols": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "BNBUSDT",
+      "SOLUSDT",
+      "XRPUSDT",
+      "ADAUSDT",
+      "DOGEUSDT",
+      "LINKUSDT",
+      "AVAXUSDT"
+    ]
+  },
+  "data": {
+    "historical_matrix_directory": "data/binance/historical/step45_1_r2_3year_expansion",
+    "fixture_data_cannot_unlock_real_data_review": true
+  },
+  "condition_labeler": {
+    "lookback_days_smoke": 360,
+    "window_bars": {
+      "1h": 168,
+      "15m": 192,
+      "5m": 288
+    },
+    "step_bars": {
+      "1h": 24,
+      "15m": 48,
+      "5m": 96
+    },
+    "priority_order": [
+      "CHAOS_OR_UNCLEAR",
+      "BREAKOUT_BUILDUP",
+      "TREND_CONTINUATION",
+      "CONFIRMED_RANGE"
+    ],
+    "breakout": {
+      "min_boundary_pressure": 0.85,
+      "min_volume_ratio": 1.2,
+      "max_range_width_percent": 8.0
+    },
+    "range": {
+      "max_directional_efficiency": 0.35,
+      "min_boundary_touch_count": 2,
+      "max_range_width_percent": 8.0,
+      "max_trend_slope_abs_percent": 3.5
+    },
+    "trend": {
+      "min_directional_efficiency": 0.45,
+      "min_trend_slope_abs_percent": 2.0
+    },
+    "chaos": {
+      "min_atr_ratio": 2.0,
+      "min_wick_noise_ratio": 0.65,
+      "min_flip_count": 12
+    }
+  },
+  "professional_labeling_architecture": {
+    "architecture_only": true,
+    "runtime_created": false,
+    "primary_purpose": "define professional event labeling and evaluation contracts before any trigger or strategy runtime",
+    "required_components": [
+      "triple_barrier_event_labeling_policy",
+      "contextual_trigger_filter_policy",
+      "cross_sectional_ranking_policy",
+      "cost_hurdle_rate_policy",
+      "expectancy_evaluation_policy",
+      "granular_symbol_timeframe_variant_reporting_policy",
+      "measurement_integrity_policy"
+    ],
+    "triple_barrier": {
+      "upper_barrier_source": "ATR_ADAPTIVE_TAKE_PROFIT",
+      "lower_barrier_source": "ATR_ADAPTIVE_STOP_LOSS",
+      "vertical_barrier_source": "MAX_HOLDING_BARS",
+      "entry_price_policy": "NEXT_BAR_OPEN_AFTER_SIGNAL_CLOSE",
+      "first_touch_policy": "FIRST_BARRIER_TOUCH_WINS",
+      "entry_bar_intrabar_policy": "START_BARRIER_CHECK_AFTER_ENTRY_BAR_OPEN_WITH_CONSERVATIVE_AMBIGUITY_FLAG",
+      "ambiguous_touch_policy": "CONSERVATIVE_STOP_FIRST_OR_FLAG_FOR_REVIEW"
+    },
+    "contextual_filters": {
+      "wick_rejection_requires": [
+        "liquidity_sweep_or_statistical_deviation",
+        "session_or_volume_context"
+      ],
+      "breakout_requires": [
+        "range_compression_or_structure_break",
+        "volume_confirmation",
+        "optional_retest_confirmation"
+      ],
+      "compression_requires": [
+        "bollinger_or_atr_compression",
+        "post_compression_expansion_confirmation"
+      ],
+      "range_mean_reversion_requires": [
+        "confirmed_range",
+        "no_breakout_pressure",
+        "separated_boundary_touches"
+      ]
+    },
+    "cross_sectional_ranking": {
+      "enabled_as_contract": true,
+      "ranking_metric": "timestamp_aligned_return_z_score",
+      "minimum_symbols_per_timestamp": 5,
+      "top_strength_threshold_z": 2.0
+    },
+    "hurdle_rate": {
+      "round_trip_cost_bps": 20.0,
+      "minimum_extra_edge_bps": 5.0,
+      "label_positive_only_if_net_after_hurdle_positive": true,
+      "sub_hurdle_positive_gross_trade_is_failure": true
+    },
+    "evaluation": {
+      "minimum_sample_size_per_month": 30,
+      "disqualify_zero_trade_variants": true,
+      "primary_metric": "expectancy_over_drawdown",
+      "required_reporting_granularity": "symbol_x_timeframe_x_variant",
+      "do_not_use_total_net_pnl_as_only_selector": true
+    },
+    "measurement_integrity": {
+      "non_overlapping_validation_preferred": true,
+      "all_window_denominator_required": true,
+      "fixture_data_cannot_unlock_real_data_review": true,
+      "primary_result_scaled_benchmark_disallowed": true
+    }
+  },
+  "professional_triple_barrier_labeler_smoke": {
+    "enabled": false,
+    "smoke_only": true,
+    "no_strategy_runtime": true,
+    "source_data_directory": "data/binance/historical/step45_1_r2_3year_expansion",
+    "csv_filename_template": "real_binance_public_historical_klines_3y_{symbol}_{timeframe}.csv",
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "BNBUSDT",
+      "SOLUSDT",
+      "XRPUSDT",
+      "ADAUSDT",
+      "DOGEUSDT",
+      "LINKUSDT",
+      "AVAXUSDT"
+    ],
+    "timeframes": [
+      "5m",
+      "15m",
+      "1h"
+    ],
+    "smoke_lookback_days": 360,
+    "full_lookback_days": 1095,
+    "atr_period": 14,
+    "event_step_bars_by_timeframe": {
+      "5m": 288,
+      "15m": 96,
+      "1h": 24
+    },
+    "max_events_per_cell_smoke": 500,
+    "max_events_per_cell_full": 0,
+    "directions": [
+      "LONG",
+      "SHORT"
+    ],
+    "horizon_bars_by_timeframe": {
+      "5m": 36,
+      "15m": 24,
+      "1h": 12
+    },
+    "tp_atr_multiplier": 2.0,
+    "sl_atr_multiplier": 1.0,
+    "round_trip_cost_bps": 20.0,
+    "minimum_extra_edge_bps": 5.0,
+    "required_net_bps": 25.0,
+    "entry_price_policy": "NEXT_BAR_OPEN_AFTER_SIGNAL_CLOSE",
+    "ambiguous_touch_policy": "CONSERVATIVE_STOP_FIRST_AND_FLAG_FOR_REVIEW",
+    "output_directory": "memory/professional_triple_barrier_labeler_smoke/LOCAL-CLEANFULL-4534-PROFESSIONAL-TB-LABELER"
+  },
+  "contextual_trigger_filter": {
+    "source_event_labels_path": "memory/professional_triple_barrier_labeler_smoke/LOCAL-CLEANFULL-4534-PROFESSIONAL-TB-LABELER/professional_triple_barrier_event_labels.csv",
+    "output_directory": "memory/contextual_trigger_filter_smoke",
+    "run_id": "LOCAL-CLEANFULL-4535-CONTEXTUAL-TRIGGER-FILTER",
+    "no_strategy_runtime": true,
+    "no_backtest_engine": true,
+    "uses_existing_professional_event_labels": true,
+    "context_filters": [
+      "wick_liquidity_sweep",
+      "breakout_volume_confirmation",
+      "compression_breakout_setup",
+      "cross_sectional_top_gainer",
+      "range_mean_reversion_context"
+    ]
+  },
+  "context_expectancy_review": {
+    "source_filtered_events_path": "memory/contextual_trigger_filter_smoke/LOCAL-CLEANFULL-4535-CONTEXTUAL-TRIGGER-FILTER/contextual_trigger_filtered_events.csv",
+    "source_context_report_path": "memory/contextual_trigger_filter_smoke/LOCAL-CLEANFULL-4535-CONTEXTUAL-TRIGGER-FILTER/contextual_trigger_filter_report.json",
+    "output_directory": "memory/context_expectancy_review/LOCAL-CLEANFULL-4539-CONTEXT-EXPECTANCY-REVIEW",
+    "no_strategy_runtime": true,
+    "no_backtest_engine": true,
+    "uses_existing_contextual_filtered_events": true,
+    "primary_metric": "expectancy_over_drawdown",
+    "granularity": "accepted_vs_rejected_and_context_family_symbol_timeframe"
+  },
+  "context_filter_calibration_threshold_sweep": {
+    "uses_existing_contextual_filtered_events": true,
+    "uses_context_expectancy_review_findings": true,
+    "primary_metric": "expectancy_over_drawdown",
+    "threshold_sweep_only": true,
+    "strategy_runtime_created": false,
+    "walk_forward_allowed_by_default": false,
+    "next_heavy_backtest_required_now": false,
+    "round_trip_cost_bps": 20.0,
+    "required_net_bps": 25.0,
+    "candidate_families": [
+      "WICK_LIQUIDITY_SWEEP",
+      "BREAKOUT_VOLUME_CONFIRMATION",
+      "COMPRESSION_BREAKOUT_SETUP",
+      "CROSS_SECTIONAL_TOP_GAINER",
+      "RANGE_MEAN_REVERSION_CONTEXT"
+    ]
+  },
+  "walk_forward_prep_review": {
+    "uses_existing_calibration_outputs": true,
+    "no_heavy_backtest": true,
+    "no_strategy_runtime": true,
+    "primary_purpose": "validate calibration output integrity before non-overlapping walk-forward",
+    "source_calibration_directory": "memory/context_filter_calibration_threshold_sweep/LOCAL-CLEANFULL-4537-CONTEXT-FILTER-CALIBRATION",
+    "minimum_retained_event_count": 250,
+    "minimum_symbol_count": 2,
+    "minimum_timeframe_count": 1,
+    "maximum_single_symbol_share_percent": 75.0,
+    "maximum_single_timeframe_share_percent": 85.0,
+    "maximum_single_symbol_timeframe_share_percent": 70.0,
+    "required_retained_family_count": 1,
+    "expected_retained_family": "BREAKOUT_VOLUME_CONFIRMATION"
+  }
+}

@@ -1,0 +1,40 @@
+# Mega Step r20.0 — Install and Run
+
+```powershell
+python tools\audit_step_r20_0_paper_position_runtime_exit.py
+python -m unittest tests.test_paper_position_runtime_monitor_dynamic_exit_close_simulation_mega_pack -v
+python -u -m data.paper_position_runtime_monitor_dynamic_exit_close_simulation_mega_pack --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+paper_position_runtime_exit_status=PAPER_POSITION_RUNTIME_MONITOR_DYNAMIC_EXIT_CLOSE_SIMULATION_MEGA_PACK_COMPLETED
+paper_position_runtime_exit_decision=PAPER_POSITION_RUNTIME_EXIT_CLOSE_SIMULATION_READY_FOR_FULL_PAPER_TRADING_RUNTIME_OBSERVATION_REVIEW
+version=0.45.7.16-r20.0
+source_r19_decision=PAPER_SIGNAL_QUALITY_POSITION_LIFECYCLE_ENTRY_READY_FOR_POSITION_RUNTIME_EXIT_MEGA_PACK_REVIEW
+source_open_paper_position_count>=1
+position_runtime_mark_count=source_open_paper_position_count
+dynamic_exit_decision_count=source_open_paper_position_count
+simulated_close_fill_count>=1
+wallet_pnl_update_count>=1
+exit_attribution_count>=1
+close_order_request_count=0
+close_real_order_submitted_count=0
+exit_external_submit_count=0
+paper_position_runtime_exit_passed=True
+api_key_required=False
+api_key_input_allowed=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+external_submit_allowed=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+next_full_paper_trading_runtime_observation_mega_pack_allowed=True
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

@@ -1,0 +1,20 @@
+CleanFull v0.45.6.11-r9-r11 Replay Instructions
+RSO Official Review Checkpoint + Artifact Freeze
+Real Data Only / Virtual Trader Only / No Real Money Execution
+
+Run from project root after extracting the patch:
+
+1) Validate the checkpoint package:
+   python tools\audit_rso_official_review_checkpoint.py
+   python -m unittest tests.test_rso_official_review_checkpoint_static
+
+2) Re-run the source RSO step if needed:
+   python -u -m research.rule_selection_objective_cmab_engine --composite-input-dir memory\institutional_composite_score_engine --dynamic-zone-input-dir memory\true_dynamic_zone_entry_engine --opportunity-input-dir memory\mfe_mae_opportunity_scorer --output-dir memory\rule_selection_objective_cmab --overwrite --progress
+
+3) Re-run the final integrity audit if needed:
+   python -u -m research.rso_final_integrity_audit_engine --rso-input-dir memory\rule_selection_objective_cmab --output-dir memory\rso_final_integrity_audit --overwrite --progress
+
+4) Create the official frozen review checkpoint:
+   python -u -m research.rso_official_review_checkpoint_engine --rso-input-dir memory\rule_selection_objective_cmab --final-audit-input-dir memory\rso_final_integrity_audit --output-dir memory\rso_official_review_checkpoint --overwrite --progress
+
+This checkpoint does not enable paper trading, live trading, orders, API keys, private endpoints, signed requests, network use, runtime publish, or config writes.

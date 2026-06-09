@@ -1,0 +1,12 @@
+
+python tools/audit_r60_13_r1_circuit_breaker_min_profit_threshold.py
+python -m unittest tests.test_circuit_breaker_min_profit_threshold_r60_13_r1
+python -u -m data.circuit_breaker_min_profit_threshold_exit_priority_r60_13_r1 --overwrite --progress
+
+Get-Content memory\institutional_runner_v2\r60_13_r1_exit_intelligence_engine_latest.json
+Get-Content memory\institutional_runner_v2\r60_13_r1_position_state_latest.json
+Get-Content memory\institutional_runner_v2\r60_13_r1_exit_decision_ledger.csv
+Get-Content memory\institutional_runner_v2\r60_13_r1_closed_observations.csv
+Get-Content memory\institutional_runner_v2\r60_13_r1_latest_runtime_status_exit_engine.json
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\latest_runtime_status.json
+Get-Content memory\institutional_runner_v2\r60_13_r1_source_of_truth.json

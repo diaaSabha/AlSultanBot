@@ -1,0 +1,10 @@
+
+python tools/audit_r60_8_r3_r60_9_operator_authorized_runtime_smoke.py
+python -m unittest tests.test_operator_authorized_runtime_smoke_r60_8_r3_r60_9
+python -u -m data.operator_authorized_runtime_smoke_r60_8_r3_r60_9 --overwrite --progress --operator-name "Diaa Sabha" --issue-operator-authorization --manual-start-smoke --allow-public-network --cycles 5 --sleep-seconds 60
+
+Get-Content memory\institutional_runner_v2\r60_8_r3_operator_runtime_smoke_authorization_latest.json
+Get-Content memory\institutional_runner_v2\r60_9_controlled_runtime_smoke_5_public_cycles_latest.json
+Get-Content memory\institutional_runner_v2\r60_9_controlled_runtime_smoke_5_public_cycles.csv
+Get-Content memory\institutional_runner_v2\r60_9_latest_runtime_status_smoke.json
+Get-Content memory\institutional_runner_v2\r60_8_r3_r60_9_source_of_truth.json

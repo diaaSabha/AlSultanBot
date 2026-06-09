@@ -1,0 +1,41 @@
+# Mega Step r22.0 — Install and Run
+
+```powershell
+python tools\audit_step_r22_0_operator_control_center.py
+python -m unittest tests.test_operator_control_center_alerts_runtime_controls_mega_pack -v
+python -u -m data.operator_control_center_alerts_runtime_controls_mega_pack --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+operator_control_center_status=OPERATOR_CONTROL_CENTER_ALERTS_RUNTIME_CONTROLS_MEGA_PACK_COMPLETED
+operator_control_center_decision=OPERATOR_CONTROL_CENTER_READY_FOR_PRE_API_PRE_LIVE_SAFETY_ARCHITECTURE_REVIEW
+version=0.45.7.18-r22.0
+safe_enabled_control_count>=5
+locked_control_count>=5
+unsafe_enabled_control_count=0
+alert_count>=5
+critical_triggered_alert_count=0
+high_triggered_alert_count=0
+dashboard_panel_count>=8
+dashboard_panels_read_only_pass_percent=100.0
+operator_control_center_passed=True
+api_key_required=False
+api_key_input_allowed=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+external_submit_allowed=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+live_button_enabled=False
+api_key_button_enabled=False
+order_button_enabled=False
+next_pre_api_pre_live_safety_architecture_mega_pack_allowed=True
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

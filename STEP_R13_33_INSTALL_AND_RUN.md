@@ -1,0 +1,43 @@
+# Step r13.33 — Install and Run
+
+```powershell
+python tools\audit_step_r13_33_controlled_paper_readiness.py
+python -m unittest tests.test_exit_repair_controlled_paper_mode_readiness_review_mega_pack -v
+python -u -m research.exit_repair_controlled_paper_mode_readiness_review_mega_pack --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+exit_repair_controlled_paper_mode_readiness_status=EXIT_REPAIR_CONTROLLED_PAPER_MODE_READINESS_REVIEW_MEGA_PACK_COMPLETED
+exit_repair_controlled_paper_mode_readiness_decision=EXIT_REPAIR_CONTROLLED_PAPER_MODE_READINESS_READY_FOR_LOCAL_PAPER_EXIT_SIMULATION_CONTRACT_REVIEW
+version=0.45.6.86-r13.33
+target_candidate_id=COMBINED_BALANCED_BREATHING_ROOM
+warning_separated_record_count=120
+pass_evidence_count=84
+warning_evidence_count=36
+blocked_evidence_count=0
+readiness_bucket_count=14
+readiness_checklist_critical_fail_count=0
+readiness_checklist_high_fail_count=0
+contract_boundary_pass_percent=100.0
+readiness_marker_created=True
+paper_mode_activation_allowed=False
+controlled_paper_close_simulation_allowed_now=False
+paper_close_order_created=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_local_paper_exit_simulation_contract_review_allowed=True
+next_controlled_paper_close_simulation_allowed=False
+next_runtime_exit_logic_change_allowed=False
+next_paper_close_order_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

@@ -1,0 +1,36 @@
+# Step r13.30-r6 — Install and Run
+
+```powershell
+python tools\audit_step_r13_30_r6_contract_freeze.py
+python -m unittest tests.test_exit_repair_contract_freeze_review -v
+python -u -m research.exit_repair_contract_freeze_review --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+exit_repair_contract_freeze_status=EXIT_REPAIR_CONTRACT_FREEZE_REVIEW_COMPLETED
+exit_repair_contract_freeze_decision=EXIT_REPAIR_CONTRACT_FREEZE_READY_FOR_SHADOW_REPLAY_CONTRACT_VALIDATION
+version=0.45.6.77-r13.30-r6
+target_candidate_id=COMBINED_BALANCED_BREATHING_ROOM
+frozen_contract_spec_created=True
+frozen_artifact_manifest_created=True
+frozen_artifact_count=5
+frozen_artifact_integrity_passed=True
+replay_instructions_created=True
+official_status_marker_created=True
+contract_runtime_activation_allowed=False
+contract_shadow_replay_validation_allowed=True
+paper_close_order_created=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_shadow_replay_contract_validation_allowed=True
+next_runtime_exit_logic_change_allowed=False
+next_paper_close_order_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

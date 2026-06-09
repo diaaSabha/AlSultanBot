@@ -1,0 +1,42 @@
+AlSultanBot r58.1-r3 — Clean 24H Public Paper Runner + Supervised Heartbeat Restoration
+Paper Only / Public Data Only / No Real Credentials / No Private Endpoints / No Orders
+
+Run from the already-extracted project folder:
+
+cd C:\Users\Razer\Desktop\AlSultanBot_CleanFull_Rebuild_v0_45_4_2
+
+1) Audit:
+python tools/audit_r58_1_r3_clean_24h_public_paper_runner_supervised_heartbeat.py
+
+2) Targeted unit tests:
+python -m unittest tests.test_clean_24h_public_paper_runner_supervised_heartbeat_r58_1_r3
+
+3) Smoke diagnostic only, not approval:
+python -u -m data.clean_24h_public_paper_runner_supervised_heartbeat_r58_1_r3 --overwrite --progress --operator-id LOCAL_OPERATOR --allow-public-network --hours 0.0833 --cycles 5 --sleep-seconds 60 --close-at-end
+
+Expected smoke decision:
+R58_1_R3_COMPLETED_DIAGNOSTIC_ONLY_HELD_NOT_24H_EVIDENCE
+
+4) Open static dashboard after smoke:
+Start-Process memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\dashboard_snapshot.html
+
+5) Optional Streamlit dashboard:
+streamlit run dashboard\r58_1_r3_public_paper_heartbeat_dashboard.py
+
+6) Full clean 24h supervised public-paper run:
+python -u -m data.clean_24h_public_paper_runner_supervised_heartbeat_r58_1_r3 --overwrite --progress --operator-id LOCAL_OPERATOR --allow-public-network --hours 24 --sleep-seconds 60 --close-at-end
+
+7) Check heartbeat while running from a second PowerShell window:
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\latest_supervised_heartbeat.json
+
+8) Check runtime status while running:
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\latest_runtime_status.json
+
+9) Check PnL rows:
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\latest_portfolio_pnl_timeseries.csv -Tail 20
+
+10) Check final report:
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_r3_clean_24h_public_paper_runner_supervised_heartbeat\r58_1_r3_clean_24h_supervised_runner_report.json
+
+Do not run the old TTL5 runner as an approval path:
+python -u -m data.realtime_24h_public_paper_runner_ttl5_r58_1 ...

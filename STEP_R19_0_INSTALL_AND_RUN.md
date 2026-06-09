@@ -1,0 +1,40 @@
+# Mega Step r19.0 — Install and Run
+
+```powershell
+python tools\audit_step_r19_0_paper_signal_quality_position_lifecycle.py
+python -m unittest tests.test_paper_signal_quality_position_lifecycle_entry_mega_pack -v
+python -u -m data.paper_signal_quality_position_lifecycle_entry_mega_pack --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+paper_signal_quality_position_lifecycle_status=PAPER_SIGNAL_QUALITY_POSITION_LIFECYCLE_ENTRY_MEGA_PACK_COMPLETED
+paper_signal_quality_position_lifecycle_decision=PAPER_SIGNAL_QUALITY_POSITION_LIFECYCLE_ENTRY_READY_FOR_POSITION_RUNTIME_EXIT_MEGA_PACK_REVIEW
+version=0.45.7.15-r19.0
+signal_quality_diagnostic_count>=5
+quality_diagnostic_pass_percent=100.0
+false_signal_flagged_count=0
+position_candidate_count>=1
+paper_position_intent_count>=1
+open_paper_position_count>=1
+wallet_exposure_cap_pass_percent=100.0
+position_order_request_count=0
+position_real_order_submitted_count=0
+intent_external_submit_count=0
+paper_signal_quality_position_lifecycle_passed=True
+api_key_required=False
+api_key_input_allowed=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+external_submit_allowed=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+next_position_runtime_monitor_dynamic_exit_mega_pack_allowed=True
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

@@ -1,0 +1,36 @@
+# Step r13.30-r4 — Install and Run
+
+```powershell
+python tools\audit_step_r13_30_r4_exit_robustness_precheck.py
+python -m unittest tests.test_exit_repair_robustness_precheck_review -v
+python -u -m research.exit_repair_robustness_precheck_review --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+exit_repair_robustness_precheck_status=EXIT_REPAIR_ROBUSTNESS_PRECHECK_REVIEW_COMPLETED
+exit_repair_robustness_precheck_decision=EXIT_REPAIR_ROBUSTNESS_PRECHECK_READY_FOR_LIMITED_MONTE_CARLO_WALK_FORWARD_REVIEW
+target_candidate_id=COMBINED_BALANCED_BREATHING_ROOM
+target_candidate_trade_count>0
+target_candidate_net_pnl_usd>0
+target_candidate_profit_factor>=1.0
+target_candidate_average_net_bps>0
+positive_bucket_share_percent>=60.0
+positive_window_share_percent>=60.0
+stress_pass_share_percent>=60.0
+top_symbol_pnl_concentration_percent<=45.0
+top_window_pnl_concentration_percent<=45.0
+paper_close_order_created=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_limited_monte_carlo_walk_forward_review_allowed=True
+next_runtime_exit_logic_change_allowed=False
+next_paper_close_order_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

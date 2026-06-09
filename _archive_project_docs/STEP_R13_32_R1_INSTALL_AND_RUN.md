@@ -1,0 +1,37 @@
+# Step r13.32-r1 — Install and Run
+
+```powershell
+python tools\audit_step_r13_32_r1_attribution_repair_drilldown.py
+python -m unittest tests.test_exit_repair_lifecycle_shadow_attribution_repair_drilldown -v
+python -u -m research.exit_repair_lifecycle_shadow_attribution_repair_drilldown --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+exit_repair_lifecycle_shadow_attribution_repair_status=EXIT_REPAIR_LIFECYCLE_SHADOW_ATTRIBUTION_REPAIR_DRILLDOWN_COMPLETED
+exit_repair_lifecycle_shadow_attribution_repair_decision=EXIT_REPAIR_LIFECYCLE_SHADOW_ATTRIBUTION_REPAIR_READY_FOR_LIFECYCLE_SHADOW_RERUN
+version=0.45.6.84-r13.32-r1-r1
+target_candidate_id=COMBINED_BALANCED_BREATHING_ROOM
+source_lifecycle_record_count=120
+source_positive_attribution_bucket_share_percent=56.25
+source_false_improvement_count=36
+source_false_improvement_percent=30.0
+false_improvement_drilldown_count=36
+failed_attribution_bucket_count=7
+fail_reason_coverage_percent=100.0
+attribution_explainability_percent=100.0
+threshold_lowering_applied=False
+runtime_change_recommended_now=False
+controlled_paper_readiness_recommended_now=False
+next_lifecycle_shadow_rerun_allowed=True
+next_controlled_paper_mode_readiness_review_allowed=False
+paper_close_order_created=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+runtime_publish_allowed=False
+config_write_allowed=False
+blocker_summary=[]
+```

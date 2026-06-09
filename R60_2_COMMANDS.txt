@@ -1,0 +1,9 @@
+
+python tools/audit_r60_2_multi_timeframe_regime_classifier.py
+python -m unittest tests.test_multi_timeframe_regime_classifier_r60_2
+python -u -m data.institutional_regime_classifier_r60_2 --overwrite --progress
+
+Get-Content memory\institutional_runner_v2\r60_2_regime_snapshot_latest.json
+Get-Content memory\institutional_runner_v2\r60_2_regime_history.csv
+Get-Content memory\institutional_runner_v2\r60_2_symbol_regime_metrics_latest.csv
+Get-Content memory\institutional_runner_v2\r60_2_source_of_truth.json

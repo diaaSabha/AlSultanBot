@@ -1,0 +1,31 @@
+# Step r13.15-r1 — Candidate State Attribution Repair
+
+Run:
+
+```powershell
+python tools\audit_step_r13_15_r1_candidate_state_attribution_repair.py
+python -m unittest tests.test_candidate_state_attribution_repair -v
+python -u -m research.candidate_state_attribution_repair --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+candidate_state_attribution_repair_status=CANDIDATE_STATE_ATTRIBUTION_REPAIR_COMPLETED
+candidate_state_attribution_repair_decision=CANDIDATE_STATE_ATTRIBUTION_REPAIR_READY_FOR_QUALITY_RERUN
+full_lifecycle_record_count=5000
+record_count_matches_expected=True
+final_candidate_count=123
+originally_unknown_final_candidate_count=123
+unknown_final_candidate_count_after_repair=0
+unknown_state_share_after_repair_percent=0.0
+market_state_recovery_rate_percent=100.0
+candidate_state_count_after_repair>=1
+candidate_state_attribution_repair_passed=True
+next_candidate_quality_rerun_required=True
+next_paperbroker_shadow_review_allowed=False
+runtime_publish_allowed=False
+config_write_allowed=False
+blocker_summary=[]
+```

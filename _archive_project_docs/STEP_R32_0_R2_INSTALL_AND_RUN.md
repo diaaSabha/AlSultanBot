@@ -1,0 +1,47 @@
+# Mega Step r32.0 r2 — Install and Run
+
+```powershell
+python tools\audit_step_r32_0_r2_repair_candidate_rerun.py
+python -m unittest tests.test_live_public_repair_candidate_rerun_window_stability_validation -v
+python -u -m data.live_public_repair_candidate_rerun_window_stability_validation --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Official approval requires:
+
+```text
+network_used=True
+public_network_requests_executed=True
+public_data_source=BINANCE_PUBLIC_KLINES
+repair_candidate_shadow_only=True
+repair_candidate_activation_allowed=False
+default_policy_change_applied=False
+runtime_policy_change_applied=False
+```
+
+Expected:
+
+```text
+repair_candidate_rerun_status=LIVE_PUBLIC_REPAIR_CANDIDATE_RERUN_WINDOW_STABILITY_VALIDATION_COMPLETED
+repair_candidate_rerun_decision=REPAIR_CANDIDATE_VALIDATED_FOR_SOURCE_COMMIT_REVIEW_NO_ACTIVATION
+version=0.45.7.30-r32.0-r2
+source_r32_r1_decision=WINDOW_FAILURE_ATTRIBUTION_REPAIR_CANDIDATE_READY_FOR_LIVE_PUBLIC_RERUN_NO_ACTIVATION
+network_used=True
+public_network_requests_executed=True
+public_data_source=BINANCE_PUBLIC_KLINES
+passing_repair_candidate_count>=1
+best_candidate_passed=True
+best_window_pass_share_percent>=75
+best_win_rate_percent<=87
+best_profit_factor>=1.20
+best_net_pnl_usd>0
+best_average_reward_risk_ratio>=1.0
+repair_candidate_shadow_only=True
+repair_candidate_activation_allowed=False
+default_policy_change_applied=False
+runtime_policy_change_applied=False
+repair_candidate_rerun_passed=True
+critical_gate_fail_count=0
+high_gate_fail_count=0
+blocker_summary=[]
+```

@@ -1,0 +1,1 @@
+python -u -m data.autoedge_24h_controlled_paper_portfolio_observation_lifecycle_ttl_repair_r57_12_r1 --append --progress --operator-id LOCAL_OPERATOR --max-paper-capital-usd 10000 --max-paper-positions 5 --allow-public-network --duration-hours 24 --sleep-seconds 60

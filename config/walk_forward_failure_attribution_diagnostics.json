@@ -1,0 +1,63 @@
+{
+  "version": "0.45.4.2",
+  "step": "CleanFull v0.45.4.2 Walk-Forward Failure Attribution + Regime/Window Diagnostics / No Strategy Runtime",
+  "source_policy": {
+    "source_walk_forward_directory": "memory/retained_context_walk_forward_validation/LOCAL-CLEANFULL-4539-RETAINED-CONTEXT-WALK-FORWARD",
+    "source_walk_forward_report_filename": "retained_context_walk_forward_report.json",
+    "source_window_matrix_filename": "retained_context_walk_forward_window_matrix.csv",
+    "source_symbol_timeframe_window_filename": "retained_context_walk_forward_symbol_timeframe_matrix.csv",
+    "source_calibration_directory": "memory/context_filter_calibration_threshold_sweep/LOCAL-CLEANFULL-4537-CONTEXT-FILTER-CALIBRATION",
+    "source_retained_events_filename": "context_filter_calibration_retained_events.csv",
+    "required_walk_forward_status": "RETAINED_CONTEXT_WALK_FORWARD_VALIDATION_COMPLETED",
+    "required_walk_forward_decision": "RETAINED_CONTEXT_WALK_FORWARD_VALIDATION_COMPLETED_HELD_NOT_STABLE",
+    "required_context_family": "BREAKOUT_VOLUME_CONFIRMATION"
+  },
+  "diagnostic_policy": {
+    "minimum_failed_window_count_for_attribution": 1,
+    "minimum_symbol_timeframe_failure_events": 1,
+    "sl_dominance_ratio": 0.55,
+    "hurdle_dominance_ratio": 0.25,
+    "time_limit_dominance_ratio": 0.30,
+    "low_positive_share_percent": 35.0,
+    "low_profit_factor": 1.0,
+    "negative_expectancy_usd": 0.0,
+    "dominant_symbol_timeframe_loss_share_percent": 35.0,
+    "diagnostic_only": true
+  },
+  "output_policy": {
+    "memory_report_directory": "memory/walk_forward_failure_attribution_diagnostics",
+    "run_id": "LOCAL-CLEANFULL-45310-WF-FAILURE-ATTRIBUTION",
+    "report_filename": "walk_forward_failure_attribution_report.json",
+    "window_failure_filename": "walk_forward_window_failure_attribution.csv",
+    "symbol_timeframe_failure_filename": "walk_forward_symbol_timeframe_failure_attribution.csv",
+    "exit_reason_failure_filename": "walk_forward_exit_reason_failure_attribution.csv",
+    "diagnostic_suggestions_filename": "walk_forward_failure_diagnostic_suggestions.csv"
+  },
+  "governance": {
+    "runtime_enabled": false,
+    "strategy_runtime_enabled": false,
+    "backtest_engine_enabled": false,
+    "heavy_backtest_executed": false,
+    "new_walk_forward_executed": false,
+    "diagnostic_existing_walk_forward_only": true,
+    "network_used": false,
+    "public_network_requests_executed": false,
+    "api_key_required": false,
+    "private_endpoints_allowed": false,
+    "signed_requests_allowed": false,
+    "account_route_allowed": false,
+    "execution_route_allowed": false,
+    "withdrawal_route_allowed": false,
+    "real_order_request_created": false,
+    "real_order_submitted": false,
+    "paper_order_request_created": false,
+    "paper_order_fill_created": false,
+    "live_trading_enabled": false,
+    "ml_introduced": false,
+    "ev_introduced": false,
+    "kelly_introduced": false,
+    "leverage_execution_introduced": false,
+    "strategy_router_activated": false,
+    "orchestrator_bridge_created": false
+  }
+}

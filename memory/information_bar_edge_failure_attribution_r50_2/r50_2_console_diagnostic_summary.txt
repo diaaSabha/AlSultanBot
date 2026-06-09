@@ -1,0 +1,61 @@
+r50_2_status=INFORMATION_BAR_EDGE_FAILURE_ATTRIBUTION_COMPLETED
+r50_2_decision=EDGE_FAILURE_ATTRIBUTION_READY_FOR_REDESIGN_ITERATION_REVIEW_NO_RUNTIME_CHANGE
+version=0.45.7.50-r50.2
+--- DIAGNOSTIC CONSTRAINTS ---
+diagnostic_mode=FAILURE_ATTRIBUTION_ONLY
+redesign_created=False
+grid_search_allowed=False
+threshold_tuning_allowed=False
+network_used=False
+orders_disabled=True
+paper_start_disabled=True
+--- SOURCE METRICS ---
+candidate_count=5
+trade_count_loaded=330
+alpha_gate_decisions_loaded=11617
+event_rows_loaded=65386
+--- PRIMARY FAILURE ATTRIBUTION ---
+--- CANDIDATE 1 (R50_1_COST_AWARE_DOLLAR_IMPULSE_MAKER) ---
+symbol=ADAUSDT
+bar_type=dollar_imbalance
+trade_count=76
+pnl_gross_usd=-52.945972
+pnl_net_usd=-71.429058
+cost_drag_percent=5.870928
+primary_root_cause=DIRECTIONAL_ALPHA_INVERSION_OR_LAG
+--- CANDIDATE 2 (R50_1_OFI_FRACDIFF_VOL_CONFIRMED_MAKER) ---
+symbol=ADAUSDT
+bar_type=volume_imbalance
+trade_count=71
+pnl_gross_usd=-39.109267
+pnl_net_usd=-56.451873
+cost_drag_percent=11.933869
+primary_root_cause=DIRECTIONAL_ALPHA_INVERSION_OR_LAG
+--- CANDIDATE 3 (R50_1_FRACDIFF_EVENT_TREND_FILTER) ---
+symbol=ADAUSDT
+bar_type=tick_imbalance
+trade_count=70
+pnl_gross_usd=-81.687828
+pnl_net_usd=-98.708846
+cost_drag_percent=6.134564
+primary_root_cause=DIRECTIONAL_ALPHA_INVERSION_OR_LAG
+--- CANDIDATE 4 (R50_1_OFI_FRACDIFF_VOL_CONFIRMED_MAKER) ---
+symbol=LINKUSDT
+bar_type=volume_imbalance
+trade_count=32
+pnl_gross_usd=-0.429099
+pnl_net_usd=-8.361814
+cost_drag_percent=25.524502
+primary_root_cause=DIRECTIONAL_ALPHA_INVERSION_OR_LAG
+--- CANDIDATE 5 (R50_1_COST_AWARE_DOLLAR_IMPULSE_MAKER) ---
+symbol=LINKUSDT
+bar_type=dollar_imbalance
+trade_count=81
+pnl_gross_usd=-49.953233
+pnl_net_usd=-69.785662
+cost_drag_percent=7.231426
+primary_root_cause=DIRECTIONAL_ALPHA_INVERSION_OR_LAG
+--- FINAL VERDICT ---
+blocker_count=0
+r50_2_passed=True
+next_step_allowed=R50_3_EDGE_REDESIGN_ITERATION_ALLOWED_AFTER_OPERATOR_REVIEW

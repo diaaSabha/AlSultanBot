@@ -1,0 +1,79 @@
+r50_1_status=INSTITUTIONAL_INFORMATION_BAR_EDGE_REDESIGN_COMPLETED
+r50_1_decision=EDGE_REDESIGN_HELD_EDGE_NOT_PROVEN_NO_RUNTIME_CHANGE
+version=0.45.7.50-r50.1
+--- REDESIGN CONSTRAINTS ---
+replay_mode=EVENT_DRIVEN_ASYNC_INFORMATION_BARS_FIRST
+maker_only_simulation=True
+real_maker_order_created=False
+taker_fallback_allowed=False
+grid_search_allowed=False
+threshold_tuning_allowed=False
+network_used=False
+orders_disabled=True
+paper_start_disabled_unless_passed=True
+--- EDGE REDESIGN GATES ---
+fixed_edge_horizon_event_bars=12
+cooldown_event_bars=8
+dynamic_firing_threshold_used=True
+expected_move_friction_gate_used=True
+cost_drag_prefilter_gate_percent=20.0
+ofi_fracdiff_volatility_confirmation_used=True
+adverse_selection_filter_used=True
+--- EXECUTION METRICS ---
+candidates_evaluated=5
+information_bars_ingested=11717
+simulated_market_events=476328
+alpha_gate_decisions_recorded=11617
+redesigned_trade_count=330
+average_ema_slippage_applied_bps=1.6652948
+--- REDESIGNED CANDIDATE 1 (R50_1_COST_AWARE_DOLLAR_IMPULSE_MAKER) ---
+trade_count=76
+gross_win_rate=42.105263%
+post_cost_net_win_rate=42.105263%
+pnl_gross_usd=-52.945972
+friction_total_usd=18.483086
+pnl_net_usd=-71.429058
+cost_drag_percent=5.870928%
+status=FAILED_NO_DIRECTIONAL_EDGE
+--- REDESIGNED CANDIDATE 2 (R50_1_OFI_FRACDIFF_VOL_CONFIRMED_MAKER) ---
+trade_count=71
+gross_win_rate=38.028169%
+post_cost_net_win_rate=38.028169%
+pnl_gross_usd=-39.109267
+friction_total_usd=17.342605
+pnl_net_usd=-56.451873
+cost_drag_percent=11.933869%
+status=FAILED_NO_DIRECTIONAL_EDGE
+--- REDESIGNED CANDIDATE 3 (R50_1_FRACDIFF_EVENT_TREND_FILTER) ---
+trade_count=70
+gross_win_rate=41.428571%
+post_cost_net_win_rate=41.428571%
+pnl_gross_usd=-81.687828
+friction_total_usd=17.021018
+pnl_net_usd=-98.708846
+cost_drag_percent=6.134564%
+status=FAILED_NO_DIRECTIONAL_EDGE
+--- REDESIGNED CANDIDATE 4 (R50_1_OFI_FRACDIFF_VOL_CONFIRMED_MAKER) ---
+trade_count=32
+gross_win_rate=43.75%
+post_cost_net_win_rate=37.5%
+pnl_gross_usd=-0.429099
+friction_total_usd=7.932715
+pnl_net_usd=-8.361814
+cost_drag_percent=25.524502%
+status=FAILED_NO_DIRECTIONAL_EDGE
+--- REDESIGNED CANDIDATE 5 (R50_1_COST_AWARE_DOLLAR_IMPULSE_MAKER) ---
+trade_count=81
+gross_win_rate=44.444444%
+post_cost_net_win_rate=40.740741%
+pnl_gross_usd=-49.953233
+friction_total_usd=19.832429
+pnl_net_usd=-69.785662
+cost_drag_percent=7.231426%
+status=FAILED_NO_DIRECTIONAL_EDGE
+--- FINAL VERDICT ---
+surviving_candidates_count=0
+failed_candidates_count=5
+blocker_count=1
+r50_1_passed=False
+next_step_allowed=EDGE_REDESIGN_ITERATION_REQUIRED

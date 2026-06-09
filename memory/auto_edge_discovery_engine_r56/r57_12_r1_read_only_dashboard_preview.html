@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="10">
+<title>r57.12-r1 Portfolio Dashboard</title>
+<style>
+:root { --bg:#07111f; --panel:#0d1b2e; --panel2:#10243d; --text:#e8f0ff; --muted:#93a4bd; --line:#1f3859; --good:#1fd18a; --bad:#ff5f71; --warn:#ffc857; --accent:#5ea2ff; }
+* { box-sizing: border-box; } body { margin:0; font-family:Segoe UI,Arial,sans-serif; background:linear-gradient(180deg,#06101d,#08182b); color:var(--text); }
+.header { padding:24px 28px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:18px; align-items:flex-start; }
+.header h1 { margin:0; font-size:26px; } .muted { color:var(--muted); font-size:13px; }
+.badge { display:inline-block; padding:7px 12px; border:1px solid var(--line); border-radius:999px; background:var(--panel2); margin:3px; }
+.grid { display:grid; grid-template-columns:repeat(4,minmax(180px,1fr)); gap:14px; padding:18px 28px; }
+.card { background:linear-gradient(180deg,var(--panel),#0a1728); border:1px solid var(--line); border-radius:18px; padding:16px; min-height:112px; box-shadow:0 12px 30px rgba(0,0,0,.22); }
+.card-title { color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:.08em; }
+.card-value { font-size:25px; font-weight:700; margin-top:10px; }
+.card-sub { color:var(--muted); margin-top:9px; font-size:12px; }
+.panels { padding:0 28px 28px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:16px; overflow:auto; }
+.panel h2 { margin:0 0 12px; font-size:17px; }
+table { width:100%; border-collapse:collapse; font-size:13px; } th,td { padding:10px 8px; border-bottom:1px solid var(--line); text-align:left; } th { color:var(--muted); font-weight:600; }
+.locks { padding:0 28px 18px; display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.lock { border:1px solid var(--line); border-radius:14px; padding:12px; background:var(--panel); display:flex; justify-content:space-between; } .lock.ok span{color:var(--good)} .lock.bad span{color:var(--bad)}
+.footer { padding:0 28px 26px; color:var(--muted); font-size:12px; }
+@media (max-width:1100px) { .grid{grid-template-columns:repeat(2,1fr)} .panels{grid-template-columns:1fr} .locks{grid-template-columns:1fr 1fr} }
+@media (max-width:620px) { .grid,.locks{grid-template-columns:1fr} .header{display:block} }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div><h1>AlSultanBot r57.12-r1 Portfolio Dashboard</h1><div class="muted">Old-style lifecycle TTL repair · Read-only · Auto refresh every 10s</div></div>
+    <div>
+      <span class="badge">OBSERVATION_ACTIVE</span>
+      <span class="badge">BINANCE_PUBLIC_24HR_TICKER</span>
+      <span class="badge">Price: lastPrice</span>
+      <span class="badge">Updated: 2026-06-06T20:31:44.919075+00:00</span>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-title">Capital</div>
+      <div class="card-value">$10,000.00</div>
+      <div class="card-sub">Paper capital cap</div>
+    </div>
+    
+    <div class="card">
+      <div class="card-title">Total Portfolio</div>
+      <div class="card-value">$10,068.82</div>
+      <div class="card-sub">Capital + total session PnL</div>
+    </div>
+    
+    <div class="card">
+      <div class="card-title">Total Session PnL</div>
+      <div class="card-value">$68.82</div>
+      <div class="card-sub">Closed realized + open unrealized</div>
+    </div>
+    
+    <div class="card">
+      <div class="card-title">Total Session R</div>
+      <div class="card-value">0.6882</div>
+      <div class="card-sub">Closed realized R + open unrealized R</div>
+    </div>
+    
+    <div class="card">
+      <div class="card-title">Open Unrealized PnL</div>
+      <div class="card-value">$68.82</div>
+      <div class="card-sub">Open positions only</div>
+    </div>
+    
+    <div class="card">
+      <div class="card-title">Open Unrealized R</div>
+      <div class="card-value">0.6882</div>
+      <div class="card-sub">Open positions only</div>
+    </div>
+    
+    <div class="card">
+      <div class="card-title">Closed Realized PnL</div>
+      <div class="card-value">$0.00</div>
+      <div class="card-sub">Closed positions only</div>
+    </div>
+    
+    <div class="card">
+      <div class="card-title">Closed Realized R</div>
+      <div class="card-value">0.0000</div>
+      <div class="card-sub">Closed positions only</div>
+    </div>
+    
+    <div class="card">
+      <div class="card-title">Closed Win Rate</div>
+      <div class="card-value">N/A</div>
+      <div class="card-sub">Closed wins / closed non-flat trades</div>
+    </div>
+    
+    <div class="card">
+      <div class="card-title">Open Positive Share</div>
+      <div class="card-value">60.00%</div>
+      <div class="card-sub">Positive open unrealized R share</div>
+    </div>
+    
+    <div class="card">
+      <div class="card-title">Open Positions</div>
+      <div class="card-value">5/5</div>
+      <div class="card-sub">Current open paper observations</div>
+    </div>
+    
+    <div class="card">
+      <div class="card-title">Closed Positions</div>
+      <div class="card-value">0</div>
+      <div class="card-sub">Closed paper observations</div>
+    </div>
+    
+    <div class="card">
+      <div class="card-title">Edges</div>
+      <div class="card-value">3</div>
+      <div class="card-sub">2 SHORT + 1 LONG hedge</div>
+    </div>
+    
+    <div class="card">
+      <div class="card-title">TTL</div>
+      <div class="card-value">5 cycles</div>
+      <div class="card-sub">Min close age 2 cycles</div>
+    </div>
+    
+    <div class="card">
+      <div class="card-title">Refill</div>
+      <div class="card-value">ON</div>
+      <div class="card-sub">Old-style lifecycle refill</div>
+    </div>
+    
+    <div class="card">
+      <div class="card-title">Kill Switch</div>
+      <div class="card-value">Clear</div>
+      <div class="card-sub">Paper monitor only</div>
+    </div>
+    </div>
+  <div class="locks"><div class='lock ok'><b>Paper Order Request</b><span>FALSE</span></div><div class='lock ok'><b>Real Order Request</b><span>FALSE</span></div><div class='lock ok'><b>Real Order Submitted</b><span>FALSE</span></div><div class='lock ok'><b>Live Trading</b><span>FALSE</span></div></div>
+  <div class="panels">
+    
+    <section class="panel">
+      <h2>Edge Portfolio Overview</h2>
+      <table><thead><tr><th>edge</th><th>count</th><th>open</th><th>closed</th><th>pnl</th><th>r</th></tr></thead><tbody><tr><td>LONG_HEDGE_EDGE</td><td>1</td><td>1</td><td>0</td><td>1.2410</td><td>0.0124</td></tr><tr><td>SHORT_EDGE_1</td><td>2</td><td>2</td><td>0</td><td>63.5888</td><td>0.6359</td></tr><tr><td>SHORT_EDGE_2</td><td>2</td><td>2</td><td>0</td><td>3.9853</td><td>0.0399</td></tr></tbody></table>
+    </section>
+    
+    
+    <section class="panel">
+      <h2>Symbol Portfolio Overview</h2>
+      <table><thead><tr><th>symbol</th><th>count</th><th>open</th><th>closed</th><th>pnl</th><th>r</th></tr></thead><tbody><tr><td>BNBUSDT</td><td>1</td><td>1</td><td>0</td><td>5.2263</td><td>0.0523</td></tr><tr><td>BTCUSDT</td><td>3</td><td>3</td><td>0</td><td>-1.2410</td><td>-0.0124</td></tr><tr><td>SOLUSDT</td><td>1</td><td>1</td><td>0</td><td>64.8298</td><td>0.6483</td></tr></tbody></table>
+    </section>
+    
+    
+    <section class="panel">
+      <h2>Source Artifacts</h2>
+      <table><thead><tr><th>artifact</th><th>path</th></tr></thead><tbody><tr><td>report</td><td>MISSING</td></tr><tr><td>status</td><td>memory\auto_edge_discovery_engine_r56\r57_12_r1_dashboard_status.json</td></tr><tr><td>open_positions</td><td>memory\auto_edge_discovery_engine_r56\r57_12_r1_open_positions.csv</td></tr><tr><td>closed_positions</td><td>memory\auto_edge_discovery_engine_r56\r57_12_r1_closed_positions.csv</td></tr><tr><td>ledger</td><td>MISSING</td></tr></tbody></table>
+    </section>
+    
+    <section class="panel"><h2>Runtime State</h2><table><tbody>
+      <tr><th>Session</th><td>R57_9_MANUAL_PAPER_PORTFOLIO_SESSION_20260606T182055</td></tr>
+      <tr><th>Cycle</th><td>R57_12_R1_CYCLE_20260606T203144</td></tr>
+      <tr><th>Price Integrity</th><td>PASS</td></tr>
+      <tr><th>Network Used</th><td>TRUE</td></tr>
+      <tr><th>Runner Execution Started</th><td>FALSE</td></tr>
+    </tbody></table></section>
+  </div>
+  <div class="footer">r57.12-r1 Old-Style Lifecycle TTL Read-Only Dashboard · 0.45.7.57-r57.12-r1-dashboard · Dashboard is read-only: no market fetch, no payload writer, no order endpoints, no real orders, no live trading.</div>
+</body>
+</html>

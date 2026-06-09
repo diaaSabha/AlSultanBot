@@ -1,0 +1,25 @@
+cd C:\Users\Razer\Desktop\AlSultanBot_CleanFull_Rebuild_v0_45_4_2
+
+# Stop current r59.0-r5 run before applying router patch:
+Get-CimInstance Win32_Process -Filter "name='python.exe'" |
+  Where-Object { $_.CommandLine -like "*regime_gated_runner_v2_r59_0_r5*" } |
+  ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+
+# Validate r59.0-r6 router correction:
+python tools/audit_r59_0_r6_regime_correct_edge3_router.py
+python -m unittest tests.test_regime_correct_edge3_router_r59_0_r6
+
+# Smoke using the same r59.0-r5 runner and same dashboard files.
+# In SIDEWAYS, Edge #3 must be BLOCKED, so open_observation_count should usually be 1 (ETH only).
+python -u -m data.regime_gated_runner_v2_r59_0_r5 --overwrite --progress --operator-id LOCAL_OPERATOR --allow-public-network --hours 0.0833 --cycles 5 --sleep-seconds 60 --fee-bps-round-trip 7 --spread-bps-round-trip 2 --slippage-bps-round-trip 2 --minimum-net-profit-usd 0.05 --cost-coverage-multiplier 1.0 --min-hold-cycles 2 --max-ttl-cycles 20 --stale-grace-cycles 3 --stale-max-loss-usd 0.50
+
+# Dashboard stays unchanged:
+python -u -m dashboard.legacy_branded_dashboard_r59_0_r4b --watch --interval-seconds 10
+
+# 24h after smoke:
+python -u -m data.regime_gated_runner_v2_r59_0_r5 --overwrite --progress --operator-id LOCAL_OPERATOR --allow-public-network --hours 24 --sleep-seconds 60 --fee-bps-round-trip 7 --spread-bps-round-trip 2 --slippage-bps-round-trip 2 --minimum-net-profit-usd 0.05 --cost-coverage-multiplier 1.0 --min-hold-cycles 2 --max-ttl-cycles 20 --stale-grace-cycles 3 --stale-max-loss-usd 0.50
+
+# Monitor:
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\latest_runtime_status.json
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\r59_0_r4_portfolio_pnl_timeseries.csv -Tail 30
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\r59_0_r4_edge_permission_ledger.csv -Tail 50

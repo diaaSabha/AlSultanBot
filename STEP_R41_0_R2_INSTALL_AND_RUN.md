@@ -1,0 +1,45 @@
+# Mega Step r41.0-r2 — Install and Run
+
+```powershell
+python tools\audit_step_r41_0_r2_extended_liquidity_stability.py
+python -m unittest tests.test_extended_liquidity_observation_tier_stability_calibration -v
+python -u -m data.extended_liquidity_observation_tier_stability_calibration --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected approval:
+
+```text
+r41_r2_status=EXTENDED_LIQUIDITY_OBSERVATION_TIER_STABILITY_CALIBRATION_COMPLETED
+r41_r2_decision=EXTENDED_LIQUIDITY_OBSERVATION_READY_FOR_CONTROLLED_MICRO_SIZING_POLICY_REVIEW_NO_RUNTIME_ACTIVATION
+version=0.45.7.39-r41.0-r2
+source_r41_r1_report_loaded=True
+network_used=True
+public_network_requests_executed=True
+public_data_source=BINANCE_PUBLIC_KLINES
+symbol_count=12
+interval_count=3
+interval_observation_count>=36
+tier_stability_symbol_count=12
+micro_stable_symbol_count>=3
+mini_stable_symbol_count>=1
+policy_candidate_symbol_count>=3
+weak_transition_count<=12
+stability_gate_fail_count=0
+paper_runtime_only=True
+capital_runtime_change_allowed=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+real_order_submitted=False
+live_trading_enabled=False
+r41_r2_passed=True
+critical_gate_fail_count=0
+high_gate_fail_count=0
+next_controlled_micro_sizing_policy_review_allowed=True
+next_capital_runtime_change_allowed=False
+next_private_runtime_activation_allowed=False
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

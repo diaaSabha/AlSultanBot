@@ -1,0 +1,43 @@
+# Step r13.30-r1 — Install and Run
+
+```powershell
+python tools\audit_step_r13_30_mega_paper_exit_performance.py
+python -m unittest tests.test_paper_exit_decision_performance_review_mega -v
+python -u -m research.paper_exit_decision_performance_review_mega --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+paper_exit_decision_performance_review_mega_status=PAPER_EXIT_DECISION_PERFORMANCE_REVIEW_MEGA_COMPLETED
+paper_exit_decision_performance_review_mega_decision=PAPER_EXIT_DECISION_PERFORMANCE_REVIEW_MEGA_READY_FOR_ROBUSTNESS_MONTE_CARLO_WALK_FORWARD_REVIEW
+source_paper_position_count>0
+paper_exit_decision_count>0
+realized_paper_trade_count>0
+performance_review_coverage_percent=100.0
+full_realized_pnl_coverage_repair_applied=True
+losses_included_in_realized_pnl=True
+exit_quality_is_diagnostic_only=True
+win_rate_percent>0
+net_realized_pnl_usd=<printed>
+profit_factor=<printed>
+average_realized_r=<printed>
+max_drawdown_proxy_percent=<printed>
+exit_readback_match_percent=100.0
+exit_reconciliation_diff_count=0
+close_order_violation_count=0
+real_order_violation_count=0
+paper_close_order_created=False
+paper_close_order_submitted=False
+market_close_order_created=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_robustness_monte_carlo_walk_forward_review_allowed=True
+next_paper_close_order_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

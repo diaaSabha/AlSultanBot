@@ -1,0 +1,47 @@
+# Mega Step r41.0-r1 — Install and Run
+
+```powershell
+python tools\audit_step_r41_0_r1_liquidity_capacity_calibration.py
+python -m unittest tests.test_liquidity_capacity_calibration_sizing_gate_repair -v
+python -u -m data.liquidity_capacity_calibration_sizing_gate_repair --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected approval:
+
+```text
+r41_r1_status=LIQUIDITY_CAPACITY_CALIBRATION_SIZING_GATE_REPAIR_COMPLETED
+r41_r1_decision=LIQUIDITY_CAPACITY_CALIBRATION_READY_FOR_CONTROLLED_SIZING_POLICY_REVIEW_NO_RUNTIME_ACTIVATION
+version=0.45.7.39-r41.0-r1
+source_r41_passed=False
+source_r40_passed=True
+network_used=True
+public_network_requests_executed=True
+public_data_source=BINANCE_PUBLIC_KLINES
+liquidity_calibration_count>=12
+micro_eligible_symbol_count>=6
+mini_eligible_symbol_count>=2
+conditional_scaling_scenario_count>=48
+positive_ev_scenario_count>=50% of scenarios
+passed_conditional_scaling_scenario_count>=8
+best_passed_capital_usd>=2500
+best_passed_ev_per_trade_usd>0.010
+gate_repair_fail_count=0
+sensitivity_gate_fail_count=0
+paper_runtime_only=True
+capital_runtime_change_allowed=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+real_order_submitted=False
+live_trading_enabled=False
+r41_r1_passed=True
+critical_gate_fail_count=0
+high_gate_fail_count=0
+next_controlled_sizing_policy_review_allowed=True
+next_capital_runtime_change_allowed=False
+next_private_runtime_activation_allowed=False
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

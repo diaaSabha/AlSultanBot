@@ -1,0 +1,11 @@
+
+python tools/audit_r60_10_runtime_cycle_refresh_persistent_state_atr15.py
+python -m unittest tests.test_runtime_cycle_refresh_persistent_state_atr15_r60_10
+python -u -m data.runtime_cycle_refresh_persistent_state_atr15_prep_r60_10 --overwrite --progress --allow-public-network --symbol BTCUSDT --cycles 3 --sleep-seconds 60
+
+Get-Content memory\institutional_runner_v2\r60_10_runtime_cycle_refresh_prep_latest.json
+Get-Content memory\institutional_runner_v2\r60_10_runtime_cycle_refresh_prep_cycles.csv
+Get-Content memory\institutional_runner_v2\r60_10_runtime_cycle_refresh_prep_history.csv
+Get-Content memory\institutional_runner_v2\r60_10_persistent_runtime_state.json
+Get-Content memory\institutional_runner_v2\r60_10_latest_runtime_status_prep.json
+Get-Content memory\institutional_runner_v2\r60_10_source_of_truth.json

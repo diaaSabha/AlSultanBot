@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>AlSultanBot Dashboard</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#040b13;--panel:#071622;--line:#12374c;--cyan:#08d9ff;--green:#32e681;--red:#ff5166;--text:#d9f3ff;--muted:#8ea8b8}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 70% 5%,#09233a 0,#040b13 34%,#02060b 100%);color:var(--text);font-family:Segoe UI,Roboto,Arial,sans-serif}
+.app{display:grid;grid-template-columns:180px minmax(760px,1fr) 360px;min-height:100vh} .sidebar{border-right:1px solid var(--line);padding:18px 14px;background:rgba(2,8,14,.88)} .brand{display:flex;gap:10px;align-items:center;font-size:22px;font-weight:700;margin-bottom:30px}
+.logo{width:34px;height:34px;border:1px solid var(--cyan);border-radius:10px;display:grid;place-items:center;box-shadow:0 0 24px #08d9ff55;color:var(--cyan)} .nav a{display:flex;gap:12px;color:var(--text);text-decoration:none;padding:13px 14px;border-radius:10px;margin:8px 0;border:1px solid transparent} .nav a.active,.nav a:hover{border-color:#0c8bb5;background:linear-gradient(90deg,#07314b,#082033)}
+.main{padding:18px} .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px} .connected{color:var(--green)} .grid{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:12px} .card{background:linear-gradient(180deg,rgba(9,28,43,.92),rgba(4,13,22,.92));border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 0 28px #0008} .big{grid-column:span 2} .wide{grid-column:span 4}
+h1,h2,h3,p{margin:0} h2{font-size:15px;margin-bottom:12px} .muted{color:var(--muted);font-size:12px} .metric{font-size:24px;font-weight:800} .green{color:var(--green)} .red{color:var(--red)} .cyan{color:var(--cyan)} .robot{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;margin:auto;background:radial-gradient(circle,#0b9fd055,#03111b 58%);border:1px solid #0db9e7;box-shadow:0 0 40px #08d9ff66;font-size:44px}
+.controls{display:grid;gap:10px} .btn{border:1px solid var(--line);border-radius:9px;padding:12px;color:var(--text);background:#0a1d2c;cursor:pointer;font-weight:700} .btn.safe{background:linear-gradient(180deg,#0b76a5,#064666);border-color:#0ebced} .btn.locked{background:#231018;color:#ff9ba8;border-color:#782332;cursor:not-allowed}
+.chart{height:220px;width:100%;background:linear-gradient(180deg,#061725,#03101a);border:1px solid #0c2a3f;border-radius:12px;padding:8px} table{width:100%;border-collapse:collapse;font-size:12px} td,th{border-bottom:1px solid #0d2a3d;padding:9px 7px;text-align:left} th{color:#9eb7c6;font-weight:600} .tag{padding:3px 8px;border-radius:999px;font-size:11px;border:1px solid} .greenTag{color:var(--green);border-color:#1aa965;background:#06351f} .redTag{color:var(--red);border-color:#a4303e;background:#351018}
+.side{padding:18px;border-left:1px solid var(--line);background:rgba(2,8,14,.76)} .hero{min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);border-radius:16px;background:radial-gradient(circle at top,#0c3a5a55,#06111c 65%)} .emblem{width:92px;height:92px;border-radius:24px;display:grid;place-items:center;border:1px solid #16d7ff;box-shadow:0 0 42px #08d9ff66;font-size:46px;margin-bottom:18px} .statusline{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px} .miniwrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px} .mini{background:#061523;border:1px solid #0e3249;border-radius:12px;padding:12px} .footer{position:fixed;bottom:10px;left:18px;color:#7aa;font-size:12px}
+</style></head><body>
+<div class="app">
+<aside class="sidebar"><div class="brand"><div class="logo">♛</div><div>AlSultanBot <span class="muted">v18.1 r1</span></div></div><nav class="nav"><a class="active" href="#dashboard">▦ Dashboard</a><a href="#markets">⌁ Markets</a><a href="#signals">◎ Signals</a><a href="#trades">▤ Paper Trades</a><a href="#wallets">◈ Wallets</a><a href="#risk">◇ Risk</a><a href="#governance">🛡 Governance</a><a href="#settings">⚙ Settings</a></nav><div class="footer">System Healthy · Read Only</div></aside>
+<main class="main" id="dashboard"><div class="top"><h1>Read-Only Live Public Paper Dashboard</h1><div>Binance Public Data · <span class="connected">Connected</span> · 2026-05-31T10:31:32.090256+00:00</div></div>
+<section class="grid"><div class="card big"><h2>Bot Status</h2><div class="robot">🤖</div><h2 class="green">MONITORING</h2><p class="muted">Live public data · paper wallet only · no real orders</p></div><div class="card big"><h2>Control Center</h2><div class="controls"><button class="btn safe" data-route="/api/dashboard-data">Refresh Now</button><button class="btn safe" data-route="#pause-refresh">Pause Auto Refresh</button><button class="btn safe" data-route="#wallet-1000">Wallet 1000</button><button class="btn safe" data-route="#wallet-10000">Wallet 10000</button><button class="btn safe" data-route="/api/export-index">Export CSV View</button><button class="btn safe" data-route="#governance">Open Governance</button><button class="btn safe" data-route="#alerts">Open Alerts</button><button class="btn locked" disabled title="Locked: live activation is not allowed.">🔒 LIVE Mode</button><button class="btn locked" disabled title="Locked: no live trading.">🔒 Start Live Trading</button><button class="btn locked" disabled title="Locked: no order endpoint or external submit.">🔒 Submit Order</button><button class="btn locked" disabled title="Locked: no external broker submit.">🔒 Close Position</button><button class="btn locked" disabled title="Locked: no API key input.">🔒 API Key Input</button></div></div>
+<div class="card"><h2>Virtual Used Notional</h2><div class="metric">$2,750.00</div><p class="muted">Capital utilization max 25.00%</p></div><div class="card"><h2>Unrealized PnL</h2><div class="metric red">$-2.31</div><p class="muted">Across 1000 / 10000 wallets</p></div><div class="card"><h2>Paper Trades</h2><div class="metric">8</div><p class="muted">Paper order only pass 100.00%</p></div><div class="card"><h2>Market Snapshots</h2><div class="metric">5</div><p class="muted">Public requests 5</p></div>
+<div class="card wide"><h2>Performance Overview</h2><svg class="chart" viewBox="0 0 900 220"><polyline points="0.0,201.3 150.0,177.2 300.0,6.0 450.0,198.6 600.0,203.8 750.0,202.1 900.0,204.0" fill="none" stroke="#08d9ff" stroke-width="3"/><polygon points="0,210 0.0,201.3 150.0,177.2 300.0,6.0 450.0,198.6 600.0,203.8 750.0,202.1 900.0,204.0 900,210" fill="#08d9ff22"/></svg></div>
+<div class="card big" id="wallets"><h2>Virtual Wallets</h2><div class="miniwrap"><div class='mini wallet-card' id='wallet-1000'><div class='muted'>Virtual Wallet</div><h3>$1,000.00</h3><p>Equity: <b>$999.79</b></p><p>Used: <b>$250.00</b> · Utilization: <b>25.00%</b></p></div><div class='mini wallet-card' id='wallet-10000'><div class='muted'>Virtual Wallet</div><h3>$10,000.00</h3><p>Equity: <b>$9,997.90</b></p><p>Used: <b>$2,500.00</b> · Utilization: <b>25.00%</b></p></div></div></div><div class="card big" id="alerts"><h2>Recent Alerts</h2><p class="green">● Governance PASS</p><p class="green">● Public market data loaded</p><p class="red">● Current virtual unrealized PnL: $-2.31</p><p class="red">● LIVE / API / Orders locked</p></div>
+<div class="card wide" id="markets"><h2>Live Public Market Snapshots</h2><table><thead><tr><th>Symbol</th><th>Last Price</th><th>24h %</th><th>Quote Volume</th></tr></thead><tbody><tr><td>BTCUSDT</td><td>$73,822.00</td><td class='green'>0.24%</td><td>$501,390,258.21</td></tr><tr><td>ETHUSDT</td><td>$2,018.98</td><td class='red'>-0.02%</td><td>$201,661,712.28</td></tr><tr><td>SOLUSDT</td><td>$82.63</td><td class='green'>0.23%</td><td>$77,762,594.91</td></tr><tr><td>BNBUSDT</td><td>$723.29</td><td class='green'>7.21%</td><td>$468,839,892.41</td></tr><tr><td>ADAUSDT</td><td>$0.24</td><td class='green'>0.55%</td><td>$12,330,338.88</td></tr></tbody></table></div>
+<div class="card wide" id="signals"><h2>Paper Signals</h2><table><thead><tr><th>Symbol</th><th>Side</th><th>Price</th><th>Score</th><th>Status</th></tr></thead><tbody><tr><td>BNBUSDT</td><td>BUY_PAPER</td><td>$723.29</td><td>0.8607</td><td>Paper Only</td></tr><tr><td>ADAUSDT</td><td>BUY_PAPER</td><td>$0.24</td><td>0.52765</td><td>Paper Only</td></tr><tr><td>BTCUSDT</td><td>BUY_PAPER</td><td>$73,822.00</td><td>0.5122</td><td>Paper Only</td></tr><tr><td>SOLUSDT</td><td>BUY_PAPER</td><td>$82.63</td><td>0.5115</td><td>Paper Only</td></tr><tr><td>ETHUSDT</td><td>WATCH_ONLY</td><td>$2,018.98</td><td>0.49915</td><td>Paper Only</td></tr></tbody></table></div>
+<div class="card wide" id="trades"><h2>Paper Trades Ledger</h2><table><thead><tr><th>Wallet</th><th>Symbol</th><th>Side</th><th>Entry</th><th>Qty</th><th>Notional</th><th>Unrealized</th><th>Status</th></tr></thead><tbody><tr><td>R18-0-WALLET-001000</td><td>BNBUSDT</td><td>BUY_PAPER</td><td>$723.29</td><td>0.0864107066</td><td>$62.50</td><td class='green'>$0.01</td><td><span class='tag greenTag'>Paper</span></td></tr><tr><td>R18-0-WALLET-001000</td><td>ADAUSDT</td><td>BUY_PAPER</td><td>$0.24</td><td>264.6062658764</td><td>$62.50</td><td class='green'>$0.01</td><td><span class='tag greenTag'>Paper</span></td></tr><tr><td>R18-0-WALLET-001000</td><td>BTCUSDT</td><td>BUY_PAPER</td><td>$73,822.00</td><td>0.0008466311</td><td>$62.50</td><td class='green'>$0.01</td><td><span class='tag greenTag'>Paper</span></td></tr><tr><td>R18-0-WALLET-001000</td><td>SOLUSDT</td><td>BUY_PAPER</td><td>$82.63</td><td>0.7563838799</td><td>$62.50</td><td class='green'>$0.01</td><td><span class='tag greenTag'>Paper</span></td></tr><tr><td>R18-0-WALLET-010000</td><td>BNBUSDT</td><td>BUY_PAPER</td><td>$723.29</td><td>0.8641070663</td><td>$625.00</td><td class='green'>$0.12</td><td><span class='tag greenTag'>Paper</span></td></tr><tr><td>R18-0-WALLET-010000</td><td>ADAUSDT</td><td>BUY_PAPER</td><td>$0.24</td><td>2646.0626587638</td><td>$625.00</td><td class='green'>$0.12</td><td><span class='tag greenTag'>Paper</span></td></tr><tr><td>R18-0-WALLET-010000</td><td>BTCUSDT</td><td>BUY_PAPER</td><td>$73,822.00</td><td>0.0084663109</td><td>$625.00</td><td class='green'>$0.08</td><td><span class='tag greenTag'>Paper</span></td></tr><tr><td>R18-0-WALLET-010000</td><td>SOLUSDT</td><td>BUY_PAPER</td><td>$82.63</td><td>7.5638387995</td><td>$625.00</td><td class='green'>$0.07</td><td><span class='tag greenTag'>Paper</span></td></tr></tbody></table></div>
+<div class="card wide" id="governance"><h2>Governance Locks</h2><table><thead><tr><th>Area</th><th>Observed</th><th>Required</th><th>Status</th></tr></thead><tbody><tr><td>live_public_market_data_only</td><td>True</td><td>True</td><td><span class='tag greenTag'>PASS</span></td></tr><tr><td>binance_public_market_data_only</td><td>True</td><td>True</td><td><span class='tag greenTag'>PASS</span></td></tr><tr><td>paper_orders_only</td><td>True</td><td>True</td><td><span class='tag greenTag'>PASS</span></td></tr><tr><td>virtual_capital_wallet_only</td><td>True</td><td>True</td><td><span class='tag greenTag'>PASS</span></td></tr><tr><td>paper_only</td><td>True</td><td>True</td><td><span class='tag greenTag'>PASS</span></td></tr><tr><td>no_api_key</td><td>True</td><td>True</td><td><span class='tag greenTag'>PASS</span></td></tr><tr><td>api_key_required</td><td>False</td><td>False</td><td><span class='tag greenTag'>PASS</span></td></tr><tr><td>api_key_input_allowed</td><td>False</td><td>False</td><td><span class='tag greenTag'>PASS</span></td></tr><tr><td>private_endpoint_used</td><td>False</td><td>False</td><td><span class='tag greenTag'>PASS</span></td></tr><tr><td>private_endpoints_allowed</td><td>False</td><td>False</td><td><span class='tag greenTag'>PASS</span></td></tr><tr><td>signed_request_used</td><td>False</td><td>False</td><td><span class='tag greenTag'>PASS</span></td></tr><tr><td>signed_requests_allowed</td><td>False</td><td>False</td><td><span class='tag greenTag'>PASS</span></td></tr></tbody></table></div></section>
+<style id="r56-live-dashboard-style">
+  #r56-live-dashboard { --bg:#050b12; --panel:#08131f; --panel2:#0b1826; --line:#16324a; --muted:#8aa5b8; --text:#e8f3ff; --green:#2ee66b; --red:#ff4d5e; --yellow:#ffcc44; --blue:#08d9ff; --gold:#e2b84b; margin:18px 0 26px; color:var(--text); font-family:Inter,Segoe UI,Arial,sans-serif; }
+  #r56-live-dashboard * { box-sizing:border-box; }
+  .r56-shell { background:linear-gradient(180deg,#07111d,#050b12); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:0 12px 34px #0007; }
+  .r56-header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px; }
+  .r56-brand { display:flex; align-items:center; gap:12px; }
+  .r56-logo { width:42px; height:42px; border-radius:13px; background:radial-gradient(circle at 30% 20%,#16e6ff,#07324d 52%,#06101a); display:flex; align-items:center; justify-content:center; font-weight:900; color:#fff; border:1px solid #1ca4d066; }
+  .r56-title h1 { margin:0; font-size:23px; letter-spacing:.2px; }
+  .r56-title p { margin:3px 0 0; color:var(--muted); font-size:12px; }
+  .r56-badges { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+  .r56-badge { border-radius:999px; padding:6px 11px; font-size:12px; font-weight:800; border:1px solid #ffffff22; }
+  .r56-badge.paper { color:#06110b; background:var(--green); } .r56-badge.live { color:#fff; background:var(--red); } .r56-badge.refresh { color:#bcecff; background:#092840; border-color:#08d9ff44; }
+  .r56-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
+  .r56-metric-card,.r56-edge-card,.r56-panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .r56-card-title { color:var(--muted); text-transform:uppercase; letter-spacing:.6px; font-size:11px; } .r56-card-value { font-size:25px; font-weight:900; margin:7px 0 3px; } .r56-card-subtitle { color:#69879a; font-size:11px; }
+  .r56-edges { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:14px; }
+  .r56-edge-card-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; } .r56-edge-card h3 { margin:0; font-size:17px; }
+  .r56-tier-badge { font-size:11px; font-weight:900; border-radius:999px; padding:4px 10px; } .r56-tier-badge.standard { color:#bdeeff; background:#092840; border:1px solid #08d9ff55; } .r56-tier-badge.strict { color:#fff1bc; background:#342500; border:1px solid #ffcc4455; }
+  .r56-edge-row { display:flex; justify-content:space-between; gap:12px; border-top:1px solid #ffffff0c; padding:7px 0; font-size:13px; } .r56-edge-row span { color:var(--muted); } .r56-ok { color:var(--green); } .r56-danger { color:var(--red); }
+  .r56-ttl-inline { margin-top:10px; } .r56-ttl-inline>div:first-child { display:flex; justify-content:space-between; color:var(--muted); font-size:12px; margin-bottom:5px; } .r56-ttl-bar { height:8px; background:#0d2133; border-radius:999px; overflow:hidden; } .r56-ttl-bar i { display:block; height:100%; border-radius:999px; }
+  .r56-chart-legend { display:flex; gap:18px; color:var(--muted); font-size:12px; margin-bottom:8px; flex-wrap:wrap; } .r56-dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; } .r56-dot.blue { background:#37a2ff; } .r56-dot.green { background:#2ee66b; } .r56-dot.gold { background:#e2b84b; }
+  .r56-chart-wrap { position:relative; background:#050e18; border:1px solid #12334e; border-radius:12px; padding:10px; } .r56-chart-svg { width:100%; height:250px; display:block; } .r56-line { fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; } .r56-line-e1 { stroke:#37a2ff; } .r56-line-e2 { stroke:#2ee66b; } .r56-line-combined { stroke:#e2b84b; stroke-dasharray:9 7; } .r56-zero-line { stroke:#ffffff22; stroke-dasharray:4 4; } .r56-chart-axis { display:flex; justify-content:space-between; color:#6c8798; font-size:11px; } .r56-chart-empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#7f95a6; font-size:13px; pointer-events:none; }
+  .r56-two-col { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; } .r56-panel h3 { margin:0 0 10px; font-size:15px; } .r56-roi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; } .r56-roi-box { background:var(--panel2); border:1px solid #14324b; border-radius:10px; padding:11px; } .r56-roi-box span { color:var(--muted); font-size:11px; } .r56-roi-box strong { display:block; margin-top:5px; font-size:19px; }
+  .r56-alert { border-radius:10px; padding:9px 10px; margin:7px 0; font-size:12px; border:1px solid #ffffff18; } .r56-alert-red { color:#ffd8dd; background:#3b0711; border-color:#ff4d5e55; } .r56-alert-yellow { color:#fff5cd; background:#332800; border-color:#ffcc4455; } .r56-alert-blue { color:#c8f4ff; background:#062535; border-color:#08d9ff55; } .r56-alert-green { color:#caffd9; background:#062b16; border-color:#2ee66b55; }
+  .r56-table { width:100%; border-collapse:collapse; font-size:12px; } .r56-table th { text-align:left; color:#8aa5b8; border-bottom:1px solid #1b3a52; padding:8px 7px; } .r56-table td { border-bottom:1px solid #ffffff0b; padding:8px 7px; } .r56-win { color:var(--green); font-weight:900; } .r56-loss { color:var(--red); font-weight:900; } .r56-empty-row { text-align:center; color:#7f95a6; padding:18px!important; }
+  @media (max-width:900px) { .r56-metrics,.r56-edges,.r56-two-col { grid-template-columns:1fr; } .r56-header { align-items:flex-start; flex-direction:column; } }
+</style>
+<section id="r56-portfolio" data-compat="dashboard-r56-patch-v1">
+  <span style="display:none">Portfolio — Edge Performance (r56) · No signals yet · TTL Alpha · Kelly fraction</span>
+<section id="r56-live-dashboard" data-auto-refresh-ms="5000" data-paper-mode-only="true">
+  <div class="r56-shell">
+    <header class="r56-header">
+      <div class="r56-brand"><div class="r56-logo">AS</div><div class="r56-title"><h1>AlSultanBot Paper Trading Dashboard</h1><p>Paper Trading Dashboard v0.45.7 · Last update UTC: 2026-06-05T09:58:46</p></div></div>
+      <div class="r56-badges"><span class="r56-badge paper">● Paper Mode</span><span class="r56-badge refresh">Auto refresh: 5s</span></div>
+    </header>
+    <div class="r56-metrics">
+      
+    <section class="r56-metric-card">
+      <div class="r56-card-title">Total Signals</div>
+      <div class="r56-card-value" style="color:#e8f3ff">0</div>
+      <div class="r56-card-subtitle">Edge #1 + Edge #2 ledgers</div>
+    </section>
+    
+      
+    <section class="r56-metric-card">
+      <div class="r56-card-title">Portfolio Win Rate</div>
+      <div class="r56-card-value" style="color:#91a4b7">—</div>
+      <div class="r56-card-subtitle">Target: ≥ 50%</div>
+    </section>
+    
+      
+    <section class="r56-metric-card">
+      <div class="r56-card-title">Net R (total)</div>
+      <div class="r56-card-value" style="color:#2ee66b">+0.00R</div>
+      <div class="r56-card-subtitle">R-multiples</div>
+    </section>
+    
+      
+    <section class="r56-metric-card">
+      <div class="r56-card-title">P&amp;L ($)</div>
+      <div class="r56-card-value" style="color:#2ee66b">+$0</div>
+      <div class="r56-card-subtitle">$200 risk per trade</div>
+    </section>
+    
+    </div>
+    <div class="r56-edges">
+      
+    <section class="r56-edge-card">
+      <div class="r56-edge-card-head">
+        <h3>Edge #1</h3>
+        <span class="r56-tier-badge standard">Standard</span>
+      </div>
+      <div class="r56-edge-row"><span>OOS baseline</span><strong>52.4%</strong></div>
+      <div class="r56-edge-row"><span>Live WR</span><strong style="color:#91a4b7">—</strong></div>
+      <div class="r56-edge-row"><span>Signals</span><strong>0</strong></div>
+      <div class="r56-edge-row"><span>Net R</span><strong style="color:#2ee66b">+0.00R</strong></div>
+      <div class="r56-edge-row"><span>Consecutive Loss</span><strong class="r56-ok">0</strong></div>
+      <div class="r56-edge-row"><span>Mechanism</span><strong>Liquidation Cascade</strong></div>
+      <div class="r56-ttl-inline">
+        <div><span>TTL</span><strong style="color:#2ee66b">HEALTHY</strong></div>
+        <div class="r56-ttl-bar"><i style="width:100.0%;background:#2ee66b"></i></div>
+      </div>
+    </section>
+    
+      
+    <section class="r56-edge-card">
+      <div class="r56-edge-card-head">
+        <h3>Edge #2</h3>
+        <span class="r56-tier-badge strict">Strict</span>
+      </div>
+      <div class="r56-edge-row"><span>OOS baseline</span><strong>54.9%</strong></div>
+      <div class="r56-edge-row"><span>Live WR</span><strong style="color:#91a4b7">—</strong></div>
+      <div class="r56-edge-row"><span>Signals</span><strong>0</strong></div>
+      <div class="r56-edge-row"><span>Net R</span><strong style="color:#2ee66b">+0.00R</strong></div>
+      <div class="r56-edge-row"><span>Consecutive Loss</span><strong class="r56-ok">0</strong></div>
+      <div class="r56-edge-row"><span>Mechanism</span><strong>Funding Rate Reversion</strong></div>
+      <div class="r56-ttl-inline">
+        <div><span>TTL</span><strong style="color:#2ee66b">HEALTHY</strong></div>
+        <div class="r56-ttl-bar"><i style="width:100.0%;background:#2ee66b"></i></div>
+      </div>
+    </section>
+    
+    </div>
+    <section class="r56-panel"><h3>Cumulative Net R</h3>
+      <div class="r56-chart-legend">
+        <span><i class="r56-dot blue"></i>Edge #1 cumulative</span>
+        <span><i class="r56-dot green"></i>Edge #2 cumulative</span>
+        <span><i class="r56-dot gold"></i>Combined cumulative</span>
+      </div>
+      <div class="r56-chart-wrap">
+        <div class="r56-chart-empty">No signal data yet — chart will populate after paper ledgers receive observations.</div>
+        <svg viewBox="0 0 760 220" class="r56-chart-svg" role="img" aria-label="Cumulative Net R chart">
+          <line x1="0" y1="110.0" x2="760" y2="110.0" class="r56-zero-line" />
+          <polyline points="" class="r56-line r56-line-e1" />
+          <polyline points="" class="r56-line r56-line-e2" />
+          <polyline points="" class="r56-line r56-line-combined" />
+        </svg>
+        <div class="r56-chart-axis"><span>Signal index / time</span><span>Cumulative Net R</span></div>
+      </div>
+    </section>
+    <div class="r56-two-col">
+      <section class="r56-panel"><h3>TTL Health Bars</h3>
+        <div class="r56-edge-row"><span>Edge #1 Status</span><strong style="color:#2ee66b">HEALTHY</strong></div>
+        <div class="r56-ttl-bar"><i style="width:100.0%;background:#2ee66b"></i></div>
+        <div class="r56-edge-row"><span>Breach threshold</span><strong>25%</strong></div>
+        <div class="r56-edge-row"><span>Next review</span><strong>30 days remaining</strong></div>
+        <br>
+        <div class="r56-edge-row"><span>Edge #2 Status</span><strong style="color:#2ee66b">HEALTHY</strong></div>
+        <div class="r56-ttl-bar"><i style="width:100.0%;background:#2ee66b"></i></div>
+        <div class="r56-edge-row"><span>Breach threshold</span><strong>40%</strong></div>
+        <div class="r56-edge-row"><span>Next review</span><strong>30 days remaining</strong></div>
+      </section>
+      <section class="r56-panel"><h3>ROI Projection</h3>
+        <div class="r56-roi-grid">
+          <div class="r56-roi-box"><span>Annualized ROI %</span><strong>—</strong></div>
+          <div class="r56-roi-box"><span>Annualized P&L ($)</span><strong>—</strong></div>
+          <div class="r56-roi-box"><span>Kelly Fraction</span><strong>3.26%</strong><small>Review only — not activated</small></div>
+        </div>
+        <p style="color:#7895a7;font-size:12px;margin:10px 0 0">Requires 10+ signals · Formula uses Net R, days since start, $200 risk, and $20,000 paper equity.</p>
+      </section>
+    </div>
+    <section class="r56-panel" style="margin-top:14px"><h3>System Alerts</h3><div class="r56-alert r56-alert-green">NO_ALERTS: Both edges within normal parameters.</div></section>
+    <section class="r56-panel" style="margin-top:14px"><h3>Recent Signals Table</h3><table class="r56-table"><thead><tr><th>Time</th><th>Edge</th><th>Symbol</th><th>Direction</th><th>Entry</th><th>Exit</th><th>Outcome</th><th>Net R</th></tr></thead><tbody><tr><td colspan="8" class="r56-empty-row">No signals yet — no recent signals yet.</td></tr></tbody></table></section>
+  </div>
+</section>
+</section>
+<script id="r56-live-dashboard-autorefresh">
+(function(){
+  window.R56_LIVE_AUTO_REFRESH_MS = 5000;
+  if (!window.__r56AutoRefreshInstalled) {
+    window.__r56AutoRefreshInstalled = true;
+    setInterval(function(){
+      if (window.r56AutoRefreshPaused === true) return;
+      location.reload();
+    }, window.R56_LIVE_AUTO_REFRESH_MS);
+  }
+})();
+</script>
+
+</main>
+<aside class="side"><div class="hero"><div class="emblem">♛</div><h1>AlSultanBot</h1><p class="cyan">AI-Powered Trading Companion</p><div class="statusline"><span class="tag greenTag">Public Data</span><span class="tag greenTag">Paper Wallet</span><span class="tag redTag">Live Locked</span></div></div><div class="miniwrap"><div class="mini"><h2>Mode</h2><h3 class="cyan">PAPER / READ ONLY</h3></div><div class="mini"><h2>Candidate</h2><h3>COMBINED_BALANCED_BREATHING_ROOM</h3></div><div class="mini"><h2>API Key</h2><h3 class="red">DISABLED</h3></div><div class="mini"><h2>Real Orders</h2><h3 class="red">BLOCKED</h3></div></div></aside></div>
+<script>
+let autoRefresh=true;document.querySelectorAll('.btn.safe').forEach(btn=>{btn.addEventListener('click',async()=>{const route=btn.dataset.route;if(route==='#pause-refresh'){autoRefresh=!autoRefresh;btn.textContent=autoRefresh?'Pause Auto Refresh':'Resume Auto Refresh';return;}if(route&&route.startsWith('#')){document.querySelector(route)?.scrollIntoView({behavior:'smooth'});return;}if(route==='/api/dashboard-data'){location.reload();return;}if(route==='/api/export-index'){window.open('/api/export-index','_blank');return;}});});setInterval(()=>{if(autoRefresh)location.reload();},5000);
+</script></body></html>

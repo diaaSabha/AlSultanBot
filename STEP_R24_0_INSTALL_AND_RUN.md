@@ -1,0 +1,39 @@
+# Mega Step r24.0 — Install and Run
+
+```powershell
+python tools\audit_step_r24_0_read_only_exchange_adapter_boundary.py
+python -m unittest tests.test_read_only_exchange_adapter_boundary_review -v
+python -u -m data.read_only_exchange_adapter_boundary_review --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+read_only_exchange_adapter_boundary_status=READ_ONLY_EXCHANGE_ADAPTER_BOUNDARY_REVIEW_COMPLETED
+read_only_exchange_adapter_boundary_decision=READ_ONLY_EXCHANGE_ADAPTER_BOUNDARY_READY_FOR_CREDENTIAL_VAULT_DRY_INTERFACE_REVIEW_NO_ACTIVATION
+version=0.45.7.22-r24.0
+adapter_contract_count>=8
+unsafe_allowed_contract_count=0
+unsafe_runtime_enabled_contract_count=0
+simulation_scenario_pass_percent=100.0
+future_activation_gate_allowed_now_count=0
+read_only_exchange_adapter_boundary_passed=True
+api_key_input_allowed=False
+api_key_loaded=False
+credential_runtime_enabled=False
+read_only_account_endpoint_executed=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+next_credential_vault_dry_interface_review_allowed=True
+next_read_only_private_endpoint_execution_allowed=False
+next_signed_request_execution_allowed=False
+next_order_endpoint_activation_allowed=False
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

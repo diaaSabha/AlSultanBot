@@ -1,0 +1,34 @@
+# Step r13.23-Mega — Install and Run
+
+```powershell
+python tools\audit_step_r13_23_mega_paperbroker_shadow_readiness.py
+python -m unittest tests.test_paperbroker_shadow_readiness_contract_freeze_mega -v
+python -u -m research.paperbroker_shadow_readiness_contract_freeze_mega --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+paperbroker_shadow_readiness_contract_freeze_mega_status=PAPERBROKER_SHADOW_READINESS_CONTRACT_FREEZE_MEGA_COMPLETED
+paperbroker_shadow_readiness_contract_freeze_mega_decision=PAPERBROKER_SHADOW_READINESS_CONTRACT_FREEZE_MEGA_READY_FOR_PAPERBROKER_SHADOW_DRY_RUN_NO_ORDERS
+contract_field_count>=18
+dry_plan_step_count>=5
+frozen_artifact_integrity_passed=True
+contract_frozen=True
+no_execution_dry_plan_created=True
+paper_execution_enabled=False
+paperbroker_shadow_execution_enabled=False
+paperbroker_record_created=False
+paper_order_request_created=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_paperbroker_shadow_dry_run_no_orders_allowed=True
+next_paperbroker_shadow_execution_allowed=False
+next_paper_order_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

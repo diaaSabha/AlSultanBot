@@ -1,0 +1,9 @@
+
+python tools/audit_r60_1_market_data_engine_v2.py
+python -m unittest tests.test_market_data_engine_v2_r60_1
+python -u -m data.institutional_market_data_engine_r60_1 --overwrite --progress --allow-public-network --symbols BTCUSDT,BNBUSDT,ETHUSDT,SOLUSDT
+
+Get-Content memory\institutional_runner_v2\r60_1_market_snapshot_latest.json
+Get-Content memory\institutional_runner_v2\r60_1_symbol_features_latest.csv
+Get-Content memory\institutional_runner_v2\r60_1_market_snapshot_audit.csv
+Get-Content memory\institutional_runner_v2\r60_1_source_of_truth.json

@@ -1,0 +1,32 @@
+r58.1-r2b — Dashboard Compatibility Hotfix Commands
+Run from:
+cd C:\Users\Razer\Desktop\AlSultanBot_CleanFull_Rebuild_v0_45_4_2
+
+1) Audit:
+python tools/audit_r58_1_r2b_dashboard_compatibility_hotfix.py
+
+2) Targeted tests:
+python -m unittest tests.test_dashboard_compatibility_hotfix_r58_1_r2b
+
+3) Run dashboard compatibility mirror after r58.1-r2 produces outputs:
+python -u -m data.dashboard_compatibility_mirror_r58_1_r2b --overwrite --progress --write-html-snapshot
+
+4) Check status:
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\dashboard_compatibility_status.json
+
+5) Check legacy-compatible files for old dashboard:
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_realtime_24h_public_paper_runner_ttl5\r58_1_portfolio_pnl_timeseries.csv -Tail 20
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_realtime_24h_public_paper_runner_ttl5\r58_1_closed_paper_positions.csv -Tail 20
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_realtime_24h_public_paper_runner_ttl5\dashboard_compatibility_status.json
+
+6) Optional built-in dashboard if streamlit exists:
+streamlit run dashboard\r58_1_r2_public_paper_dashboard.py
+
+7) Optional static HTML dashboard snapshot:
+Start-Process memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\dashboard_snapshot.html
+
+Important:
+- This hotfix does not run the bot.
+- This hotfix does not fetch network data.
+- This hotfix does not change runner/strategy logic.
+- This hotfix only mirrors r58.1-r2 output files to dashboard-compatible paths/names.

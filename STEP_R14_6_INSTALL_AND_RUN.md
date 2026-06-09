@@ -1,0 +1,58 @@
+# Mega Step r14.6 — Install and Run
+
+```powershell
+python tools\audit_step_r14_6_limited_paper_observation.py
+python -m unittest tests.test_limited_paper_observation_review_stability_metrics_mega_pack -v
+python -u -m research.limited_paper_observation_review_stability_metrics_mega_pack --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+limited_paper_observation_status=LIMITED_PAPER_OBSERVATION_REVIEW_STABILITY_METRICS_MEGA_PACK_COMPLETED
+limited_paper_observation_decision=LIMITED_PAPER_OBSERVATION_STABILITY_READY_FOR_EXTENDED_PAPER_OBSERVATION_REVIEW
+version=0.45.6.99-r14.6
+target_candidate_id=COMBINED_BALANCED_BREATHING_ROOM
+source_first_pilot_decision=LIMITED_CONTROLLED_PAPER_MODE_FIRST_PILOT_CYCLE_COMPLETED_READY_FOR_OBSERVATION_REVIEW
+source_first_pilot_marker=FIRST_LIMITED_CONTROLLED_PAPER_CYCLE_COMPLETED
+source_pilot_position_count=3
+source_close_order_count=3
+source_close_fill_count=3
+ledger_integrity_pass_percent=100.0
+pnl_reconciliation_pass_percent=100.0
+position_close_fill_consistency_pass_percent=100.0
+stability_metric_pass_percent=100.0
+failed_close_diagnostic_pass_percent=100.0
+governance_audit_pass_percent=100.0
+pilot_net_pnl_usd=0.581
+pilot_fee_slippage_usd=0.009
+pilot_win_count=2
+pilot_loss_count=1
+daily_loss_guard_usd=150.0
+exposure_cap_usd=8400.0
+observation_stability_marker=LIMITED_PAPER_OBSERVATION_STABLE_READY_FOR_EXTENDED_REVIEW
+paper_observation_review_only=True
+no_expansion=True
+new_paper_positions_created_now=False
+new_paper_close_orders_created_now=False
+paper_position_count_expanded=False
+paper_close_external_submit_allowed=False
+paper_close_order_submitted_to_external_broker=False
+paper_close_order_sent_to_broker=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+network_used=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_extended_limited_paper_observation_review_allowed=True
+next_expand_paper_position_count_allowed=False
+next_paper_close_external_submit_allowed=False
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

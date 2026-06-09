@@ -1,0 +1,34 @@
+# Step r13.28-Mega — Install and Run
+
+```powershell
+python tools\audit_step_r13_28_mega_local_paper_fill.py
+python -m unittest tests.test_local_paper_fill_simulation_readback_mega -v
+python -u -m research.local_paper_fill_simulation_readback_mega --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+local_paper_fill_simulation_readback_mega_status=LOCAL_PAPER_FILL_SIMULATION_READBACK_MEGA_COMPLETED
+local_paper_fill_simulation_readback_mega_decision=LOCAL_PAPER_FILL_SIMULATION_READBACK_MEGA_READY_FOR_PAPER_POSITION_LIFECYCLE_MONITOR_REVIEW
+source_paper_order_candidate_count>0
+local_paper_fill_count>0
+local_paper_fill_success_share_percent=100.0
+fill_readback_match_percent=100.0
+fill_reconciliation_diff_count=0
+submit_violation_count=0
+real_order_violation_count=0
+paper_fill_simulated=True
+paper_order_request_created=False
+paper_order_submitted=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_paper_position_lifecycle_monitor_review_allowed=True
+next_paper_order_submit_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

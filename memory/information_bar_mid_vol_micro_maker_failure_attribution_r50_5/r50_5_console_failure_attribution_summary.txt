@@ -1,0 +1,34 @@
+r50_5_status=MID_VOL_MICRO_MAKER_FAILURE_ATTRIBUTION_COMPLETED
+r50_5_decision=MID_VOL_MICRO_MAKER_FAILURE_ATTRIBUTION_READY_FOR_REVIEW_NO_RUNTIME_CHANGE
+version=0.45.7.50-r50.5
+--- FAILURE ATTRIBUTION CONSTRAINTS ---
+diagnostic_mode=MID_VOL_MICRO_MAKER_FAILURE_ATTRIBUTION_ONLY
+redesign_created=False
+new_candidate_created=False
+grid_search_allowed=False
+threshold_tuning_allowed=False
+network_used=False
+orders_disabled=True
+paper_start_disabled=True
+--- SOURCE METRICS ---
+r50_4_trade_count=13
+r50_4_pnl_net_usd=1.454235
+r50_4_gross_win_rate_percent=46.153846
+expanded_pair_count=9
+zero_trade_pair_count=5
+positive_subcell_count=2
+--- PRIMARY ROOT CAUSES ---
+1. SAMPLE_SCARCITY_PLUS_WIN_RATE_DECAY | trade_count=13; pnl_net=1.454235; gross_win_rate=46.153846; cost_drag=16.239111
+2. SIGNAL_SCARCITY_ACROSS_EXPANDED_PAIRS | zero_trade_pair_count=5; expanded_pair_count=9
+3. POSITIVE_SUBCELL_EXISTS_BUT_UNDERPOWERED | positive_subcell_count=2; minimum_trade_count_required=30
+4. GATE_PRESSURE_CONSTRAINS_SAMPLE_SIZE | COOLDOWN_EVENT_BARS_ACTIVE=0.004984%;FAST_PRICE_APPROACH_CANCEL_GUARD=3.104909%;NO_DIRECTION_AFTER_REPAIR_LOGIC=12.903065%
+5. TCA_COVERAGE_GAP_LIMITS_UNIVERSE | symbols_without_source_derived_tca=BNBUSDT
+--- POSITIVE SUB-CELL REVIEW ---
+ADAUSDT tick_imbalance trades=6 pnl_net=9.268604 win_rate=83.333333% status=POSITIVE_SUBCELL_SAMPLE_TOO_SMALL
+LINKUSDT tick_imbalance trades=1 pnl_net=0.095229 win_rate=100.0% status=POSITIVE_SUBCELL_SAMPLE_TOO_SMALL
+ADAUSDT dollar_imbalance trades=2 pnl_net=-2.733109 win_rate=0.0% status=NEGATIVE_OR_FLAT_SUBCELL
+LINKUSDT dollar_imbalance trades=4 pnl_net=-5.17649 win_rate=0.0% status=NEGATIVE_OR_FLAT_SUBCELL
+--- FINAL VERDICT ---
+blocker_count=4
+r50_5_passed=True
+next_step_allowed=R50_6_OR_R51_OPERATOR_REVIEW_REQUIRED_NO_PAPER_START

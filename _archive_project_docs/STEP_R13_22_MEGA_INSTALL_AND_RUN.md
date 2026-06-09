@@ -1,0 +1,34 @@
+# Step r13.22-Mega — Install and Run
+
+```powershell
+python tools\audit_step_r13_22_mega_virtual_lifecycle.py
+python -m unittest tests.test_virtual_lifecycle_shadow_readiness_mega_review -v
+python -u -m research.virtual_lifecycle_shadow_readiness_mega_review --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+virtual_lifecycle_shadow_readiness_mega_review_status=VIRTUAL_LIFECYCLE_SHADOW_READINESS_MEGA_REVIEW_COMPLETED
+virtual_lifecycle_shadow_readiness_mega_review_decision=VIRTUAL_LIFECYCLE_SHADOW_READINESS_MEGA_REVIEW_READY_FOR_PAPERBROKER_SHADOW_READINESS_REVIEW
+candidate_count=2000
+candidate_symbol_count>=6
+candidate_timeframe_count>=3
+candidate_state_count>=3
+lifecycle_group_count>=12
+positive_lifecycle_group_count>=3
+avg_virtual_r>=0.01
+positive_outcome_share_percent>=50
+exit_quality_pass_share_percent>=55
+stability_pass_share_percent>=60
+official_pnl_created=False
+trading_signal_created=False
+paperbroker_record_created=False
+paper_order_request_created=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_paperbroker_shadow_readiness_review_allowed=True
+next_paperbroker_shadow_execution_allowed=False
+blocker_summary=[]
+```

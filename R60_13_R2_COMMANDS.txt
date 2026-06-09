@@ -1,0 +1,12 @@
+
+python tools/audit_r60_13_r2_hwm_aware_momentum_failure.py
+python -m unittest tests.test_hwm_aware_momentum_failure_r60_13_r2
+python -u -m data.hwm_aware_momentum_failure_calibration_r60_13_r2 --overwrite --progress
+
+Get-Content memory\institutional_runner_v2\r60_13_r2_exit_intelligence_engine_latest.json
+Get-Content memory\institutional_runner_v2\r60_13_r2_position_state_latest.json
+Get-Content memory\institutional_runner_v2\r60_13_r2_exit_decision_ledger.csv
+Get-Content memory\institutional_runner_v2\r60_13_r2_closed_observations.csv
+Get-Content memory\institutional_runner_v2\r60_13_r2_latest_runtime_status_exit_engine.json
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\latest_runtime_status.json
+Get-Content memory\institutional_runner_v2\r60_13_r2_source_of_truth.json

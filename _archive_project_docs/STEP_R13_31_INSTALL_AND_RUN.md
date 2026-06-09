@@ -1,0 +1,39 @@
+# Step r13.31 — Install and Run
+
+```powershell
+python tools\audit_step_r13_31_observation_only_integration.py
+python -m unittest tests.test_exit_repair_observation_only_integration_mega_pack -v
+python -u -m research.exit_repair_observation_only_integration_mega_pack --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+exit_repair_observation_only_integration_status=EXIT_REPAIR_OBSERVATION_ONLY_INTEGRATION_MEGA_PACK_COMPLETED
+exit_repair_observation_only_integration_decision=EXIT_REPAIR_OBSERVATION_ONLY_INTEGRATION_READY_FOR_PAPER_LIFECYCLE_SHADOW_EVALUATION_MEGA_PACK
+version=0.45.6.81-r13.31
+target_candidate_id=COMBINED_BALANCED_BREATHING_ROOM
+observation_feed_count=120
+observation_feed_coverage_percent=100.0
+reporting_feed_created_percent=100.0
+readonly_guard_pass_percent=100.0
+no_influence_guard_pass_percent=100.0
+advisory_vs_observation_match_percent=100.0
+bridge_influence_allowed=False
+observation_influence_allowed=False
+virtual_trader_decision_override_allowed=False
+orchestrator_influence_allowed=False
+risk_engine_influence_allowed=False
+paper_close_order_created=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_paper_lifecycle_shadow_evaluation_mega_pack_allowed=True
+next_runtime_exit_logic_change_allowed=False
+next_paper_close_order_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

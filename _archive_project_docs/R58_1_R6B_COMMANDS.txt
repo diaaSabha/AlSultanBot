@@ -1,0 +1,5 @@
+cd C:\Users\Razer\Desktop\AlSultanBot_CleanFull_Rebuild_v0_45_4_2
+python tools/audit_r58_1_r6b_legacy_dashboard_style_restoration.py
+python -m unittest tests.test_legacy_dashboard_style_restoration_r58_1_r6b
+python -u -m data.legacy_dashboard_style_restoration_r58_1_r6b
+Start-Process memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\dashboard_snapshot.html

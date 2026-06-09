@@ -1,0 +1,37 @@
+# Step r13.25-Mega — Install and Run
+
+```powershell
+python tools\audit_step_r13_25_mega_controlled_shadow_observation.py
+python -m unittest tests.test_controlled_paperbroker_shadow_observation_mega -v
+python -u -m research.controlled_paperbroker_shadow_observation_mega --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+controlled_paperbroker_shadow_observation_mega_status=CONTROLLED_PAPERBROKER_SHADOW_OBSERVATION_MEGA_COMPLETED
+controlled_paperbroker_shadow_observation_mega_decision=CONTROLLED_PAPERBROKER_SHADOW_OBSERVATION_MEGA_READY_FOR_PAPERBROKER_CONTROLLED_PAPER_ORDER_CONTRACT_REVIEW
+source_shadow_dry_record_count=500
+observation_record_count=500
+observation_readback_match_percent=100.0
+observation_reconciliation_diff_count=0
+order_violation_count=0
+shadow_observation_only=True
+shadow_records_only=True
+paperbroker_shadow_execution_enabled=False
+paper_execution_enabled=False
+paperbroker_controlled_paper_order_enabled=False
+paper_order_request_created=False
+paper_order_fill_created=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_paperbroker_controlled_paper_order_contract_review_allowed=True
+next_paperbroker_controlled_paper_order_execution_allowed=False
+next_paper_order_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

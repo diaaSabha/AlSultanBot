@@ -1,0 +1,12 @@
+
+python tools/audit_r60_11_1h_public_paper_observation.py
+python -m unittest tests.test_1h_public_paper_observation_r60_11
+python -u -m data.one_hour_public_paper_observation_r60_11 --overwrite --progress --allow-public-network --enable-legacy-dashboard --symbol BTCUSDT --cycles 60 --sleep-seconds 60
+
+Get-Content memory\institutional_runner_v2\r60_11_1h_public_paper_observation_latest.json
+Get-Content memory\institutional_runner_v2\r60_11_1h_public_paper_observation_cycles.csv
+Get-Content memory\institutional_runner_v2\r60_11_1h_public_paper_observation_history.csv
+Get-Content memory\institutional_runner_v2\r60_11_persistent_runtime_state.json
+Get-Content memory\institutional_runner_v2\r60_11_latest_runtime_status_observation.json
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\latest_runtime_status.json
+Get-Content memory\institutional_runner_v2\r60_11_source_of_truth.json

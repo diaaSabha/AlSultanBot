@@ -1,0 +1,39 @@
+# Step r13.30-r5 — Install and Run
+
+```powershell
+python tools\audit_step_r13_30_r5_limited_mc_wf.py
+python -m unittest tests.test_exit_repair_limited_monte_carlo_walk_forward_review -v
+python -u -m research.exit_repair_limited_monte_carlo_walk_forward_review --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+exit_repair_limited_monte_carlo_walk_forward_status=EXIT_REPAIR_LIMITED_MONTE_CARLO_WALK_FORWARD_REVIEW_COMPLETED
+exit_repair_limited_monte_carlo_walk_forward_decision=EXIT_REPAIR_LIMITED_MONTE_CARLO_WALK_FORWARD_READY_FOR_EXIT_REPAIR_CONTRACT_FREEZE_REVIEW
+target_candidate_id=COMBINED_BALANCED_BREATHING_ROOM
+target_candidate_trade_count>=100
+target_net_pnl_usd>0
+target_profit_factor>=1.0
+target_average_net_bps>0
+monte_carlo_run_count=64
+mc_pass_share_percent>=70.0
+mc_positive_share_percent>=70.0
+mc_decision_flip_percent<=25.0
+walk_forward_window_count>=6
+wf_pass_share_percent>=70.0
+wf_positive_share_percent>=70.0
+wf_top_window_pnl_concentration_percent<=45.0
+paper_close_order_created=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_exit_repair_contract_freeze_review_allowed=True
+next_runtime_exit_logic_change_allowed=False
+next_paper_close_order_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

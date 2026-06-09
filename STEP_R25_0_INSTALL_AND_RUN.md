@@ -1,0 +1,54 @@
+# Mega Step r25.0 — Install and Run
+
+```powershell
+python tools\audit_step_r25_0_consolidated_pre_private_pre_live_infrastructure.py
+python -m unittest tests.test_consolidated_pre_private_pre_live_infrastructure_mega_pack -v
+python -u -m data.consolidated_pre_private_pre_live_infrastructure_mega_pack --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+consolidated_pre_private_pre_live_status=CONSOLIDATED_PRE_PRIVATE_PRE_LIVE_INFRASTRUCTURE_MEGA_PACK_COMPLETED
+consolidated_pre_private_pre_live_decision=CONSOLIDATED_PRE_PRIVATE_PRE_LIVE_INFRASTRUCTURE_READY_FOR_EXTENDED_PAPER_OBSERVATION_NO_ACTIVATION
+version=0.45.7.23-r25.0
+dry_credential_contract_count>=4
+real_secret_contract_count=0
+credential_storage_enabled_count=0
+offline_fake_signature_simulation_count>=3
+offline_fake_signature_pass_percent=100.0
+real_signed_request_simulation_count=0
+network_signature_send_count=0
+mock_adapter_method_count>=6
+mock_runtime_enabled_count=0
+runtime_guard_count>=8
+runtime_guard_pass_percent=100.0
+operator_approval_stage_count>=5
+dashboard_safety_panel_count>=6
+dashboard_action_enabled_count=0
+pre_live_final_gap_count>=7
+consolidated_pre_private_pre_live_passed=True
+critical_gate_fail_count=0
+high_gate_fail_count=0
+real_credentials_loaded=False
+api_key_input_allowed=False
+api_key_loaded=False
+real_signed_request_created=False
+signed_request_used=False
+read_only_account_endpoint_executed=False
+private_endpoint_used=False
+order_endpoint_used=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+next_extended_paper_observation_allowed=True
+next_real_credential_allowed=False
+next_api_key_activation_allowed=False
+next_private_endpoint_execution_allowed=False
+next_real_signed_request_allowed=False
+next_order_endpoint_activation_allowed=False
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

@@ -1,0 +1,67 @@
+# Mega Step r14.8 — Install and Run
+
+```powershell
+python tools\audit_step_r14_8_paper_pilot_continuation.py
+python -m unittest tests.test_paper_pilot_continuation_review_controlled_cycle_scaling_readiness -v
+python -u -m research.paper_pilot_continuation_review_controlled_cycle_scaling_readiness --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+paper_pilot_continuation_status=PAPER_PILOT_CONTINUATION_REVIEW_CONTROLLED_CYCLE_SCALING_READINESS_COMPLETED
+paper_pilot_continuation_decision=PAPER_PILOT_CONTINUATION_READY_FOR_CONTROLLED_EXTENDED_CYCLE_WINDOW_REVIEW
+version=0.45.7.01-r14.8
+target_candidate_id=COMBINED_BALANCED_BREATHING_ROOM
+source_extended_observation_decision=EXTENDED_LIMITED_PAPER_OBSERVATION_STABLE_READY_FOR_PAPER_PILOT_CONTINUATION_REVIEW
+source_extended_cycle_count=7
+source_total_net_pnl_usd=1.911
+source_positive_cycle_share_percent=71.4285714286
+source_max_cycle_drawdown_usd=0.121
+source_failed_close_total=0
+source_ledger_drift_total=0
+continuation_readiness_pass_percent=100.0
+risk_budget_utilization_pass_percent=100.0
+drawdown_budget_utilization_percent=0.0806666667
+exposure_budget_utilization_percent=3.5714285714
+tolerance_readiness_pass_percent=100.0
+kill_switch_persistence_pass_percent=100.0
+operator_continuation_gate_count=7
+operator_continuation_gate_pass_percent=100.0
+operator_continuation_approval_granted_now_count=0
+governance_audit_pass_percent=100.0
+current_cycle_count=7
+next_review_candidate_cycle_count=14
+max_pilot_paper_positions=3
+daily_loss_guard_usd=150.0
+exposure_cap_usd=8400.0
+max_pilot_leverage=1.0
+scaling_readiness_marker=CONTROLLED_CYCLE_SCALING_READY_FOR_NEXT_REVIEW
+continuation_review_only=True
+controlled_cycle_scaling_readiness_only=True
+no_expansion_applied=True
+new_paper_positions_created_now=False
+new_paper_close_orders_created_now=False
+paper_position_count_expanded=False
+cycle_count_expanded_now=False
+paper_close_external_submit_allowed=False
+paper_close_order_submitted_to_external_broker=False
+paper_close_order_sent_to_broker=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+network_used=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_controlled_extended_cycle_window_review_allowed=True
+next_cycle_count_expansion_allowed=False
+next_expand_paper_position_count_allowed=False
+next_paper_close_external_submit_allowed=False
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

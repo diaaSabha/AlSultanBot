@@ -1,0 +1,25 @@
+r58.1-r3c — Legacy-Style Dashboard Snapshot / Watch Hotfix
+Paper Only / Local Files Only / No Runner Logic Change / No Orders
+
+Run from:
+cd C:\Users\Razer\Desktop\AlSultanBot_CleanFull_Rebuild_v0_45_4_2
+
+Audit:
+python tools/audit_r58_1_r3c_legacy_style_dashboard_snapshot.py
+
+Targeted unittest:
+python -m unittest tests.test_legacy_style_dashboard_snapshot_r58_1_r3c
+
+Render the dashboard once:
+python -u -m data.legacy_style_dashboard_snapshot_r58_1_r3c --overwrite --progress
+
+Open the legacy-style dashboard:
+Start-Process memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\dashboard_snapshot.html
+
+Keep the legacy-style dashboard refreshing while r58.1-r3 24h runner is active. Run this in a SECOND PowerShell window:
+python -u -m data.legacy_style_dashboard_snapshot_r58_1_r3c --overwrite --progress --watch --interval-seconds 5
+
+Then open:
+Start-Process memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\dashboard_snapshot.html
+
+This hotfix does not start the bot and does not change runner logic.

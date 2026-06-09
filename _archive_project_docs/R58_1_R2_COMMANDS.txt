@@ -1,0 +1,39 @@
+AlSultanBot r58.1-r2 — Clean 24H Public Paper Runner Restoration
+Paper Only / Public Data Only / No Real Credentials / No Private Endpoints / No Signed Requests / No Orders / No Live Trading
+
+ضع الملفات فوق مشروعك الحالي داخل:
+C:\Users\Razer\Desktop\AlSultanBot_CleanFull_Rebuild_v0_45_4_2
+
+لا تشغل TTL5 القديم مرة ثانية.
+
+1) Audit:
+python tools/audit_r58_1_r2_clean_24h_public_paper_runner_restoration.py
+
+2) Targeted unittest:
+python -m unittest tests.test_clean_24h_public_paper_runner_restoration_r58_1_r2
+
+3) Diagnostic smoke فقط للتأكد من الحركة والمحاسبة، ليس اعتماد 24h:
+python -u -m data.clean_24h_public_paper_runner_restoration_r58_1_r2 --overwrite --progress --operator-id LOCAL_OPERATOR --allow-public-network --hours 0.0833 --cycles 5 --sleep-seconds 60 --close-at-end
+
+الحكم المتوقع للـ smoke:
+r58_1_r2_passed=True
+approval_ready=False
+blocker_summary يحتوي SHORT_RUN_DIAGNOSTIC_ONLY_NOT_24H_EVIDENCE
+
+4) التشغيل الصحيح 24h public-paper:
+python -u -m data.clean_24h_public_paper_runner_restoration_r58_1_r2 --overwrite --progress --operator-id LOCAL_OPERATOR --allow-public-network --hours 24 --sleep-seconds 60
+
+5) تشغيل 24h مع إغلاق نهائي نظيف عند نهاية التشغيل إذا أردت كل شيء closed في التقرير:
+python -u -m data.clean_24h_public_paper_runner_restoration_r58_1_r2 --overwrite --progress --operator-id LOCAL_OPERATOR --allow-public-network --hours 24 --sleep-seconds 60 --close-at-end
+
+6) تشغيل 24h مع exits/re-entry مضبوط، اختياري فقط وليس أول تشغيل نظيف:
+python -u -m data.clean_24h_public_paper_runner_restoration_r58_1_r2 --overwrite --progress --operator-id LOCAL_OPERATOR --allow-public-network --hours 24 --sleep-seconds 60 --enable-controlled-exits --take-profit-pct 0.35 --stop-loss-pct 0.35 --max-position-age-cycles 240 --close-at-end
+
+7) Full unittest بعد نجاح التشغيل المستهدف:
+python -m unittest discover -s tests
+
+8) قراءة النتائج:
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_r2_clean_24h_public_paper_runner_restoration\r58_1_r2_clean_24h_runner_report.json
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_r2_clean_24h_public_paper_runner_restoration\r58_1_r2_portfolio_pnl_timeseries.csv -Tail 20
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_r2_clean_24h_public_paper_runner_restoration\r58_1_r2_closed_paper_positions.csv -Tail 20
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_r2_clean_24h_public_paper_runner_restoration\r58_1_r2_open_paper_positions.csv -Tail 20

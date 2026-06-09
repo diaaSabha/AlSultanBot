@@ -1,0 +1,48 @@
+# Mega Step r14.1 — Install and Run
+
+```powershell
+python tools\audit_step_r14_1_controlled_paper_close_construction.py
+python -m unittest tests.test_controlled_paper_close_order_construction_safety_envelope_mega_pack -v
+python -u -m research.controlled_paper_close_order_construction_safety_envelope_mega_pack --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+controlled_paper_close_order_construction_status=CONTROLLED_PAPER_CLOSE_ORDER_CONSTRUCTION_SAFETY_ENVELOPE_MEGA_PACK_COMPLETED
+controlled_paper_close_order_construction_decision=CONTROLLED_PAPER_CLOSE_ORDER_CONSTRUCTION_SAFETY_ENVELOPE_READY_FOR_NO_SUBMIT_DRY_READBACK_REVIEW
+version=0.45.6.94-r14.1
+target_candidate_id=COMBINED_BALANCED_BREATHING_ROOM
+source_shadow_close_contract_decision=EXIT_REPAIR_PAPERBROKER_SHADOW_CLOSE_CONTRACT_READY_FOR_SHADOW_CLOSE_DRY_RUN_READBACK_REVIEW
+source_lifecycle_shadow_record_count=120
+source_pass_evidence_count=84
+source_warning_evidence_count=36
+source_blocked_evidence_count=0
+paper_close_draft_construction_count=84
+warning_evidence_constructed_count=0
+blocked_evidence_constructed_count=0
+total_dry_notional_usd=8400.0
+max_observed_dry_leverage=1.0
+safety_envelope_pass_percent=100.0
+risk_approval_contract_pass_percent=100.0
+no_submit_readback_pass_percent=100.0
+governance_audit_pass_percent=100.0
+paper_close_order_draft_constructed_local_only=True
+paper_close_order_created=False
+paper_close_order_submitted=False
+paper_close_order_sent_to_broker=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_no_submit_dry_readback_review_allowed=True
+next_paper_close_order_submit_allowed=False
+next_runtime_exit_logic_change_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

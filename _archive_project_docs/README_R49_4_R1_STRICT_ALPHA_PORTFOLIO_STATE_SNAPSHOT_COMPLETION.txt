@@ -1,0 +1,33 @@
+AlSultanBot r49.4-r1 — Strict Alpha Trigger + Portfolio State Snapshot Completion
+
+Install by copying this package over the project root.
+
+Commands:
+cd C:\Users\Razer\Desktop\AlSultanBot_CleanFull_Rebuild_v0_45_4_2
+python tools\audit_r49_4_r1_strict_alpha_portfolio_state_snapshot_builder.py
+python -m unittest tests.test_strict_alpha_portfolio_state_snapshot_builder_r49_r1
+python -u -m data.alpha_portfolio_state_snapshot_builder_r49_r1 --overwrite-output --progress
+
+Outputs:
+memory\institutional_alpha_trigger_review\r49_4_r1_alpha_portfolio_snapshot_report.json
+memory\institutional_alpha_trigger_review\r49_alpha_trigger_snapshot.csv
+memory\institutional_alpha_trigger_review\r49_4_r1_alpha_feature_vectors.csv
+memory\institutional_alpha_trigger_review\r49_4_r1_alpha_signal_decay_review.csv
+memory\institutional_alpha_trigger_review\r49_4_r1_alpha_trigger_payloads.jsonl
+memory\institutional_portfolio_state_review\r49_portfolio_state.csv
+memory\institutional_portfolio_state_review\r49_4_r1_portfolio_risk_review.csv
+memory\institutional_portfolio_state_review\r49_4_r1_portfolio_state_payloads.jsonl
+memory\institutional_alpha_trigger_review\r49_4_r1_alpha_portfolio_source_status.csv
+memory\institutional_alpha_trigger_review\r49_4_r1_alpha_portfolio_contract_audit.csv
+
+Required strict inputs:
+- r49_l2_ofi_liquidity_snapshot.csv
+- r49_l2_full_depth_snapshot.jsonl
+- r49_tca_cost_model.csv with tca_event_time_ms
+- r48_9_r9_r1_extended_information_bar_geometry_candidates.csv with natr_source_event_time_ms
+- r48_9_r9_r1_atr_extended_information_bar_geometry_rows.csv
+- r49_alpha_weight_matrix.csv with learned/regression source, not static/default
+- r49_portfolio_operator_state_input.csv
+- r49_portfolio_positions.csv
+
+No proxy pass. No static alpha weights pass. No fixed TTL shortcut. No manual portfolio beta shortcut.

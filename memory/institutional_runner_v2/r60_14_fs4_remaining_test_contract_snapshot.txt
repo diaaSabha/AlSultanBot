@@ -1,0 +1,736 @@
+========================================================================================================================
+tests/test_bull_pullback_recovery_entry_gate_r59_0_r10.py
+========================================================================================================================
+
+import unittest
+
+from data.bull_entry_timing_r59_0_r9 import evaluate_bull_entry_quality
+
+def payload(last="97", high="100", low="90", change="2.0", quote="100000000"):
+    return {"lastPrice": last, "highPrice": high, "lowPrice": low, "priceChangePercent": change, "quoteVolume": quote, "count": "10000"}
+
+class BullPullbackRecoveryEntryGateR590R10Tests(unittest.TestCase):
+    def test_sideways_disables_gate(self):
+        out = evaluate_bull_entry_quality("SIDEWAYS", {}, {}, btc_24h_change_percent=2.0)
+        self.assertFalse(out["bull_entry_timing_active"])
+        self.assertEqual(out["allowed_symbol_count"], 0)
+        for item in out["symbol_timing"].values():
+            self.assertEqual(item["reason"], "BULL_ENTRY_TIMING_DISABLED_NOT_BULL_REGIME")
+
+    def test_snapshot_pending_blocks_first_sample(self):
+        payloads = {s: payload() for s in ["BTCUSDT", "BNBUSDT", "SOLUSDT"]}
+        out = evaluate_bull_entry_quality("BULL", payloads, {}, btc_24h_change_percent=2.0)
+        self.assertEqual(out["allowed_symbol_count"], 0)
+        for item in out["symbol_timing"].values():
+            self.assertEqual(item["reason"], "BULL_RECOVERY_SNAPSHOT_PENDING")
+
+    def test_recovery_confirmed_allows_healthy_entries(self):
+        payloads = {
+            "BTCUSDT": payload(change="2.0"),
+            "BNBUSDT": payload(change="1.5"),
+            "SOLUSDT": payload(change="1.6"),
+        }
+        previous = {"symbol_timing": {s: {"last_price": 96.0} for s in payloads}}
+        out = evaluate_bull_entry_quality("EXTREME_BULL", payloads, previous, btc_24h_change_percent=2.0)
+        self.assertEqual(out["allowed_symbol_count"], 3)
+        for item in out["symbol_timing"].values():
+            self.assertTrue(item["entry_allowed"])
+            self.assertEqual(item["reason"], "BULL_PULLBACK_RECOVERY_CONFIRMED")
+
+    def test_still_falling_blocks(self):
+        payloads = {s: payload() for s in ["BTCUSDT", "BNBUSDT", "SOLUSDT"]}
+        previous = {"symbol_timing": {s: {"last_price": 98.0} for s in payloads}}
+        out = evaluate_bull_entry_quality("BULL", payloads, previous, btc_24h_change_percent=2.0)
+        self.assertEqual(out["allowed_symbol_count"], 0)
+        for item in out["symbol_timing"].values():
+            self.assertEqual(item["reason"], "BULL_PULLBACK_STILL_FALLING_WAIT")
+
+    def test_relative_strength_blocks_weak_alt(self):
+        payloads = {
+            "BTCUSDT": payload(change="2.0"),
+            "BNBUSDT": payload(change="0.5"),
+            "SOLUSDT": payload(change="0.4"),
+        }
+        previous = {"symbol_timing": {s: {"last_price": 96.0} for s in payloads}}
+        out = evaluate_bull_entry_quality("BULL", payloads, previous, btc_24h_change_percent=2.0)
+        self.assertTrue(out["symbol_timing"]["BTCUSDT"]["entry_allowed"])
+        self.assertEqual(out["symbol_timing"]["BNBUSDT"]["reason"], "BULL_RELATIVE_STRENGTH_TOO_WEAK")
+        self.assertEqual(out["symbol_timing"]["SOLUSDT"]["reason"], "BULL_RELATIVE_STRENGTH_TOO_WEAK")
+
+    def test_liquidity_blocks(self):
+        payloads = {s: payload(quote="1000") for s in ["BTCUSDT", "BNBUSDT", "SOLUSDT"]}
+        previous = {"symbol_timing": {s: {"last_price": 96.0} for s in payloads}}
+        out = evaluate_bull_entry_quality("BULL", payloads, previous, btc_24h_change_percent=2.0)
+        self.assertEqual(out["allowed_symbol_count"], 0)
+        for item in out["symbol_timing"].values():
+            self.assertEqual(item["reason"], "BULL_LIQUIDITY_TOO_LOW")
+
+    def test_safety_flags(self):
+        out = evaluate_bull_entry_quality("SIDEWAYS", {}, {}, btc_24h_change_percent=2.0)
+        self.assertTrue(out["dashboard_compatible"])
+        self.assertFalse(out["dashboard_rebuild_required"])
+        self.assertFalse(out["runner_logic_changed"])
+        self.assertFalse(out["router_logic_changed"])
+        self.assertFalse(out["private_endpoint_used"])
+        self.assertFalse(out["signed_request_used"])
+        self.assertFalse(out["order_endpoint_used"])
+        self.assertFalse(out["real_order_submitted"])
+        self.assertFalse(out["live_trading"])
+
+if __name__ == "__main__":
+    unittest.main()
+
+========================================================================================================================
+tests/test_ledger_dashboard_explainability_r59_0_r1.py
+========================================================================================================================
+
+import csv
+import importlib.util
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+module_path = Path(__file__).resolve().parents[1] / "dashboard" / "regime_dashboard_explainability_r59_0_r1.py"
+spec = importlib.util.spec_from_file_location("r59_0_r1_dashboard", module_path)
+mod = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = mod
+spec.loader.exec_module(mod)
+
+
+class LedgerDashboardExplainabilityR590R1Tests(unittest.TestCase):
+    def _write_csv(self, path, rows):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+            writer.writeheader()
+            writer.writerows(rows)
+
+    def test_summary_counts_allowed_reduced_blocked(self):
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            (d / "latest_runtime_status.json").write_text(json.dumps({
+                "detected_regime": "EXTREME_BULL",
+                "active_regime": "EXTREME_BULL",
+                "confidence_points": 8,
+                "max_points": 8,
+                "confidence_ratio": 1.0,
+                "cooldown_remaining": 0,
+                "confirmation_cycles_remaining": 0,
+                "gross_public_price_pnl_usd": 1.0,
+                "net_after_estimated_costs_pnl_usd": -1.0,
+            }), encoding="utf-8")
+            self._write_csv(d / "r59_0_edge_permission_ledger.csv", [
+                {"cycle_id": "10", "edge_id": "Edge #1", "edge_name": "TREND", "edge_type": "TREND_BULL_LONG", "symbol": "BTCUSDT", "direction": "LONG", "decision": "ALLOWED", "allowed": "True", "risk_multiplier": "1.0", "reason": "ALLOW_LONG"},
+                {"cycle_id": "10", "edge_id": "Edge #4", "edge_name": "MR", "edge_type": "MEAN_REVERSION", "symbol": "XRPUSDT", "direction": "LONG", "decision": "REDUCED", "allowed": "True", "risk_multiplier": "0.5", "reason": "REDUCED_50"},
+                {"cycle_id": "10", "edge_id": "Edge #2", "edge_name": "SHORT", "edge_type": "FUNDING_SHORT", "symbol": "ETHUSDT", "direction": "SHORT", "decision": "BLOCKED", "allowed": "False", "risk_multiplier": "0", "reason": "EXTREME_BULL_BLOCK_SHORT"},
+            ])
+            self._write_csv(d / "r59_0_regime_transition_ledger.csv", [
+                {"cycle_id": "10", "timestamp": "x", "previous_regime": "BULL", "detected_regime": "EXTREME_BULL", "active_regime": "EXTREME_BULL", "confidence_points": "8", "confidence_ratio": "1.0", "transition_accepted": "True", "rejection_reason": "CONFIRMED", "cooldown_remaining": "0", "confirmation_cycles_remaining": "0", "active_run_length": "10"}
+            ])
+            (d / "r59_0_cost_report_only.json").write_text(json.dumps({"estimated_total_cost_usd": 2.0}), encoding="utf-8")
+            out = d / "dash.html"
+            summary = mod.render_dashboard(d, out)
+            self.assertEqual(summary["allowed_edge_count"], 1)
+            self.assertEqual(summary["reduced_edge_count"], 1)
+            self.assertEqual(summary["blocked_edge_count"], 1)
+            self.assertEqual(summary["blocked_short_count"], 1)
+            self.assertFalse(summary["runner_logic_changed"])
+            self.assertFalse(summary["private_endpoint_used"])
+            self.assertTrue(out.exists())
+
+    def test_missing_sources_reports_blocker(self):
+        with tempfile.TemporaryDirectory() as td:
+            summary = mod.build_summary(Path(td))
+            self.assertIn("R59_0_SOURCE_OUTPUTS_MISSING", summary["blocker_summary"])
+            self.assertTrue(summary["ui_report_only"])
+            self.assertFalse(summary["runner_logic_changed"])
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+========================================================================================================================
+tests/test_stale_observation_resolution_r59_0_r5.py
+========================================================================================================================
+import json, tempfile, unittest
+from pathlib import Path
+from data.regime_gated_runner_v2_r59_0_r5 import build_parser, run
+
+class StaleObservationResolutionR590R5Tests(unittest.TestCase):
+    def test_stale_loss_closes_and_dashboard_compat_files_exist(self):
+        with tempfile.TemporaryDirectory() as td:
+            args = build_parser().parse_args(['--output-dir', td, '--overwrite', '--cycles', '36', '--sleep-seconds', '0', '--fee-bps-round-trip', '7', '--spread-bps-round-trip', '2', '--slippage-bps-round-trip', '2', '--minimum-net-profit-usd', '0.05', '--cost-coverage-multiplier', '1.0', '--min-hold-cycles', '2', '--max-ttl-cycles', '8', '--stale-grace-cycles', '2', '--stale-max-loss-usd', '0.25', '--market-mode', 'fixture', '--no-latest-publish'])
+            status = run(args); out = Path(td)
+            self.assertTrue(status['slot_freeze_protection_enabled'])
+            self.assertTrue(status['duplicate_open_prevention_enabled'])
+            self.assertGreaterEqual(status['stale_closed_count'], 1)
+            self.assertGreaterEqual(status['slot_freeze_prevented_count'], 1)
+            for name in ['r59_0_r4_open_observations.csv','r59_0_r4_closed_observations.csv','r59_0_r4_cost_hold_ledger.csv','r59_0_r4_portfolio_pnl_timeseries.csv']:
+                self.assertTrue((out/name).exists())
+            self.assertIn('CLOSED_STALE_MAX_TTL_LOSS_LIMIT', (out/'r59_0_r4_closed_observations.csv').read_text(encoding='utf-8'))
+            latest=json.loads((out/'latest_runtime_status.json').read_text(encoding='utf-8'))
+            self.assertFalse(latest['real_order_submitted']); self.assertFalse(latest['live_trading'])
+    def test_profit_target_still_requires_net_cost_coverage(self):
+        with tempfile.TemporaryDirectory() as td:
+            args = build_parser().parse_args(['--output-dir', td, '--overwrite', '--cycles', '18', '--sleep-seconds', '0', '--fee-bps-round-trip', '7', '--spread-bps-round-trip', '2', '--slippage-bps-round-trip', '2', '--minimum-net-profit-usd', '0.05', '--cost-coverage-multiplier', '1.0', '--min-hold-cycles', '2', '--max-ttl-cycles', '20', '--stale-max-loss-usd', '0.50', '--market-mode', 'fixture', '--no-latest-publish'])
+            status = run(args)
+            self.assertGreaterEqual(status['closed_observation_count'], 1)
+            closed=(Path(td)/'r59_0_r4_closed_observations.csv').read_text(encoding='utf-8')
+            self.assertIn('CLOSED_NET_PROFIT_TARGET', closed)
+            self.assertNotIn('CLOSED_STALE_MAX_TTL_COST_NOT_COVERED', closed)
+if __name__ == '__main__': unittest.main()
+
+========================================================================================================================
+tests/test_audit_clean_full_project.py
+========================================================================================================================
+import unittest
+
+from tools.audit_clean_full_project import run_audit
+
+
+class TestAuditCleanFullProject(unittest.TestCase):
+    def test_audit_passes(self):
+        report = run_audit()
+        self.assertEqual(report["overall_status"], "PASS")
+        self.assertEqual(report["fail_count"], 0)
+
+========================================================================================================================
+tests/test_market_state_labeler_validation_diagnostics.py
+========================================================================================================================
+from __future__ import annotations
+
+import csv
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from research import market_state_labeler_validation_diagnostics as module
+from tools.audit_market_state_labeler_validation_diagnostics import run_audit
+
+
+class MarketStateLabelerValidationDiagnosticsTests(unittest.TestCase):
+    def test_audit_passes(self) -> None:
+        result = run_audit()
+        self.assertEqual(result["overall_status"], "PASS")
+        self.assertEqual(result["fail_count"], 0)
+
+    def test_distribution_counts_states(self) -> None:
+        rows = [
+            {"market_state": "A"},
+            {"market_state": "A"},
+            {"market_state": "B"},
+        ]
+        distribution, counts = module._state_distribution(rows)
+        self.assertEqual(counts["A"], 2)
+        self.assertEqual(counts["B"], 1)
+        self.assertEqual(len(distribution), 2)
+
+    def test_transition_matrix_detects_changes(self) -> None:
+        rows = [
+            {"open_time": "1", "market_state": "A"},
+            {"open_time": "2", "market_state": "A"},
+            {"open_time": "3", "market_state": "B"},
+            {"open_time": "4", "market_state": "A"},
+        ]
+        transitions, runs, enriched = module._transition_matrix(rows)
+        self.assertEqual(sum(int(row["transition_count"]) for row in transitions), 2)
+        self.assertEqual(len(runs), 3)
+        self.assertEqual(enriched[-1]["state_transition_flag"], 1)
+
+    def test_allowed_cell_alignment_blocks_defensive_allow(self) -> None:
+        policy = {
+            "defensive_states": ["LOW_EDGE_NO_TRADE"],
+            "constructive_states": ["BREAKOUT_EXPANSION"],
+        }
+        rows = [{"strategy_family": "X", "market_state": "LOW_EDGE_NO_TRADE", "allowed": "true"}]
+        aligned = module._allowed_cell_alignment(rows, policy)
+        self.assertEqual(aligned[0]["alignment_status"], "FAIL")
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+========================================================================================================================
+tests/test_professional_labeling_architecture.py
+========================================================================================================================
+import unittest
+
+from research.professional_labeling_architecture import (
+    BarrierTouchPolicy,
+    CrossSectionalRankingPolicy,
+    ExpectancyEvaluationPolicy,
+    HurdleRatePolicy,
+    ProfessionalLabelingArchitecture,
+    TripleBarrierPolicy,
+    build_architecture_report,
+)
+from tools.audit_professional_labeling_architecture import run_audit
+
+
+class TestProfessionalLabelingArchitecture(unittest.TestCase):
+    def test_architecture_report_passes(self):
+        report = build_architecture_report()
+        self.assertEqual(report["architecture_status"], "PASS")
+        self.assertEqual(report["issue_count"], 0)
+        self.assertFalse(report["runtime_enabled"])
+        self.assertFalse(report["live_trading_enabled"])
+
+    def test_triple_barrier_rejects_lookahead_entry_bar(self):
+        policy = TripleBarrierPolicy(start_barrier_check_after_entry_bar=False)
+        self.assertIn("ENTRY_BAR_INTRABAR_LOOKAHEAD_RISK", policy.validate())
+
+    def test_triple_barrier_requires_atr_take_profit_above_stop(self):
+        policy = TripleBarrierPolicy(upper_atr_multiplier=1.0, lower_atr_multiplier=1.5)
+        self.assertIn("TAKE_PROFIT_ATR_MUST_EXCEED_STOP_ATR", policy.validate())
+
+    def test_hurdle_rate_is_conservative(self):
+        policy = HurdleRatePolicy(round_trip_cost_bps=20.0, minimum_extra_edge_bps=5.0)
+        self.assertEqual(policy.required_net_bps(), 25.0)
+        self.assertEqual(policy.validate(), [])
+
+    def test_zero_trade_variants_must_be_disqualified(self):
+        policy = ExpectancyEvaluationPolicy(disqualify_zero_trade_variants=False)
+        self.assertIn("ZERO_TRADE_VARIANTS_MUST_BE_DISQUALIFIED", policy.validate())
+
+    def test_cross_sectional_requires_timestamp_alignment(self):
+        policy = CrossSectionalRankingPolicy(align_on_close_time=False)
+        self.assertIn("TIMESTAMP_ALIGNMENT_REQUIRED", policy.validate())
+
+    def test_architecture_audit_passes(self):
+        report = run_audit()
+        self.assertEqual(report["overall_status"], "PASS")
+        self.assertEqual(report["fail_count"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+========================================================================================================================
+tests/test_professional_triple_barrier_labeler.py
+========================================================================================================================
+
+import csv
+import tempfile
+import unittest
+from pathlib import Path
+
+from research.professional_triple_barrier_labeler import (
+    Candle,
+    _compute_atr,
+    _label_event,
+    run_professional_triple_barrier_labeler_smoke,
+)
+from tools.audit_professional_triple_barrier_labeler import run_audit
+
+
+def make_candles(symbol="BTCUSDT", timeframe="1h", count=80, start=1700000000000, base=100.0):
+    candles = []
+    price = base
+    for index in range(count):
+        open_price = price
+        close = price * (1.001 if index % 2 == 0 else 0.9995)
+        high = max(open_price, close) * 1.006
+        low = min(open_price, close) * 0.994
+        candles.append(Candle(symbol, timeframe, start + index * 3600000, "", open_price, high, low, close, 1000.0 + index))
+        price = close
+    return candles
+
+
+class TestProfessionalTripleBarrierLabeler(unittest.TestCase):
+    def test_audit_passes(self):
+        report = run_audit()
+        self.assertEqual(report["overall_status"], "PASS")
+        self.assertEqual(report["fail_count"], 0)
+
+    def test_ambiguous_touch_is_stop_first(self):
+        candles = make_candles(count=30)
+        atrs = _compute_atr(candles, 3)
+        result = _label_event(
+            candles=candles,
+            atrs=atrs,
+            signal_index=10,
+            direction="LONG",
+            horizon_bars=5,
+            tp_atr_multiplier=0.2,
+            sl_atr_multiplier=0.2,
+            round_trip_cost_bps=20.0,
+            required_net_bps=25.0,
+            notional_usd=100.0,
+            z_score=0.0,
+            event_source="UNIT",
+        )
+        self.assertIsNotNone(result)
+        self.assertTrue(result.ambiguous_touch)
+        self.assertEqual(result.exit_reason, "AMBIGUOUS_STOP_FIRST")
+        self.assertEqual(result.label, -1)
+
+    def test_sub_hurdle_positive_time_limit_is_failure(self):
+        candles = []
+        start = 1700000000000
+        for index in range(20):
+            price = 100.0 + index * 0.001
+            candles.append(Candle("BTCUSDT", "1h", start + index * 3600000, "", price, price * 1.0001, price * 0.9999, price * 1.00001, 1000.0))
+        atrs = _compute_atr(candles, 3)
+        result = _label_event(
+            candles=candles,
+            atrs=atrs,
+            signal_index=5,
+            direction="LONG",
+            horizon_bars=3,
+            tp_atr_multiplier=50.0,
+            sl_atr_multiplier=50.0,
+            round_trip_cost_bps=20.0,
+            required_net_bps=25.0,
+            notional_usd=100.0,
+            z_score=0.0,
+            event_source="UNIT",
+        )
+        self.assertIsNotNone(result)
+        self.assertEqual(result.label, -1)
+        self.assertIn("HURDLE", result.exit_reason)
+
+    def test_smoke_runner_with_fixture_data(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data_dir = root / "data"
+            data_dir.mkdir()
+            symbols = ["BTCUSDT", "ETHUSDT"]
+            for symbol in symbols:
+                for timeframe in ["1h"]:
+                    path = data_dir / f"real_binance_public_historical_klines_3y_{symbol}_{timeframe}.csv"
+                    candles = make_candles(symbol=symbol, timeframe=timeframe, count=100, base=100.0 if symbol == "BTCUSDT" else 50.0)
+                    with path.open("w", newline="", encoding="utf-8") as handle:
+                        writer = csv.DictWriter(handle, fieldnames=["open_time", "open_time_utc", "open", "high", "low", "close", "volume"])
+                        writer.writeheader()
+                        for candle in candles:
+                            writer.writerow({
+                                "open_time": candle.open_time,
+                                "open_time_utc": candle.open_time_utc,
+                                "open": candle.open,
+                                "high": candle.high,
+                                "low": candle.low,
+                                "close": candle.close,
+                                "volume": candle.volume,
+                            })
+            config = {
+                "version": "0.45.4.2",
+                "step": "CleanFull v0.45.4.2",
+                "data_policy": {
+                    "source_data_directory": str(data_dir.relative_to(Path.cwd())) if str(data_dir).startswith(str(Path.cwd())) else str(data_dir),
+                    "csv_filename_template": "real_binance_public_historical_klines_3y_{symbol}_{timeframe}.csv",
+                    "symbols": symbols,
+                    "timeframes": ["1h"],
+                    "smoke_lookback_days": 360,
+                    "full_lookback_days": 360,
+                    "minimum_files_loaded_smoke": 2,
+                    "minimum_event_labels_smoke": 4,
+                },
+                "labeling_policy": {
+                    "atr_period": 3,
+                    "event_step_bars_by_timeframe": {"1h": 10},
+                    "max_events_per_cell_smoke": 8,
+                    "max_events_per_cell_full": 0,
+                    "directions": ["LONG", "SHORT"],
+                    "horizon_bars_by_timeframe": {"1h": 5},
+                    "tp_atr_multiplier": 2.0,
+                    "sl_atr_multiplier": 1.0,
+                    "entry_price_policy": "NEXT_BAR_OPEN_AFTER_SIGNAL_CLOSE",
+                    "ambiguous_touch_policy": "CONSERVATIVE_STOP_FIRST_AND_FLAG_FOR_REVIEW",
+                    "event_source": "UNIFORM_RESEARCH_EVENT_GRID_NOT_STRATEGY_TRIGGER",
+                },
+                "cost_hurdle_policy": {
+                    "round_trip_cost_bps": 20.0,
+                    "minimum_extra_edge_bps": 5.0,
+                    "required_net_bps": 25.0,
+                    "notional_usd_per_event": 100.0,
+                },
+                "cross_sectional_policy": {
+                    "z_score_lookback_bars": 3,
+                    "minimum_symbols_per_timestamp": 2,
+                },
+                "output_policy": {
+                    "memory_report_directory": str((root / "memory").relative_to(Path.cwd())) if str(root / "memory").startswith(str(Path.cwd())) else str(root / "memory"),
+                    "run_id": "UNIT-TB",
+                    "report_filename": "report.json",
+                    "event_labels_filename": "labels.csv",
+                    "summary_filename": "summary.csv",
+                    "symbol_timeframe_summary_filename": "by_cell.csv",
+                    "ambiguous_events_filename": "ambiguous.csv",
+                },
+            }
+            # Use paths under the project root for the safe path policy.
+            # If tempfile is outside cwd, rewrite to local temporary fixture under tests.
+            if Path(config["data_policy"]["source_data_directory"]).is_absolute():
+                fixture_root = Path("tests") / "_tmp_professional_tb_fixture"
+                if fixture_root.exists():
+                    import shutil
+                    shutil.rmtree(fixture_root)
+                fixture_data = fixture_root / "data"
+                fixture_data.mkdir(parents=True)
+                for file in data_dir.glob("*.csv"):
+                    (fixture_data / file.name).write_text(file.read_text(encoding="utf-8"), encoding="utf-8")
+                config["data_policy"]["source_data_directory"] = str(fixture_data)
+                config["output_policy"]["memory_report_directory"] = str(fixture_root / "memory")
+            report = run_professional_triple_barrier_labeler_smoke(overwrite=True, progress=False, smoke=True, config_override=config)
+            self.assertEqual(report["labeling_status"], "PROFESSIONAL_TRIPLE_BARRIER_LABELER_SMOKE_COMPLETED")
+            self.assertGreater(report["event_label_count"], 0)
+            self.assertFalse(report["network_used"])
+            self.assertFalse(report["strategy_runtime_executed"])
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+========================================================================================================================
+tests/test_public_ticker_price_source_integrity_r56_15_r3.py
+========================================================================================================================
+from __future__ import annotations
+
+import csv
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from research.public_ticker_price_source_normalization_lifecycle_pnl_integrity_r56_15_r3 import (
+    MEMORY_DIR,
+    R56_15_R2_DASHBOARD,
+    R56_15_R3_DASHBOARD,
+    R56_15_R3_OPEN,
+    R56_15_R3_RAW_TICKER_AUDIT,
+    R56_15_R3_REJECTIONS,
+    VERSION,
+    run_default_public_ticker_price_source_normalization_lifecycle_pnl_integrity,
+)
+from tools.audit_r56_15_r3_public_ticker_price_source_integrity import run_audit
+
+
+def _seed_r2_state(root: Path) -> None:
+    path = root / R56_15_R2_DASHBOARD
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({
+        "r56_15_r2_status": "PAPER_SIGNAL_LIFECYCLE_DEDUP_COMPLETED",
+        "r56_15_r2_decision": "PAPER_SIGNAL_LIFECYCLE_DEDUP_READY_FOR_24H_OBSERVATION_REVIEW_NO_ORDERS",
+        "paper_runtime_started": True,
+        "pilot_runtime_started": True,
+    }), encoding="utf-8")
+
+
+def _read_csv(path: Path):
+    with path.open("r", encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+class R5615R3PriceSourceIntegrityTests(unittest.TestCase):
+    def test_raw_ticker_audit_uses_last_price_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _seed_r2_state(root)
+            report = run_default_public_ticker_price_source_normalization_lifecycle_pnl_integrity(
+                root=root, overwrite_output=True, allow_public_network=False, progress=True
+            )
+            self.assertTrue(report["r56_15_r3_passed"])
+            self.assertEqual(report["normalized_price_source_field"], "lastPrice")
+            rows = _read_csv(root / R56_15_R3_RAW_TICKER_AUDIT)
+            self.assertGreaterEqual(len(rows), 5)
+            self.assertTrue(all(row["normalized_price_source_field"] == "lastPrice" for row in rows))
+
+    def test_same_snapshot_or_min_age_close_is_blocked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _seed_r2_state(root)
+            run_default_public_ticker_price_source_normalization_lifecycle_pnl_integrity(root=root, overwrite_output=True, allow_public_network=False)
+            report = run_default_public_ticker_price_source_normalization_lifecycle_pnl_integrity(root=root, overwrite_output=False, allow_public_network=False)
+            self.assertTrue(report["r56_15_r3_passed"])
+            self.assertGreater(report["rejected_same_snapshot_close_count"], 0)
+            self.assertEqual(report["closed_observation_count_this_cycle"], 0)
+            dashboard = json.loads((root / R56_15_R3_DASHBOARD).read_text(encoding="utf-8"))
+            self.assertTrue(dashboard["same_snapshot_close_blocked"])
+
+    def test_abnormal_jump_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _seed_r2_state(root)
+            mem = root / MEMORY_DIR
+            mem.mkdir(parents=True, exist_ok=True)
+            (root / MEMORY_DIR / "r56_15_r3_price_source_integrity_report.json").write_text(json.dumps({"cycle_count": 10}), encoding="utf-8")
+            fields = [
+                "observation_id", "opened_at", "last_update_at", "open_cycle", "last_cycle", "edge", "edge_id", "mechanism", "symbol", "direction",
+                "entry_price", "latest_price", "score", "status", "age_cycles", "ttl_cycles_remaining", "entry_source_field", "latest_source_field",
+                "entry_snapshot_time_utc", "latest_snapshot_time_utc", "source_file", "market_source",
+            ]
+            with (root / R56_15_R3_OPEN).open("w", encoding="utf-8", newline="") as f:
+                writer = csv.DictWriter(f, fieldnames=fields)
+                writer.writeheader()
+                writer.writerow({
+                    "observation_id": "OBS3-ABNORMAL",
+                    "opened_at": "2026-06-05T10:00:00+00:00",
+                    "last_update_at": "2026-06-05T10:00:00+00:00",
+                    "open_cycle": 1,
+                    "last_cycle": 1,
+                    "edge": "Edge #2",
+                    "edge_id": "EDGE_2_R56_ADX_ATR_FUNDING_HIGH_SHORT",
+                    "mechanism": "FUNDING_RATE_REVERSION",
+                    "symbol": "ADAUSDT",
+                    "direction": "SELL_PAPER",
+                    "entry_price": "10.0",
+                    "latest_price": "10.0",
+                    "score": "0.7",
+                    "status": "OPEN",
+                    "age_cycles": "10",
+                    "ttl_cycles_remaining": "1",
+                    "entry_source_field": "lastPrice",
+                    "latest_source_field": "lastPrice",
+                    "entry_snapshot_time_utc": "2026-06-05T10:00:00+00:00",
+                    "latest_snapshot_time_utc": "2026-06-05T10:00:00+00:00",
+                    "source_file": "BINANCE_PUBLIC_24HR_TICKER",
+                    "market_source": "BINANCE_PUBLIC_24HR_TICKER",
+                })
+            report = run_default_public_ticker_price_source_normalization_lifecycle_pnl_integrity(root=root, allow_public_network=False)
+            self.assertTrue(report["r56_15_r3_passed"])
+            self.assertGreater(report["rejected_abnormal_jump_count"], 0)
+            rejection_rows = _read_csv(root / R56_15_R3_REJECTIONS)
+            self.assertTrue(any(row["rejection_code"] == "ABNORMAL_PRICE_JUMP_REJECTED" for row in rejection_rows))
+
+    def test_lifecycle_outputs_no_orders(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _seed_r2_state(root)
+            report = run_default_public_ticker_price_source_normalization_lifecycle_pnl_integrity(root=root, overwrite_output=True, allow_public_network=False)
+            self.assertEqual(report["version"], VERSION)
+            self.assertFalse(report["paper_order_request_created"])
+            self.assertFalse(report["real_order_request_created"])
+            self.assertFalse(report["real_order_submitted"])
+            self.assertFalse(report["live_trading"])
+            self.assertFalse(report["runtime_publish_allowed"])
+            self.assertFalse(report["config_write_allowed"])
+
+    def test_audit_passes(self):
+        self.assertEqual(run_audit()["overall_status"], "PASS")
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+========================================================================================================================
+tests/test_walk_forward_failure_attribution_diagnostics.py
+========================================================================================================================
+from __future__ import annotations
+
+import csv
+import json
+import shutil
+import unittest
+from pathlib import Path
+
+from research.walk_forward_failure_attribution_diagnostics import run_walk_forward_failure_attribution_diagnostics
+from tools.audit_walk_forward_failure_attribution_diagnostics import run_audit
+
+
+class WalkForwardFailureAttributionDiagnosticsTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.base = Path("memory/unit_45310_failure_attr")
+        if self.base.exists():
+            shutil.rmtree(self.base)
+        self.wf = self.base / "wf"
+        self.cal = self.base / "cal"
+        self.out = self.base / "out"
+        self.wf.mkdir(parents=True)
+        self.cal.mkdir(parents=True)
+        (self.wf / "retained_context_walk_forward_report.json").write_text(json.dumps({
+            "walk_forward_validation_status": "RETAINED_CONTEXT_WALK_FORWARD_VALIDATION_COMPLETED",
+            "walk_forward_validation_decision": "RETAINED_CONTEXT_WALK_FORWARD_VALIDATION_COMPLETED_HELD_NOT_STABLE",
+            "validation_passed": False,
+            "next_filter_recalibration_required": True,
+            "resolved_retained_context_family": "BREAKOUT_VOLUME_CONFIRMATION",
+            "retained_event_count": 6,
+        }), encoding="utf-8")
+        self._write_csv(self.wf / "retained_context_walk_forward_window_matrix.csv", [
+            {"window_id": "WF-001", "window_start_utc": "2026-01-01T00:00:00+00:00", "window_end_utc": "2026-01-31T00:00:00+00:00", "event_count": 3, "expectancy_usd": -0.2, "profit_factor": 0.5, "positive_label_share_percent": 25.0, "active_window": True, "window_passed": False},
+            {"window_id": "WF-002", "window_start_utc": "2026-01-31T00:00:00+00:00", "window_end_utc": "2026-03-02T00:00:00+00:00", "event_count": 3, "expectancy_usd": 0.1, "profit_factor": 1.3, "positive_label_share_percent": 50.0, "active_window": True, "window_passed": True},
+        ])
+        self._write_csv(self.wf / "retained_context_walk_forward_symbol_timeframe_matrix.csv", [
+            {"window_id": "WF-001", "symbol": "ETHUSDT", "timeframe": "15m", "event_count": 3, "expectancy_usd": -0.2, "profit_factor": 0.5},
+        ])
+        self._write_csv(self.cal / "context_filter_calibration_retained_events.csv", [
+            {"symbol": "ETHUSDT", "timeframe": "15m", "entry_time": 1767225600000, "label": -1, "net_pnl_usd": -1.0, "exit_reason": "SL_HIT", "context_family": "BREAKOUT_VOLUME_CONFIRMATION"},
+            {"symbol": "ETHUSDT", "timeframe": "15m", "entry_time": 1767312000000, "label": -1, "net_pnl_usd": -0.5, "exit_reason": "SL_HIT", "context_family": "BREAKOUT_VOLUME_CONFIRMATION"},
+            {"symbol": "BTCUSDT", "timeframe": "1h", "entry_time": 1767398400000, "label": 1, "net_pnl_usd": 0.2, "exit_reason": "TP_HIT", "context_family": "BREAKOUT_VOLUME_CONFIRMATION"},
+            {"symbol": "BTCUSDT", "timeframe": "1h", "entry_time": 1769904000000, "label": 1, "net_pnl_usd": 0.6, "exit_reason": "TP_HIT", "context_family": "BREAKOUT_VOLUME_CONFIRMATION"},
+            {"symbol": "ETHUSDT", "timeframe": "15m", "entry_time": 1769990400000, "label": -1, "net_pnl_usd": -0.1, "exit_reason": "HURDLE_FAIL", "context_family": "BREAKOUT_VOLUME_CONFIRMATION"},
+            {"symbol": "SOLUSDT", "timeframe": "5m", "entry_time": 1770076800000, "label": 1, "net_pnl_usd": 0.5, "exit_reason": "TP_HIT", "context_family": "BREAKOUT_VOLUME_CONFIRMATION"},
+        ])
+
+    def tearDown(self) -> None:
+        if self.base.exists():
+            shutil.rmtree(self.base)
+
+    def _write_csv(self, path: Path, rows: list[dict[str, object]]) -> None:
+        keys: list[str] = []
+        for row in rows:
+            for key in row:
+                if key not in keys:
+                    keys.append(key)
+        with path.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=keys)
+            writer.writeheader()
+            writer.writerows(rows)
+
+    def _config(self) -> dict:
+        return {
+            "version": "0.45.4.2",
+            "source_policy": {
+                "source_walk_forward_directory": str(self.wf).replace("\\", "/"),
+                "source_walk_forward_report_filename": "retained_context_walk_forward_report.json",
+                "source_window_matrix_filename": "retained_context_walk_forward_window_matrix.csv",
+                "source_symbol_timeframe_window_filename": "retained_context_walk_forward_symbol_timeframe_matrix.csv",
+                "source_calibration_directory": str(self.cal).replace("\\", "/"),
+                "source_retained_events_filename": "context_filter_calibration_retained_events.csv",
+                "required_walk_forward_status": "RETAINED_CONTEXT_WALK_FORWARD_VALIDATION_COMPLETED",
+                "required_walk_forward_decision": "RETAINED_CONTEXT_WALK_FORWARD_VALIDATION_COMPLETED_HELD_NOT_STABLE",
+                "required_context_family": "BREAKOUT_VOLUME_CONFIRMATION",
+            },
+            "diagnostic_policy": {
+                "minimum_failed_window_count_for_attribution": 1,
+                "minimum_symbol_timeframe_failure_events": 1,
+                "sl_dominance_ratio": 0.55,
+                "hurdle_dominance_ratio": 0.25,
+                "time_limit_dominance_ratio": 0.30,
+                "low_positive_share_percent": 35.0,
+                "low_profit_factor": 1.0,
+                "negative_expectancy_usd": 0.0,
+                "dominant_symbol_timeframe_loss_share_percent": 35.0,
+                "diagnostic_only": True,
+            },
+            "output_policy": {
+                "memory_report_directory": str(self.out).replace("\\", "/"),
+                "run_id": "UNIT",
+                "report_filename": "report.json",
+                "window_failure_filename": "window.csv",
+                "symbol_timeframe_failure_filename": "symbol.csv",
+                "exit_reason_failure_filename": "exit.csv",
+                "diagnostic_suggestions_filename": "suggestions.csv",
+            },
+            "governance": {"new_walk_forward_executed": False, "heavy_backtest_executed": False},
+        }
+
+    def test_failure_attribution_completes_and_blocks_runtime(self) -> None:
+        report = run_walk_forward_failure_attribution_diagnostics(overwrite=True, progress=False, smoke=True, config_override=self._config())
+        self.assertEqual(report["failure_attribution_status"], "WALK_FORWARD_FAILURE_ATTRIBUTION_DIAGNOSTICS_COMPLETED")
+        self.assertTrue(report["diagnostic_passed"])
+        self.assertEqual(report["dominant_failure_reason"], "NEGATIVE_OR_ZERO_EXPECTANCY")
+        self.assertEqual(report["dominant_diagnostic_tag"], "SL_DOMINANT_FAILURE")
+        self.assertFalse(report["next_out_of_sample_review_allowed"])
+        self.assertFalse(report["next_strategy_router_allowed"])
+        self.assertFalse(report["next_paper_trading_allowed"])
+
+    def test_audit_passes(self) -> None:
+        audit = run_audit()
+        self.assertEqual(audit["overall_status"], "PASS")
+
+
+if __name__ == "__main__":
+    unittest.main()

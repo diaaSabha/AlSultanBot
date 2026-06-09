@@ -1,0 +1,18 @@
+r51_1_status=EDGE_EVIDENCE_POST_REPLAY_TRIAGE_COMPLETED
+r51_1_decision=EDGE_EVIDENCE_POST_REPLAY_TRIAGE_READY_FOR_DIRECTION_BRAIN_RECONSTRUCTION_NO_ACTIVATION
+version=0.45.7.51-r51.1
+source_r51_0_report_loaded=True
+source_r51_0_summary_loaded=True
+source_r51_0_trade_rows_loaded=134895
+r51_0_sample_sufficiency_passed=False
+actual_replay_trade_sample_sufficiency_passed=True
+mixed_sample_gate_contract_detected=True
+edge_evidence_passed_after_triage=False
+primary_conclusion=REPLAY_SAMPLE_SUFFICIENT_EDGE_FAILED_AFTER_ATR_SLTP
+next_step_allowed=R51_2_DIRECTION_AND_R48_BRAIN_GATE_RECONSTRUCTION_NO_ACTIVATION
+paper_start_allowed=False
+real_order_created=False
+blocker_summary=['EDGE_FAILED_WITH_SUFFICIENT_REPLAY_SAMPLE', 'R51_0_MIXED_SAMPLE_GATE_CONTRACT_DETECTED', 'COLLECTION_FETCH_FAILURES_REMAIN_AS_DATA_QUALITY_WARNING', 'INFORMATION_BAR_COVERAGE_CONTRACT_WARNING_REMAINS']
+--- EXECUTION TRIAGE ---
+TAKER_DIAGNOSTIC_BASELINE: trades=74049 win_rate=5.877189 expectancy_r=-4.476949599 pf=0.026582867 sample_pass=True edge_pass=False status=EDGE_FAILED_WITH_SUFFICIENT_SAMPLE
+MAKER_CALIBRATED_CANCEL_GUARD: trades=60846 win_rate=44.338165 expectancy_r=-0.292072002 pf=0.782232748 sample_pass=True edge_pass=False status=EDGE_FAILED_WITH_SUFFICIENT_SAMPLE

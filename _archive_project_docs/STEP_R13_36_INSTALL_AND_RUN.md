@@ -1,0 +1,45 @@
+# Step r13.36 — Install and Run
+
+```powershell
+python tools\audit_step_r13_36_local_paper_exit_simulation_evaluation.py
+python -m unittest tests.test_exit_repair_local_paper_exit_simulation_evaluation_review_mega_pack -v
+python -u -m research.exit_repair_local_paper_exit_simulation_evaluation_review_mega_pack --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+exit_repair_local_paper_exit_simulation_evaluation_status=EXIT_REPAIR_LOCAL_PAPER_EXIT_SIMULATION_EVALUATION_REVIEW_MEGA_PACK_COMPLETED
+exit_repair_local_paper_exit_simulation_evaluation_decision=EXIT_REPAIR_LOCAL_PAPER_EXIT_SIMULATION_EVALUATION_READY_FOR_CONTROLLED_PAPER_LIFECYCLE_SHADOW_REVIEW
+version=0.45.6.91-r13.36
+target_candidate_id=COMBINED_BALANCED_BREATHING_ROOM
+source_dry_run_decision=EXIT_REPAIR_SIMULATED_CLOSE_FILL_DRY_RUN_READY_FOR_LOCAL_PAPER_EXIT_SIMULATION_EVALUATION_REVIEW
+source_contract_decision=EXIT_REPAIR_LOCAL_PAPER_EXIT_SIMULATION_CONTRACT_READY_FOR_SIMULATED_CLOSE_FILL_DRY_RUN_REVIEW
+source_simulated_close_fill_count=120
+evaluation_record_count=120
+simulated_close_fill_total_net_pnl_usd=30.3001626
+simulated_close_fill_delta_total_usd=36.529924
+simulated_fee_slippage_total_usd=0.234
+global_cost_efficiency_percent>95.0
+warning_evidence_count=36
+warning_evidence_share_percent=30.0
+blocked_evidence_count=0
+pass_evidence_profit_share_percent>=90.0
+integrity_pass_percent=100.0
+paper_close_order_created=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_controlled_paper_lifecycle_shadow_review_allowed=True
+next_local_paper_exit_simulation_execution_allowed=False
+next_runtime_exit_logic_change_allowed=False
+next_paper_close_order_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

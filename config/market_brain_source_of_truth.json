@@ -1,0 +1,39 @@
+{
+  "version": "0.45.7.48-r48.0",
+  "step_name": "Market Brain Kernel Skeleton + Source-of-Truth",
+  "foundation_only": true,
+  "active_kernel_file": "research/market_brain_kernel.py",
+  "contract_file": "research/market_brain_contracts.py",
+  "constants_file": "research/market_brain_constants.py",
+  "allowed_timeframes": ["15m", "1h", "4h"],
+  "active_modules": [
+    "dynamic_regime_classifier",
+    "feature_drift_detector",
+    "no_trade_intelligence",
+    "adaptive_entry_intelligence_mtf",
+    "xgboost_probability_gate",
+    "online_shadow_learning"
+  ],
+  "archived_context": [
+    "r47 static 15m range/momentum/hurst filter rejected",
+    "r47.1-r2c was a technical cleanup only",
+    "legacy step files are allowed to remain for audit history but must not be extended as the new decision core"
+  ],
+  "allowed_now": {
+    "dynamic_regime_classifier_next": true,
+    "feature_drift_detector_next": false,
+    "adaptive_entry_next": false,
+    "xgboost_next": false,
+    "online_shadow_learning_next": false
+  },
+  "not_allowed_now": {
+    "strategy_logic": true,
+    "xgboost": true,
+    "online_learning": true,
+    "sizing": true,
+    "runtime_activation": true,
+    "private_connectivity": true,
+    "order_submission": true,
+    "live_trading": true
+  }
+}

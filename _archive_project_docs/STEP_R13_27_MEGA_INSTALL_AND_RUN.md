@@ -1,0 +1,42 @@
+# Step r13.27-r2 — Install and Run
+
+```powershell
+python tools\audit_step_r13_27_mega_paper_order_dry_construction.py
+python -m unittest tests.test_paper_order_dry_construction_risk_envelope_mega -v
+python -u -m research.paper_order_dry_construction_risk_envelope_mega --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+paper_order_dry_construction_risk_envelope_mega_status=PAPER_ORDER_DRY_CONSTRUCTION_RISK_ENVELOPE_MEGA_COMPLETED
+paper_order_dry_construction_risk_envelope_mega_decision=PAPER_ORDER_DRY_CONSTRUCTION_RISK_ENVELOPE_MEGA_READY_FOR_LOCAL_PAPER_FILL_SIMULATION_REVIEW
+source_eligible_observation_count>=100
+paper_order_candidate_count>0
+paper_order_candidate_created=True
+candidate_symbol_count>=5
+candidate_timeframe_count>=2
+candidate_state_count>=2
+risk_valid_share_percent=100.0
+total_exposure_percent<=20.0
+concurrent_exposure_model=MAX_OPEN_SHADOW_ORDERS_X_MAX_CANDIDATE_NOTIONAL
+rounding_safety_haircut_applied=True
+rounding_tolerance_applied=True
+readback_match_percent=100.0
+reconciliation_diff_count=0
+submit_violation_count=0
+paper_order_request_created=False
+paper_order_submitted=False
+paper_order_fill_created=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_local_paper_fill_simulation_review_allowed=True
+next_paper_order_submit_allowed=False
+next_paper_order_fill_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

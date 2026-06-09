@@ -1,0 +1,9 @@
+r55.6 Controlled Virtual Paper Observation Command Plan
+
+This package approves observation of the r55.4 rare edge only. It does not run a broker, does not create orders, and does not publish runtime parameters.
+
+Approval command used:
+python -u -m data.bybit_derivatives_operator_signoff_controlled_paper_observation_r55_6 --overwrite-output --progress --operator-decision APPROVED --operator-id LOCAL_OPERATOR --max-paper-capital-usd 10000.0 --max-paper-positions 1
+
+Next implementation step after approval package:
+R55_7_R55_4_SIGNAL_CONTROLLED_PUBLIC_PAPER_OBSERVATION_RUNNER_NO_REAL_ORDERS

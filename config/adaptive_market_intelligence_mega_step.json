@@ -1,0 +1,83 @@
+{
+  "version": "0.45.4.2",
+  "step_name": "Adaptive Market Intelligence Mega-Step",
+  "mode": "RESEARCH_ONLY_NO_STRATEGY_RUNTIME",
+  "canonical_dataset": {
+    "expected_root": "data/binance/historical/step45_1_r2_3year_expansion/LOCAL-STEP45-1-R2-BINANCE-PUBLIC-HISTORICAL-3Y-EXPANSION",
+    "expected_symbols": ["BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT", "LINKUSDT", "AVAXUSDT"],
+    "expected_timeframes": ["5m", "15m", "1h"],
+    "minimum_rows": {"5m": 300000, "15m": 100000, "1h": 25000},
+    "forbidden_path_tokens": ["UNIT", "fixture", "audit_fixture", "unit_fixture"],
+    "required_source_mode": "REAL_BINANCE_PUBLIC_HISTORICAL_NETWORK"
+  },
+  "market_state_engine": {
+    "decision_timeframe": "1h",
+    "state_stride_bars": 6,
+    "btc_risk_off_24h_return_threshold": -0.025,
+    "btc_trend_up_24h_return_threshold": 0.012,
+    "chaos_atr_percent_threshold": 0.045,
+    "range_abs_btc_24h_return_threshold": 0.008,
+    "range_breadth_min": 0.35,
+    "range_breadth_max": 0.65,
+    "breakout_volume_ratio_threshold": 1.8,
+    "rotation_breadth_threshold": 0.60
+  },
+  "strategy_family_library": {
+    "families": [
+      "MOMENTUM_BREAKOUT_CONTINUATION",
+      "BTC_RELATIVE_STRENGTH_ROTATION",
+      "RANGE_MEAN_REVERSION",
+      "VOLATILITY_COMPRESSION_BREAKOUT",
+      "LIQUIDITY_SWEEP_REVERSAL",
+      "DEFENSIVE_NO_TRADE"
+    ]
+  },
+  "event_engine": {
+    "cost_bps": 20.0,
+    "minimum_net_bps": 25.0,
+    "lookahead_bars": 12,
+    "atr_period": 14,
+    "max_events_per_family_symbol": 900,
+    "same_bar_resolution": "CONSERVATIVE_STOP_FIRST"
+  },
+  "adaptive_selector": {
+    "minimum_events_per_cell": 25,
+    "minimum_profit_factor": 1.05,
+    "minimum_expectancy_bps": 5.0,
+    "minimum_passing_window_share_percent": 50.0,
+    "window_days": 30,
+    "risk_off_disables_non_defensive": true
+  },
+  "online_health_monitor": {
+    "rolling_windows": [20, 50, 100],
+    "disable_if_recent_expectancy_bps_below": 0.0,
+    "disable_if_recent_profit_factor_below": 1.0,
+    "warning_if_sl_hit_share_above_percent": 55.0
+  },
+  "risk_leverage_governor": {
+    "base_risk_unit": 1.0,
+    "max_research_leverage_review": 3.0,
+    "chaos_state_risk_multiplier": 0.0,
+    "unstable_health_risk_multiplier": 0.0,
+    "weak_health_risk_multiplier": 0.25,
+    "normal_health_risk_multiplier": 0.50,
+    "strong_health_risk_multiplier": 1.0
+  },
+  "recalibration_loop": {
+    "review_cadence_days": 7,
+    "minimum_new_events_for_recalibration": 50,
+    "recalibrate_on_regime_drift": true,
+    "recalibrate_on_sl_dominant_failure": true
+  },
+  "governance": {
+    "api_key_required": false,
+    "private_endpoint_used": false,
+    "signed_request_used": false,
+    "network_used": false,
+    "strategy_runtime_enabled": false,
+    "paper_trading_enabled": false,
+    "real_order_request_created": false,
+    "live_trading_enabled": false,
+    "risk_engine_final_authority": true
+  }
+}

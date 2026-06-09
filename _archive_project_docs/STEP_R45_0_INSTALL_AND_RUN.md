@@ -1,0 +1,63 @@
+# Mega Step r45.0 — Install and Run
+
+```powershell
+python tools\audit_step_r45_0_edge_exit_kelly_half_kelly_review.py
+python -m unittest tests.test_edge_exit_kelly_half_kelly_candidate_review -v
+python -u -m data.edge_exit_kelly_half_kelly_candidate_review --overwrite-output --progress
+python -m unittest discover -s tests
+```
+
+Optional offline proof:
+
+```powershell
+python -u -m data.edge_exit_kelly_half_kelly_candidate_review --overwrite-output --progress --no-public-network
+```
+
+Expected approval:
+
+```text
+r45_0_status=EDGE_EXIT_KELLY_HALF_KELLY_CANDIDATE_REVIEW_COMPLETED
+r45_0_decision=EDGE_EXIT_KELLY_HALF_KELLY_REVIEW_READY_FOR_SHADOW_REPLAY_NO_ACTIVATION
+version=0.45.7.45-r45.0
+source_r44_2_passed=True
+network_used=True
+public_data_source=BINANCE_PUBLIC_KLINES
+entry_candidate_row_count>0
+exit_candidate_row_count>0
+kelly_requalification_row_count>0
+half_kelly_candidate_row_count>0
+combined_review_row_count>0
+risk_increase_allowed_now=False
+risk_percent_increase_recommended_now=False
+half_kelly_runtime_activation_allowed_now=False
+shadow_replay_required_before_any_activation=True
+entry_edge_remediation_review_created=True
+exit_r_multiple_improvement_review_created=True
+kelly_requalification_review_created=True
+half_kelly_candidate_review_created=True
+range_position_filter_created=True
+momentum_reversal_filter_created=True
+hurst_choppiness_filter_created=True
+regime_alignment_filter_created=True
+volume_confirmation_filter_created=True
+tp1_1_3r_review_created=True
+runner_extension_review_created=True
+early_exit_reduction_review_created=True
+risk_increase_blocked_until_positive_kelly=True
+half_kelly_candidate_not_runtime_policy=True
+candidate_policy_runtime_activated=False
+capital_runtime_change_allowed=False
+risk_percent_increase_applied=False
+kelly_parameter_published=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+real_order_submitted=False
+live_trading_enabled=False
+r45_0_passed=True
+critical_gate_fail_count=0
+high_gate_fail_count=0
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

@@ -1,0 +1,101 @@
+{
+  "version": "0.45.4.2",
+  "step": "CleanFull v0.45.4.2",
+  "step_name": "Professional Triple Barrier Labeler Smoke / No Strategy Runtime",
+  "depends_on": "CleanFull v0.45.3.3 Professional Labeling & Evaluation Architecture / No Runtime",
+  "execution_mode": "LOCAL_PROFESSIONAL_TRIPLE_BARRIER_LABELER_SMOKE_NO_STRATEGY_RUNTIME_NO_NETWORK_NO_ORDERS",
+  "data_policy": {
+    "source_data_directory": "data/binance/historical/step45_1_r2_3year_expansion",
+    "csv_filename_template": "real_binance_public_historical_klines_3y_{symbol}_{timeframe}.csv",
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "BNBUSDT",
+      "SOLUSDT",
+      "XRPUSDT",
+      "ADAUSDT",
+      "DOGEUSDT",
+      "LINKUSDT",
+      "AVAXUSDT"
+    ],
+    "timeframes": [
+      "5m",
+      "15m",
+      "1h"
+    ],
+    "smoke_lookback_days": 360,
+    "full_lookback_days": 1095,
+    "minimum_files_loaded_smoke": 9,
+    "minimum_event_labels_smoke": 500
+  },
+  "labeling_policy": {
+    "atr_period": 14,
+    "event_step_bars_by_timeframe": {
+      "5m": 288,
+      "15m": 96,
+      "1h": 24
+    },
+    "max_events_per_cell_smoke": 500,
+    "max_events_per_cell_full": 0,
+    "directions": [
+      "LONG",
+      "SHORT"
+    ],
+    "horizon_bars_by_timeframe": {
+      "5m": 36,
+      "15m": 24,
+      "1h": 12
+    },
+    "tp_atr_multiplier": 2.0,
+    "sl_atr_multiplier": 1.0,
+    "entry_price_policy": "NEXT_BAR_OPEN_AFTER_SIGNAL_CLOSE",
+    "ambiguous_touch_policy": "CONSERVATIVE_STOP_FIRST_AND_FLAG_FOR_REVIEW",
+    "allow_strategy_trigger_runtime": false,
+    "event_source": "UNIFORM_RESEARCH_EVENT_GRID_NOT_STRATEGY_TRIGGER"
+  },
+  "cost_hurdle_policy": {
+    "round_trip_cost_bps": 20.0,
+    "minimum_extra_edge_bps": 5.0,
+    "required_net_bps": 25.0,
+    "sub_hurdle_gross_positive_is_failure": true,
+    "notional_usd_per_event": 100.0
+  },
+  "cross_sectional_policy": {
+    "compute_timestamp_aligned_z_score": true,
+    "z_score_lookback_bars": 6,
+    "minimum_symbols_per_timestamp": 5,
+    "top_strength_threshold_z": 2.0,
+    "diagnostic_only_not_trigger_gate": true
+  },
+  "output_policy": {
+    "memory_report_directory": "memory/professional_triple_barrier_labeler_smoke",
+    "run_id": "LOCAL-CLEANFULL-4534-PROFESSIONAL-TB-LABELER",
+    "report_filename": "professional_triple_barrier_labeler_report.json",
+    "event_labels_filename": "professional_triple_barrier_event_labels.csv",
+    "summary_filename": "professional_triple_barrier_summary.csv",
+    "symbol_timeframe_summary_filename": "professional_triple_barrier_symbol_timeframe_summary.csv",
+    "ambiguous_events_filename": "professional_triple_barrier_ambiguous_events.csv"
+  },
+  "governance": {
+    "network_used": false,
+    "public_network_requests_executed": false,
+    "api_key_required": false,
+    "private_endpoints_allowed": false,
+    "signed_requests_allowed": false,
+    "account_route_allowed": false,
+    "execution_route_allowed": false,
+    "withdrawal_route_allowed": false,
+    "real_order_request_created": false,
+    "real_order_submitted": false,
+    "paper_order_request_created": false,
+    "paper_order_fill_created": false,
+    "live_trading_enabled": false,
+    "strategy_runtime_executed": false,
+    "strategy_router_activated": false,
+    "ml_introduced": false,
+    "ev_introduced": false,
+    "kelly_introduced": false,
+    "leverage_execution_introduced": false,
+    "risk_engine_final_authority": true
+  }
+}

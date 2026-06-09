@@ -1,0 +1,41 @@
+r50_4_status=MID_VOL_MICRO_MAKER_EVIDENCE_EXPANSION_COMPLETED
+r50_4_decision=MID_VOL_MICRO_MAKER_EVIDENCE_EXPANSION_HELD_EDGE_NOT_PROVEN_NO_RUNTIME_CHANGE
+version=0.45.7.50-r50.4
+--- EVIDENCE EXPANSION CONSTRAINTS ---
+evidence_mode=SAME_LOGIC_EVIDENCE_EXPANSION_NO_TUNING
+same_logic_as_r50_3_mid_vol_candidate=True
+maker_only_simulation=True
+taker_fallback_allowed=False
+high_volatility_hard_gate=True
+grid_search_allowed=False
+threshold_tuning_allowed=False
+network_used=False
+orders_disabled=True
+paper_start_disabled=True
+--- FROZEN LOGIC ---
+candidate_name=MID_VOLATILITY_MICRO_MAKER_REVERSION
+fixed_micro_horizon_event_bars=3
+diagnostic_backup_horizon_event_bars=6
+cost_drag_gate_percent=20.0
+min_trade_count_for_pass=30
+--- EVIDENCE METRICS ---
+expanded_pair_count=9
+information_bars_ingested=20164
+simulated_market_events=864052
+alpha_gate_decisions_recorded=20065
+evidence_trade_count=13
+cancel_if_touched_count=17853
+--- MID-VOL MICRO-MAKER EVIDENCE ---
+trade_count=13
+gross_win_rate=46.153846%
+post_cost_net_win_rate=46.153846%
+pnl_gross_usd=4.598694
+friction_total_usd=3.144459
+pnl_net_usd=1.454235
+cost_drag_percent=16.239111%
+high_volatility_trade_count=0
+status=FAILED_EVIDENCE_EXPANSION_INCOMPLETE
+--- FINAL VERDICT ---
+blocker_count=1
+r50_4_passed=False
+next_step_allowed=R50_5_OR_R51_EDGE_REVIEW_REQUIRED

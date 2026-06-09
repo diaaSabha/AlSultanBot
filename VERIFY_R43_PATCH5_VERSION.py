@@ -1,0 +1,2 @@
+from research.paper_runtime_shadow_validation_controlled_micro_sizing_candidate import VERSION
+print(VERSION)

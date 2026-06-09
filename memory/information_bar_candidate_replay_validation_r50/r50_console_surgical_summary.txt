@@ -1,0 +1,53 @@
+r50_status=INFORMATION_BAR_CANDIDATE_REPLAY_VALIDATION_COMPLETED
+r50_decision=STRICT_REPLAY_FAILED_EDGE_NOT_PROVEN_NO_RUNTIME_CHANGE
+version=0.45.7.50-r50.0-r3
+--- PIPELINE CONSTRAINTS ---
+replay_mode=EVENT_DRIVEN_ASYNC_INFORMATION_BARS
+oesm_mock_simulator=ACTIVE_WITH_TCA_INTEGRATION
+grid_search_allowed=False
+threshold_tuning_allowed=False
+network_used=False
+orders_disabled=True
+paper_start_disabled_unless_passed=True
+strict_oos_validation_enforced=True
+--- EXECUTION METRICS ---
+candidates_evaluated=5
+information_bars_ingested=65386
+simulated_market_events=497016
+average_ema_slippage_applied_bps=2.9046913523
+--- CANDIDATE 1 (MEAN_REVERSION_DOLLAR_BARS) ---
+pnl_gross_usd=105.82319
+friction_total_usd=1849.419568
+pnl_net_usd=-1743.596379
+cost_drag_percent=108.779994%
+status=FAILED_KILLED_BY_FRICTION
+--- CANDIDATE 2 (MULTI_LEVEL_OFI_SNIPER) ---
+pnl_gross_usd=348.381547
+friction_total_usd=8648.967336
+pnl_net_usd=-8300.585789
+cost_drag_percent=252.932494%
+status=FAILED_KILLED_BY_FRICTION
+--- CANDIDATE 3 (TICK_IMBALANCE_SCALPER) ---
+pnl_gross_usd=-17.443726
+friction_total_usd=1813.715609
+pnl_net_usd=-1831.159335
+cost_drag_percent=109.475766%
+status=FAILED_NO_DIRECTIONAL_EDGE
+--- CANDIDATE 4 (MULTI_LEVEL_OFI_SNIPER) ---
+pnl_gross_usd=417.476412
+friction_total_usd=12796.579416
+pnl_net_usd=-12379.103004
+cost_drag_percent=415.069823%
+status=FAILED_KILLED_BY_FRICTION
+--- CANDIDATE 5 (MEAN_REVERSION_DOLLAR_BARS) ---
+pnl_gross_usd=145.87746
+friction_total_usd=1987.567941
+pnl_net_usd=-1841.690481
+cost_drag_percent=148.503526%
+status=FAILED_KILLED_BY_FRICTION
+--- FINAL VERDICT ---
+surviving_candidates_count=0
+failed_candidates_count=5
+blocker_count=1
+r50_passed=False
+next_step_allowed=EDGE_REDESIGN_REQUIRED

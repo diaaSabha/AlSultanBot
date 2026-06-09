@@ -1,0 +1,49 @@
+# Mega Step r26.0 — Install and Run
+
+```powershell
+python tools\audit_step_r26_0_extended_paper_runtime_observation.py
+python -m unittest tests.test_extended_paper_runtime_observation_performance_expansion_mega_pack -v
+python -u -m data.extended_paper_runtime_observation_performance_expansion_mega_pack --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+extended_paper_runtime_status=EXTENDED_PAPER_RUNTIME_OBSERVATION_PERFORMANCE_EXPANSION_COMPLETED
+extended_paper_runtime_decision=EXTENDED_PAPER_RUNTIME_OBSERVATION_READY_FOR_MULTI_SESSION_PUBLIC_PAPER_RUN_NO_ACTIVATION
+version=0.45.7.24-r26.0
+signal_count>=50
+paper_trade_count>=12
+closed_trade_count>=10
+cycle_count>=10
+win_rate_percent>=45 diagnostic
+profit_factor>=1.05 diagnostic
+net_pnl_usd>0 diagnostic
+fees_usd=tracked
+slippage_usd=tracked
+max_drawdown_percent<=0.10
+dashboard_action_enabled_count=0
+extended_paper_runtime_passed=True
+critical_gate_fail_count=0
+high_gate_fail_count=0
+network_used=False
+public_network_requests_executed=False
+real_credentials_loaded=False
+api_key_input_allowed=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+live_readiness_allowed=False
+private_api_readiness_allowed=False
+next_multi_session_public_paper_run_allowed=True
+next_real_credential_allowed=False
+next_private_endpoint_execution_allowed=False
+next_order_endpoint_activation_allowed=False
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

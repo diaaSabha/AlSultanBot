@@ -1,0 +1,5 @@
+symbol,timeframe,direction,event_label_count,positive_label_count,negative_label_count,positive_label_share_percent,ambiguous_touch_count,median_net_return_bps,average_net_return_bps
+BTCUSDT,1h,LONG,4,0,4,0.0,0,-5.007514,-5.007514
+BTCUSDT,1h,SHORT,4,0,4,0.0,0,-34.992486,-34.992486
+ETHUSDT,1h,LONG,4,0,4,0.0,0,-5.007514,-5.007514
+ETHUSDT,1h,SHORT,4,0,4,0.0,0,-34.992486,-34.992486

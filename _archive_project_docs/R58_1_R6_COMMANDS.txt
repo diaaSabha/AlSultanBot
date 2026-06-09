@@ -1,0 +1,37 @@
+r58.1-r6 — Regime-Gated Legacy 24H Paper Observation Runner
+Paper Only / Public Data Only / Regime Gate V2 / No Real Credentials / No Private Endpoints / No Orders
+
+Run from:
+cd C:\Users\Razer\Desktop\AlSultanBot_CleanFull_Rebuild_v0_45_4_2
+
+1) Stop invalid r58.1-r4 legacy runner:
+Get-CimInstance Win32_Process -Filter "name='python.exe'" |
+  Where-Object { $_.CommandLine -like "*legacy_24h_paper_observation_runner_r58_1_r4*" } |
+  ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+
+2) Confirm stopped:
+Get-CimInstance Win32_Process -Filter "name='python.exe'" |
+  Where-Object { $_.CommandLine -like "*legacy_24h_paper_observation_runner_r58_1_r4*" } |
+  Select-Object ProcessId, CommandLine
+
+3) Audit:
+python tools/audit_r58_1_r6_regime_gated_legacy_observation_runner.py
+
+4) Targeted unittest:
+python -m unittest tests.test_regime_gated_legacy_observation_runner_r58_1_r6
+
+5) Smoke, not approval:
+python -u -m data.regime_gated_legacy_24h_paper_observation_runner_r58_1_r6 --overwrite --progress --operator-id LOCAL_OPERATOR --allow-public-network --selected-regime-v2 EXTREME_BULL --hours 0.0833 --cycles 5 --sleep-seconds 60
+
+6) Read status:
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\latest_runtime_status.json
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\latest_supervised_heartbeat.json
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\r58_1_r6_regime_gate_rejections.csv -Tail 50
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\r58_1_r6_open_observations.csv -Tail 50
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\r58_1_r6_portfolio_pnl_timeseries.csv -Tail 50
+
+7) Open dashboard:
+Start-Process memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\dashboard_snapshot.html
+
+8) Full 24h only after smoke confirms no SHORT in EXTREME_BULL:
+python -u -m data.regime_gated_legacy_24h_paper_observation_runner_r58_1_r6 --overwrite --progress --operator-id LOCAL_OPERATOR --allow-public-network --selected-regime-v2 EXTREME_BULL --hours 24 --sleep-seconds 60

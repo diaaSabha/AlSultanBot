@@ -1,0 +1,10 @@
+﻿INVALID RUN - DO NOT APPROVE
+
+Reason:
+- This was not a true 24h paper runner.
+- It was launched with --cycles 5 and --position-ttl-cycles 5.
+- Positions opened once and closed at cycle 5.
+- No continuous re-entry loop was validated.
+- Portfolio PnL timeseries has double-count risk at close cycle.
+- Use closed_paper_positions.csv only as diagnostic evidence.
+- Do not use this run for approval, budget expansion, activation, or performance judgment.

@@ -1,0 +1,68 @@
+{
+  "architecture_only": true,
+  "runtime_created": false,
+  "primary_purpose": "define professional event labeling and evaluation contracts before any trigger or strategy runtime",
+  "required_components": [
+    "triple_barrier_event_labeling_policy",
+    "contextual_trigger_filter_policy",
+    "cross_sectional_ranking_policy",
+    "cost_hurdle_rate_policy",
+    "expectancy_evaluation_policy",
+    "granular_symbol_timeframe_variant_reporting_policy",
+    "measurement_integrity_policy"
+  ],
+  "triple_barrier": {
+    "upper_barrier_source": "ATR_ADAPTIVE_TAKE_PROFIT",
+    "lower_barrier_source": "ATR_ADAPTIVE_STOP_LOSS",
+    "vertical_barrier_source": "MAX_HOLDING_BARS",
+    "entry_price_policy": "NEXT_BAR_OPEN_AFTER_SIGNAL_CLOSE",
+    "first_touch_policy": "FIRST_BARRIER_TOUCH_WINS",
+    "entry_bar_intrabar_policy": "START_BARRIER_CHECK_AFTER_ENTRY_BAR_OPEN_WITH_CONSERVATIVE_AMBIGUITY_FLAG",
+    "ambiguous_touch_policy": "CONSERVATIVE_STOP_FIRST_OR_FLAG_FOR_REVIEW"
+  },
+  "contextual_filters": {
+    "wick_rejection_requires": [
+      "liquidity_sweep_or_statistical_deviation",
+      "session_or_volume_context"
+    ],
+    "breakout_requires": [
+      "range_compression_or_structure_break",
+      "volume_confirmation",
+      "optional_retest_confirmation"
+    ],
+    "compression_requires": [
+      "bollinger_or_atr_compression",
+      "post_compression_expansion_confirmation"
+    ],
+    "range_mean_reversion_requires": [
+      "confirmed_range",
+      "no_breakout_pressure",
+      "separated_boundary_touches"
+    ]
+  },
+  "cross_sectional_ranking": {
+    "enabled_as_contract": true,
+    "ranking_metric": "timestamp_aligned_return_z_score",
+    "minimum_symbols_per_timestamp": 5,
+    "top_strength_threshold_z": 2.0
+  },
+  "hurdle_rate": {
+    "round_trip_cost_bps": 20.0,
+    "minimum_extra_edge_bps": 5.0,
+    "label_positive_only_if_net_after_hurdle_positive": true,
+    "sub_hurdle_positive_gross_trade_is_failure": true
+  },
+  "evaluation": {
+    "minimum_sample_size_per_month": 30,
+    "disqualify_zero_trade_variants": true,
+    "primary_metric": "expectancy_over_drawdown",
+    "required_reporting_granularity": "symbol_x_timeframe_x_variant",
+    "do_not_use_total_net_pnl_as_only_selector": true
+  },
+  "measurement_integrity": {
+    "non_overlapping_validation_preferred": true,
+    "all_window_denominator_required": true,
+    "fixture_data_cannot_unlock_real_data_review": true,
+    "primary_result_scaled_benchmark_disallowed": true
+  }
+}

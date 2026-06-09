@@ -1,0 +1,9 @@
+
+python tools/audit_r60_0_institutional_runner_v2_foundation.py
+python -m unittest tests.test_institutional_runner_v2_foundation_r60_0
+python -u -m data.institutional_runner_v2_foundation_r60_0 --overwrite --progress
+
+Get-Content memory\institutional_runner_v2\r60_0_institutional_runner_v2_contract.json
+Get-Content memory\institutional_runner_v2\r60_0_layer_map.json
+Get-Content memory\institutional_runner_v2\r60_0_r59_runtime_deprecation_manifest.json
+Get-Content memory\institutional_runner_v2\r60_0_source_of_truth.json

@@ -1,0 +1,9 @@
+{
+  "prices_by_cycle": [
+    {"BTCUSDT": 100.0, "BNBUSDT": 50.0, "ETHUSDT": 200.0, "SOLUSDT": 25.0},
+    {"BTCUSDT": 101.0, "BNBUSDT": 49.5, "ETHUSDT": 198.0, "SOLUSDT": 25.5},
+    {"BTCUSDT": 102.0, "BNBUSDT": 50.5, "ETHUSDT": 201.0, "SOLUSDT": 25.2},
+    {"BTCUSDT": 101.5, "BNBUSDT": 51.0, "ETHUSDT": 199.0, "SOLUSDT": 26.0},
+    {"BTCUSDT": 103.0, "BNBUSDT": 51.5, "ETHUSDT": 197.0, "SOLUSDT": 26.4}
+  ]
+}

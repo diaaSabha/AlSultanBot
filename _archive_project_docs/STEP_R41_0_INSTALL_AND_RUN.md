@@ -1,0 +1,47 @@
+# Mega Step r41.0 — Install and Run
+
+```powershell
+python tools\audit_step_r41_0_capital_scaling_ev_liquidity_sizing.py
+python -m unittest tests.test_capital_scaling_ev_sensitivity_liquidity_aware_paper_sizing_review -v
+python -u -m data.capital_scaling_ev_sensitivity_liquidity_aware_paper_sizing_review --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected approval:
+
+```text
+r41_status=CAPITAL_SCALING_EV_SENSITIVITY_LIQUIDITY_AWARE_PAPER_SIZING_REVIEW_COMPLETED
+r41_decision=CAPITAL_SCALING_EV_SENSITIVITY_READY_FOR_CONTROLLED_SIZING_POLICY_REVIEW_NO_RUNTIME_ACTIVATION
+version=0.45.7.39-r41.0
+source_r40_decision=READ_ONLY_PRIVATE_DESIGN_CONTRACT_REGIME_POLICY_RSO_PREFLIGHT_READY_FOR_OPERATOR_REVIEW_NO_RUNTIME_ACTIVATION
+source_r40_passed=True
+network_used=True
+public_network_requests_executed=True
+public_data_source=BINANCE_PUBLIC_KLINES
+base_ev_per_trade_usd≈0.0607
+liquidity_snapshot_count>=12
+symbol_sizing_pass_count=12
+regime_sizing_review_count>=1
+failed_regime_reduced_count>=1
+scaling_scenario_count>=32
+positive_ev_scenario_count>=32
+passed_scaling_scenario_count>=8
+best_passed_capital_usd>=2500
+best_passed_ev_per_trade_usd>0.015
+sensitivity_gate_fail_count=0
+paper_runtime_only=True
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+real_order_submitted=False
+live_trading_enabled=False
+r41_passed=True
+critical_gate_fail_count=0
+high_gate_fail_count=0
+next_controlled_sizing_policy_review_allowed=True
+next_capital_runtime_change_allowed=False
+next_private_runtime_activation_allowed=False
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

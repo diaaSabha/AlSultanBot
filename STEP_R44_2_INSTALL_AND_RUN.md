@@ -1,0 +1,60 @@
+# Mega Step r44.2 — Install and Run
+
+```powershell
+python tools\audit_step_r44_2_kelly_core_risk_edge_calibration.py
+python -m unittest tests.test_kelly_core_risk_edge_calibration_review -v
+python -u -m data.kelly_core_risk_edge_calibration_review --overwrite-output --progress
+python -m unittest discover -s tests
+```
+
+Optional offline proof:
+
+```powershell
+python -u -m data.kelly_core_risk_edge_calibration_review --overwrite-output --progress --no-public-network
+```
+
+Expected approval:
+
+```text
+r44_2_status=KELLY_CORE_RISK_EDGE_CALIBRATION_REVIEW_COMPLETED
+r44_2_decision=KELLY_CORE_RISK_EDGE_CALIBRATION_READY_FOR_ENTRY_EDGE_REMEDIATION_NO_ACTIVATION
+version=0.45.7.44-r44.2
+source_r44_1_passed=True
+source_top_primary_blocker=KELLY_CORE_RISK
+network_used=True
+public_data_source=BINANCE_PUBLIC_KLINES
+kelly_calibration_row_count>0
+kelly_sensitivity_row_count>0
+edge_remediation_row_count>0
+risk_increase_allowed_now=False
+risk_percent_increase_recommended_now=False
+edge_remediation_required_before_risk_increase=True
+kelly_core_risk_edge_calibration_created=True
+raw_kelly_per_symbol_created=True
+half_kelly_per_symbol_created=True
+negative_kelly_detection_created=True
+cost_adjusted_expectancy_created=True
+win_rate_sensitivity_created=True
+avg_win_r_sensitivity_created=True
+avg_loss_r_sensitivity_created=True
+edge_improvement_requirement_created=True
+risk_increase_blocked_when_kelly_non_positive=True
+candidate_policy_runtime_activated=False
+capital_runtime_change_allowed=False
+risk_percent_increase_applied=False
+kelly_parameter_published=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+real_order_submitted=False
+live_trading_enabled=False
+r44_2_passed=True
+critical_gate_fail_count=0
+high_gate_fail_count=0
+next_entry_edge_remediation_allowed=True
+next_exit_r_multiple_remediation_allowed=True
+next_risk_percent_increase_allowed=False
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

@@ -1,0 +1,18 @@
+
+python tools/audit_r59_0_r10_bull_pullback_recovery_entry_gate.py
+python -m unittest tests.test_bull_pullback_recovery_entry_gate_r59_0_r10
+
+python -u -m data.regime_evidence_audit_r59_0_r7b --allow-public-network --progress
+
+python -u -m data.bull_entry_timing_r59_0_r9 --allow-public-network --progress --sample-count 2 --interval-seconds 60 --round-trip-cost-bps 11 --min-pullback-bps 25 --min-distance-from-low-bps 40 --min-short-return-bps 3 --relative-strength-floor 0.60 --min-quote-volume-usd 10000000 --min-rebound-cost-multiple 2
+
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\r59_0_regime_evidence_latest.json
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\r59_0_bull_entry_timing_latest.json
+
+python -u -m data.regime_gated_runner_v2_r59_0_r5 --overwrite --progress --operator-id LOCAL_OPERATOR --allow-public-network --hours 0.0833 --cycles 5 --sleep-seconds 60 --fee-bps-round-trip 7 --spread-bps-round-trip 2 --slippage-bps-round-trip 2 --minimum-net-profit-usd 0.05 --cost-coverage-multiplier 1.0 --min-hold-cycles 2 --max-ttl-cycles 20 --stale-grace-cycles 3 --stale-max-loss-usd 0.50
+
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\r59_0_regime_bridge_latest.json
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\r59_0_bull_entry_timing_latest.json
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\r59_0_r4_edge_permission_ledger.csv -Tail 50
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\r59_0_r4_portfolio_pnl_timeseries.csv -Tail 30
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\latest_runtime_status.json

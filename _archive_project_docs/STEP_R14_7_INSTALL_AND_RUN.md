@@ -1,0 +1,63 @@
+# Mega Step r14.7 — Install and Run
+
+```powershell
+python tools\audit_step_r14_7_extended_limited_paper_observation.py
+python -m unittest tests.test_extended_limited_paper_observation_window_multi_cycle_stability_review -v
+python -u -m research.extended_limited_paper_observation_window_multi_cycle_stability_review --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+extended_limited_paper_observation_status=EXTENDED_LIMITED_PAPER_OBSERVATION_WINDOW_MULTI_CYCLE_STABILITY_REVIEW_COMPLETED
+extended_limited_paper_observation_decision=EXTENDED_LIMITED_PAPER_OBSERVATION_STABLE_READY_FOR_PAPER_PILOT_CONTINUATION_REVIEW
+version=0.45.7.00-r14.7
+target_candidate_id=COMBINED_BALANCED_BREATHING_ROOM
+source_observation_decision=LIMITED_PAPER_OBSERVATION_STABILITY_READY_FOR_EXTENDED_PAPER_OBSERVATION_REVIEW
+source_observation_stability_marker=LIMITED_PAPER_OBSERVATION_STABLE_READY_FOR_EXTENDED_REVIEW
+extended_observation_cycle_count=7
+cycle_pass_percent=100.0
+pnl_stability_pass_percent=100.0
+ledger_drift_pass_percent=100.0
+failed_close_rate_pass_percent=100.0
+kill_switch_readiness_pass_percent=100.0
+governance_audit_pass_percent=100.0
+total_net_pnl_usd=1.911
+total_fee_slippage_usd=0.063
+positive_cycle_count=5
+negative_cycle_count=2
+positive_cycle_share_percent=71.4285714286
+max_cycle_drawdown_usd=0.121
+failed_close_total=0
+ledger_drift_total=0
+daily_loss_guard_usd=150.0
+exposure_cap_usd=8400.0
+max_pilot_paper_positions=3
+max_pilot_leverage=1.0
+extended_observation_stability_marker=EXTENDED_LIMITED_PAPER_OBSERVATION_STABLE
+extended_paper_observation_only=True
+multi_cycle_observation_only=True
+no_expansion=True
+new_paper_positions_created_now=False
+new_paper_close_orders_created_now=False
+paper_position_count_expanded=False
+paper_close_external_submit_allowed=False
+paper_close_order_submitted_to_external_broker=False
+paper_close_order_sent_to_broker=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+network_used=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_paper_pilot_continuation_review_allowed=True
+next_expand_paper_position_count_allowed=False
+next_paper_close_external_submit_allowed=False
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

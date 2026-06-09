@@ -1,0 +1,10 @@
+
+python tools/audit_r60_7_dry_cycle_integration.py
+python -m unittest tests.test_dry_cycle_integration_r60_7
+python -u -m data.institutional_dry_cycle_integration_r60_7 --overwrite --progress
+
+Get-Content memory\institutional_runner_v2\r60_7_dry_cycle_latest.json
+Get-Content memory\institutional_runner_v2\r60_7_dry_cycle_layer_status.csv
+Get-Content memory\institutional_runner_v2\r60_7_dry_cycle_history.csv
+Get-Content memory\institutional_runner_v2\r60_7_latest_runtime_status_dry.json
+Get-Content memory\institutional_runner_v2\r60_7_source_of_truth.json

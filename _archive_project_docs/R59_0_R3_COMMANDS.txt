@@ -1,0 +1,21 @@
+cd C:\Users\Razer\Desktop\AlSultanBot_CleanFull_Rebuild_v0_45_4_2
+
+python tools/audit_r59_0_r3_edge_catalog_branded_dashboard.py
+python -m unittest tests.test_edge_catalog_branded_dashboard_r59_0_r3
+python -m unittest tests.test_adaptive_edge_router_r59_0
+
+# Short smoke after catalog alignment:
+python -u -m data.regime_gated_runner_v2_r59_0 --overwrite --progress --operator-id LOCAL_OPERATOR --allow-public-network --hours 0.0833 --cycles 5 --sleep-seconds 60 --fee-bps-round-trip 10 --spread-bps-round-trip 2 --slippage-bps-round-trip 2
+
+# Generate branded dashboard with logo and win rate:
+python -u -m dashboard.regime_dashboard_branded_r59_0_r3
+Start-Process memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\r59_0_r3_branded_dashboard.html
+
+# Inspect summary:
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\r59_0_r3_edge_permission_summary.json
+
+# Watch branded dashboard while r59.0 is running:
+python -u -m dashboard.regime_dashboard_branded_r59_0_r3 --watch --interval-seconds 10
+
+# Full 24h after smoke is clean:
+python -u -m data.regime_gated_runner_v2_r59_0 --overwrite --progress --operator-id LOCAL_OPERATOR --allow-public-network --hours 24 --sleep-seconds 60 --fee-bps-round-trip 10 --spread-bps-round-trip 2 --slippage-bps-round-trip 2

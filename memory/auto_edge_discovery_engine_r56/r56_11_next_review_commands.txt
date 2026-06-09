@@ -1,0 +1,6 @@
+# r56.11 created a local read-only dry-run review only.
+# It did not start paper runtime and did not create orders.
+python tools/audit_r56_11_local_read_only_paper_runner_dry_run.py
+python -m unittest tests.test_local_read_only_paper_runner_dry_run_r56_11
+python -u -m data.local_read_only_paper_runner_dry_run_r56_11 --overwrite-output --progress
+python -m unittest discover -s tests

@@ -1,0 +1,13 @@
+cd C:\Users\Razer\Desktop\AlSultanBot_CleanFull_Rebuild_v0_45_4_2
+
+python tools/audit_r59_0_r4_cost_aware_exit_gate.py
+python -m unittest tests.test_cost_aware_observation_exit_gate_r59_0_r4
+
+python -u -m data.regime_gated_runner_v2_r59_0_r4 --overwrite --progress --operator-id LOCAL_OPERATOR --allow-public-network --hours 0.0833 --cycles 5 --sleep-seconds 60 --fee-bps-round-trip 10 --spread-bps-round-trip 2 --slippage-bps-round-trip 2 --minimum-net-profit-usd 0.05 --cost-coverage-multiplier 1.0 --min-hold-cycles 2 --max-ttl-cycles 20
+
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\latest_runtime_status.json
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\r59_0_r4_cost_hold_ledger.csv -Tail 50
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\r59_0_r4_closed_observations.csv -Tail 50
+Get-Content memory\auto_edge_discovery_engine_r56\r58_1_dashboard_latest\r59_0_r4_portfolio_pnl_timeseries.csv -Tail 30
+
+python -u -m data.regime_gated_runner_v2_r59_0_r4 --overwrite --progress --operator-id LOCAL_OPERATOR --allow-public-network --hours 24 --sleep-seconds 60 --fee-bps-round-trip 10 --spread-bps-round-trip 2 --slippage-bps-round-trip 2 --minimum-net-profit-usd 0.05 --cost-coverage-multiplier 1.0 --min-hold-cycles 2 --max-ttl-cycles 20

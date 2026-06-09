@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="refresh" content="10" />
+<title>AlSultanBot r58.1-r4 Legacy Public-Paper Dashboard</title>
+<style>
+:root { --bg:#06121c; --panel:#071d2b; --panel2:#0b2638; --border:#123b53; --text:#e8f6ff; --muted:#8fb4c8; --cyan:#12d3ff; --green:#2df59e; --red:#ff607d; --amber:#ffc857; }
+* { box-sizing:border-box; } body { margin:0; font-family:Consolas, 'Segoe UI', monospace; background:linear-gradient(180deg,#06121c,#03080d); color:var(--text); }
+.topbar { display:flex; align-items:center; justify-content:space-between; padding:9px 14px; border-bottom:1px solid var(--border); color:var(--muted); font-size:12px; }
+button { background:#0f2a3c; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:5px 9px; font-size:11px; }
+.wrap { padding:18px 26px 30px; } h1 { margin:0 0 16px; font-size:24px; letter-spacing:.5px; } h2 { margin:18px 0 10px; font-size:15px; color:#d9f5ff; }
+.cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:12px; } .card { background:linear-gradient(180deg,var(--panel),#071724); border:1px solid var(--border); border-radius:9px; padding:13px 16px; min-height:78px; box-shadow:0 0 22px rgba(0,0,0,.2); }
+.card .label { color:#cdefff; font-weight:700; font-size:12px; margin-bottom:8px; } .card .value { font-size:18px; color:var(--green); font-weight:800; } .card .sub { margin-top:4px; color:var(--muted); font-size:10px; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .panel { background:rgba(7,29,43,.9); border:1px solid var(--border); border-radius:9px; padding:12px; }
+.curvebox { background:rgba(7,29,43,.92); border:1px solid var(--border); border-radius:9px; padding:12px; } svg.curve { width:100%; height:170px; display:block; } .line { fill:none; stroke:var(--cyan); stroke-width:3; } .zero { stroke:#23465a; stroke-width:1; stroke-dasharray:4 4; }
+table { width:100%; border-collapse:collapse; font-size:11px; } th,td { border-bottom:1px solid #123044; padding:7px 8px; text-align:left; } th { color:#c7eaff; background:#092235; } td { color:#d8efff; } .green { color:var(--green); } .red { color:var(--red); } .muted { color:var(--muted); } .pill { display:inline-block; border:1px solid var(--border); border-radius:999px; padding:3px 8px; margin:2px 5px 2px 0; color:var(--green); background:#0a2233; font-size:11px; } .empty { color:var(--muted); padding:12px; }
+.small { font-size:11px; color:var(--muted); } .statusline { font-size:12px; line-height:1.9; }
+</style>
+<script>let paused=false; function toggleRefresh(){ paused=!paused; document.querySelector('#pause').innerText=paused?'Resume Auto Refresh':'Pause Auto Refresh'; } setInterval(()=>{ if(!paused) location.reload(); },10000);</script>
+</head>
+<body>
+<div class="topbar"><div>r58.1-r4 reads local memory files · no pump control · legacy observation runner</div><div><button onclick="location.reload()">Refresh</button> <button id="pause" onclick="toggleRefresh()">Pause Auto Refresh</button></div></div>
+<div class="wrap">
+<h1>AlSultanBot r58.1-r4 Legacy Public-Paper Dashboard</h1>
+<div class="cards">
+  <div class="card"><div class="label">Closed Observations</div><div class="value">72</div><div class="sub">Open 4</div></div>
+  <div class="card"><div class="label">Win Rate</div><div class="value">22.222222%</div><div class="sub">W 16 / L 56 / F 0</div></div>
+  <div class="card"><div class="label">Net R</div><div class="value">-3.034164 R</div><div class="sub">reported net-r</div></div>
+  <div class="card"><div class="label">Paper PnL</div><div class="value">$-3.792704</div><div class="sub">return -0.758541%</div></div>
+</div>
+<div class="cards">
+  <div class="card"><div class="label">Market Source</div><div class="value small">BINANCE_PUBLIC_24HR_TICKER</div><div><span class="pill">public network=True</span><span class="pill">dashboard refresh</span></div></div>
+  <div class="card"><div class="label">Pre Integrity</div><div class="value small">pre_integrity_pass=True</div><div><span class="pill">anti-leakage</span><span class="pill">observation ttl=1</span></div></div>
+  <div class="card"><div class="label">Heartbeat</div><div class="value small">ACTIVE</div><div class="sub">cycle 19 · 2026-06-07T15:08:00+00:00</div></div>
+  <div class="card"><div class="label">Execution Locks</div><div class="value small">No order / no trading</div><div class="sub">paper order=False · real order=False · live=False</div></div>
+</div>
+<div class="curvebox"><h2>Recent Net PnL Curve</h2><svg viewBox="0 0 900 150" class="curve"><line x1="12" y1="12.75" x2="888" y2="12.75" class="zero" /><polyline points="12.00,12.75 60.67,21.14 109.33,12.00 158.00,13.77 206.67,18.93 255.33,29.25 304.00,35.16 352.67,35.62 401.33,43.04 450.00,53.33 498.67,57.83 547.33,73.62 596.00,83.45 644.67,94.23 693.33,107.43 742.00,113.09 790.67,129.62 839.33,129.23 888.00,138.00" class="line" /></svg></div>
+<div class="grid2">
+  <div class="panel"><h2>Edge Breakdown</h2><table><thead><tr><th>edge_id</th><th>Closed</th><th>Wins</th><th>Losses</th><th>Flats</th><th>Win %</th><th>Net R</th><th>Paper PnL</th></tr></thead><tbody><tr><td>Edge #1</td><td>36</td><td>6</td><td>30</td><td>0</td><td>16.666667</td><td>-1.683044</td><td>-2.103804</td></tr><tr><td>Edge #2</td><td>18</td><td>5</td><td>13</td><td>0</td><td>27.777778</td><td>-0.601006</td><td>-0.751258</td></tr><tr><td>Edge #3</td><td>18</td><td>5</td><td>13</td><td>0</td><td>27.777778</td><td>-0.750114</td><td>-0.937642</td></tr></tbody></table></div>
+  <div class="panel"><h2>Symbol Breakdown</h2><table><thead><tr><th>symbol</th><th>Closed</th><th>Wins</th><th>Losses</th><th>Flats</th><th>Win %</th><th>Net R</th><th>Paper PnL</th></tr></thead><tbody><tr><td>BNBUSDT</td><td>18</td><td>4</td><td>14</td><td>0</td><td>22.222222</td><td>-0.8145</td><td>-1.018125</td></tr><tr><td>BTCUSDT</td><td>18</td><td>2</td><td>16</td><td>0</td><td>11.111111</td><td>-0.868544</td><td>-1.085679</td></tr><tr><td>ETHUSDT</td><td>18</td><td>5</td><td>13</td><td>0</td><td>27.777778</td><td>-0.601006</td><td>-0.751258</td></tr><tr><td>SOLUSDT</td><td>18</td><td>5</td><td>13</td><td>0</td><td>27.777778</td><td>-0.750114</td><td>-0.937642</td></tr></tbody></table></div>
+</div>
+<div class="grid2">
+  <div class="panel"><h2>Latest Open Observations</h2><table><thead><tr><th>observation_id</th><th>edge_id</th><th>symbol</th><th>direction</th><th>entry_cycle</th><th>entry_price</th></tr></thead><tbody><tr><td>R58_1_R4_OBS_C00019_01_BTCUSDT_EdgeE1</td><td>Edge #1</td><td>BTCUSDT</td><td>LONG</td><td>19</td><td>61689.33</td></tr><tr><td>R58_1_R4_OBS_C00019_02_BNBUSDT_EdgeE1</td><td>Edge #1</td><td>BNBUSDT</td><td>LONG</td><td>19</td><td>589.47</td></tr><tr><td>R58_1_R4_OBS_C00019_03_ETHUSDT_EdgeE2</td><td>Edge #2</td><td>ETHUSDT</td><td>SHORT</td><td>19</td><td>1621.23</td></tr><tr><td>R58_1_R4_OBS_C00019_04_SOLUSDT_EdgeE3</td><td>Edge #3</td><td>SOLUSDT</td><td>LONG</td><td>19</td><td>64.67</td></tr></tbody></table></div>
+  <div class="panel"><h2>Latest Closed Observations</h2><table><thead><tr><th>observation_id</th><th>edge_id</th><th>symbol</th><th>direction</th><th>entry_cycle</th><th>exit_cycle</th><th>closed_paper_pnl_usd</th><th>net_r</th></tr></thead><tbody><tr><td>R58_1_R4_OBS_C00018_04_SOLUSDT_EdgeE3</td><td>Edge #3</td><td>SOLUSDT</td><td>LONG</td><td>18</td><td>19</td><td>-0.088646</td><td>-0.070917</td></tr><tr><td>R58_1_R4_OBS_C00018_03_ETHUSDT_EdgeE2</td><td>Edge #2</td><td>ETHUSDT</td><td>SHORT</td><td>18</td><td>19</td><td>-0.013002</td><td>-0.010402</td></tr><tr><td>R58_1_R4_OBS_C00018_02_BNBUSDT_EdgeE1</td><td>Edge #1</td><td>BNBUSDT</td><td>LONG</td><td>18</td><td>19</td><td>-0.098754</td><td>-0.079003</td></tr><tr><td>R58_1_R4_OBS_C00018_01_BTCUSDT_EdgeE1</td><td>Edge #1</td><td>BTCUSDT</td><td>LONG</td><td>18</td><td>19</td><td>-0.065276</td><td>-0.052221</td></tr><tr><td>R58_1_R4_OBS_C00017_04_SOLUSDT_EdgeE3</td><td>Edge #3</td><td>SOLUSDT</td><td>LONG</td><td>17</td><td>18</td><td>-0.011342</td><td>-0.009074</td></tr><tr><td>R58_1_R4_OBS_C00017_03_ETHUSDT_EdgeE2</td><td>Edge #2</td><td>ETHUSDT</td><td>SHORT</td><td>17</td><td>18</td><td>-0.011472</td><td>-0.009178</td></tr><tr><td>R58_1_R4_OBS_C00017_02_BNBUSDT_EdgeE1</td><td>Edge #1</td><td>BNBUSDT</td><td>LONG</td><td>17</td><td>18</td><td>0.066694</td><td>0.053355</td></tr><tr><td>R58_1_R4_OBS_C00017_01_BTCUSDT_EdgeE1</td><td>Edge #1</td><td>BTCUSDT</td><td>LONG</td><td>17</td><td>18</td><td>-0.032026</td><td>-0.025621</td></tr><tr><td>R58_1_R4_OBS_C00016_04_SOLUSDT_EdgeE3</td><td>Edge #3</td><td>SOLUSDT</td><td>LONG</td><td>16</td><td>17</td><td>-0.262257</td><td>-0.209805</td></tr><tr><td>R58_1_R4_OBS_C00016_03_ETHUSDT_EdgeE2</td><td>Edge #2</td><td>ETHUSDT</td><td>SHORT</td><td>16</td><td>17</td><td>0.141574</td><td>0.113259</td></tr><tr><td>R58_1_R4_OBS_C00016_02_BNBUSDT_EdgeE1</td><td>Edge #1</td><td>BNBUSDT</td><td>LONG</td><td>16</td><td>17</td><td>-0.202576</td><td>-0.162061</td></tr><tr><td>R58_1_R4_OBS_C00016_01_BTCUSDT_EdgeE1</td><td>Edge #1</td><td>BTCUSDT</td><td>LONG</td><td>16</td><td>17</td><td>-0.177286</td><td>-0.141829</td></tr><tr><td>R58_1_R4_OBS_C00015_04_SOLUSDT_EdgeE3</td><td>Edge #3</td><td>SOLUSDT</td><td>LONG</td><td>15</td><td>16</td><td>0.065884</td><td>0.052707</td></tr><tr><td>R58_1_R4_OBS_C00015_03_ETHUSDT_EdgeE2</td><td>Edge #2</td><td>ETHUSDT</td><td>SHORT</td><td>15</td><td>16</td><td>-0.066928</td><td>-0.053543</td></tr><tr><td>R58_1_R4_OBS_C00015_02_BNBUSDT_EdgeE1</td><td>Edge #1</td><td>BNBUSDT</td><td>LONG</td><td>15</td><td>16</td><td>-0.075424</td><td>-0.060339</td></tr><tr><td>R58_1_R4_OBS_C00015_01_BTCUSDT_EdgeE1</td><td>Edge #1</td><td>BTCUSDT</td><td>LONG</td><td>15</td><td>16</td><td>-0.094781</td><td>-0.075825</td></tr><tr><td>R58_1_R4_OBS_C00014_04_SOLUSDT_EdgeE3</td><td>Edge #3</td><td>SOLUSDT</td><td>LONG</td><td>14</td><td>15</td><td>-0.107915</td><td>-0.086332</td></tr><tr><td>R58_1_R4_OBS_C00014_03_ETHUSDT_EdgeE2</td><td>Edge #2</td><td>ETHUSDT</td><td>SHORT</td><td>14</td><td>15</td><td>-0.026151</td><td>-0.020921</td></tr><tr><td>R58_1_R4_OBS_C00014_02_BNBUSDT_EdgeE1</td><td>Edge #1</td><td>BNBUSDT</td><td>LONG</td><td>14</td><td>15</td><td>-0.126226</td><td>-0.100981</td></tr><tr><td>R58_1_R4_OBS_C00014_01_BTCUSDT_EdgeE1</td><td>Edge #1</td><td>BTCUSDT</td><td>LONG</td><td>14</td><td>15</td><td>-0.139619</td><td>-0.111695</td></tr></tbody></table></div>
+</div>
+<h2>Status</h2>
+<div class="panel statusline">
+  runner_status: <span class="green">RUNNING_LEGACY_OBSERVATION_HEARTBEAT_ACTIVE</span><br/>
+  paper_only=True · public_data_only=True · live_public_market_data_used=True<br/>
+  private_endpoint_used=False · signed_request_used=False · order_endpoint_used=False · real_order_submitted=False · live_trading=False<br/>
+  accounting_invariant_passed=True · locks_clean=True
+</div>
+</div>
+</body></html>

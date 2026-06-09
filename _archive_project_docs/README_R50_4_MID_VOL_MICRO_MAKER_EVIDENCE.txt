@@ -1,0 +1,13 @@
+r50.4 — MID-Volatility Micro-Maker Reversion Evidence Expansion
+
+Run:
+python -m unittest tests.test_information_bar_mid_vol_micro_maker_evidence_r50_4
+python tools\audit_r50_4_mid_vol_micro_maker_evidence.py
+python -u -m data.information_bar_mid_vol_micro_maker_evidence_r50_4 --overwrite-output --progress
+
+Outputs:
+memory\information_bar_mid_vol_micro_maker_evidence_r50_4\r50_4_mid_vol_micro_maker_evidence_report.json
+memory\information_bar_mid_vol_micro_maker_evidence_r50_4\r50_4_console_evidence_summary.txt
+memory\information_bar_mid_vol_micro_maker_evidence_r50_4\r50_4_evidence_survival_summary.csv
+memory\information_bar_mid_vol_micro_maker_evidence_r50_4\r50_4_pair_evidence_breakdown.csv
+memory\information_bar_mid_vol_micro_maker_evidence_r50_4\r50_4_evidence_replay_trades.csv

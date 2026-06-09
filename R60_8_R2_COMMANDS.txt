@@ -1,0 +1,10 @@
+
+python tools/audit_r60_8_r2_controlled_5_cycle_smoke_review.py
+python -m unittest tests.test_controlled_5_cycle_smoke_review_r60_8_r2
+python -u -m data.institutional_controlled_5_cycle_smoke_review_r60_8_r2 --overwrite --progress
+
+Get-Content memory\institutional_runner_v2\r60_8_r2_controlled_5_cycle_smoke_review_latest.json
+Get-Content memory\institutional_runner_v2\r60_8_r2_controlled_5_cycle_smoke_review_cycles.csv
+Get-Content memory\institutional_runner_v2\r60_8_r2_controlled_5_cycle_smoke_review_history.csv
+Get-Content memory\institutional_runner_v2\r60_8_r2_latest_runtime_status_smoke_review.json
+Get-Content memory\institutional_runner_v2\r60_8_r2_source_of_truth.json

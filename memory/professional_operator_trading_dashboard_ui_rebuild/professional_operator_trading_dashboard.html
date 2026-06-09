@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlSultanBot Professional Trading Dashboard r22.1</title>
+<style>
+:root {
+  --bg:#050912; --bg2:#071222; --panel:#0b1728; --panel2:#0e1f35; --line:#1c3355;
+  --text:#edf5ff; --muted:#8ba7c5; --accent:#2dd4bf; --blue:#60a5fa; --green:#22c55e;
+  --red:#ef4444; --amber:#f59e0b; --purple:#8b5cf6; --shadow:0 22px 50px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 20% 0,#0e2850 0,#050912 35%,#030611 100%);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.sidebar{background:rgba(5,12,24,.92);border-right:1px solid var(--line);padding:24px 18px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--blue));box-shadow:0 0 30px rgba(45,212,191,.35)}
+.brand h1{font-size:18px;margin:0;letter-spacing:.4px} .brand small{display:block;color:var(--muted);margin-top:3px}
+.nav a{display:block;color:var(--muted);text-decoration:none;padding:12px 14px;border-radius:12px;margin:4px 0;font-weight:600}
+.nav a.active,.nav a:hover{background:#102544;color:var(--text)}
+.gov-rail{margin-top:22px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#071426}
+.gov-rail h3{font-size:13px;margin:0 0 10px;color:#dbeafe}
+.lock-pill{display:block;width:100%;margin:8px 0;padding:9px;border-radius:12px;border:1px solid rgba(239,68,68,.35);background:#2a101a;color:#fecdd3;text-align:left;font-size:12px}
+.main{padding:20px 24px 34px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:16px}
+.title h2{margin:0;font-size:24px} .title p{margin:5px 0 0;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.btn{border:1px solid var(--line);background:#0d2038;color:var(--text);padding:10px 14px;border-radius:12px;font-weight:700}
+.btn.safe{background:#073026;border-color:#145c4b}
+.status-pill{background:#082f49;border:1px solid #1d4ed8;padding:10px 14px;border-radius:999px;color:#bfdbfe;font-weight:700}
+.ticker{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.ticker-item{background:rgba(11,23,40,.92);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+.ticker-item b{display:block;font-size:14px} .ticker-item span{font-size:20px;font-weight:800} .ticker-item em{display:block;color:var(--muted);font-style:normal;font-size:12px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:linear-gradient(180deg,rgba(14,31,53,.96),rgba(8,18,32,.96));border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);overflow:hidden}
+.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-3{grid-column:span 3}
+.card h3{margin:0 0 14px;font-size:16px;letter-spacing:.2px} .muted{color:var(--muted)}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{padding:15px;border-radius:18px;background:#071426;border:1px solid var(--line)}
+.kpi small{display:block;color:var(--muted);margin-bottom:8px} .kpi b{font-size:24px} .kpi.good b{color:var(--green)} .kpi.warn b{color:var(--amber)}
+.chart{height:230px;display:flex;align-items:end;gap:10px;padding:16px;background:#061222;border:1px solid var(--line);border-radius:18px}
+.candle{flex:1;min-width:12px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--accent),#0f766e);opacity:.9}
+.candle:nth-child(2n){background:linear-gradient(180deg,var(--blue),#1d4ed8)} .candle:nth-child(3n){background:linear-gradient(180deg,var(--purple),#5b21b6)}
+.bars{display:grid;gap:12px} .bar-row{display:grid;grid-template-columns:130px 1fr 60px;align-items:center;gap:10px;color:var(--muted)} .bar{height:10px;border-radius:99px;background:#071426;overflow:hidden;border:1px solid var(--line)} .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--blue));border-radius:99px}
+table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left} th{color:var(--muted);font-weight:700} td{color:#eaf2ff}
+.alert-list{display:grid;gap:10px;max-height:395px;overflow:auto} .alert-card{border:1px solid #164e3a;background:#071d1a;border-radius:16px;padding:13px} .alert-card.triggered{border-color:var(--red);background:#2a101a} .alert-card div{display:flex;justify-content:space-between;gap:10px} .alert-card span{color:var(--muted);font-size:12px} .alert-card p{margin:8px 0;color:#c6d8ee} .alert-card small{color:var(--muted)}
+.health{display:grid;gap:12px} .health-row{display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--line);background:#071426;border-radius:14px} .dot{width:10px;height:10px;border-radius:99px;background:var(--green);box-shadow:0 0 18px var(--green)}
+.empty{color:var(--muted);padding:15px;border:1px dashed var(--line);border-radius:14px}
+.footer{margin-top:16px;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:1200px){.app{grid-template-columns:1fr}.sidebar{position:relative;height:auto}.ticker,.kpi-grid{grid-template-columns:1fr 1fr}.span-8,.span-7,.span-6,.span-5,.span-4,.span-3{grid-column:span 12}}
+@media(max-width:720px){.ticker,.kpi-grid{grid-template-columns:1fr}.topbar{display:block}.actions{justify-content:flex-start;margin-top:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo"></div><div><h1>AlSultanBot</h1><small>Professional Paper Trading Desk</small></div></div>
+  <nav class="nav"><a href='#' class='active'>Overview</a><a href='#' class=''>Paper Wallet</a><a href='#' class=''>Signals</a><a href='#' class=''>Positions</a><a href='#' class=''>Closed Trades</a><a href='#' class=''>Performance</a><a href='#' class=''>Alerts</a><a href='#' class=''>Governance</a></nav>
+  <div class="gov-rail"><h3>Governance Locks</h3><button class='lock-pill' disabled>API Key LOCKED</button><button class='lock-pill' disabled>Private Endpoints LOCKED</button><button class='lock-pill' disabled>Signed Requests LOCKED</button><button class='lock-pill' disabled>Order Submit LOCKED</button><button class='lock-pill' disabled>Live Trading LOCKED</button></div>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <div class="title"><h2>Operator Trading Dashboard</h2><p>Professional Operator Trading Dashboard UI/UX Rebuild — 0.45.7.19-r22.1</p></div>
+    <div class="actions"><span class="status-pill">Paper Only / No API / No Orders / No Live</span><button class='btn safe'>Refresh Paper View</button><button class='btn safe'>Export Reports</button><button class='btn safe'>Pause Local Monitor</button><button class='btn safe'>Resume Local Monitor</button><button class='btn safe'>Reset Local View</button></div>
+  </div>
+  <section class="ticker"><div class='ticker-item'><b>BTCUSDT</b><span>73926.11</span><em>0.0 PnL</em></div><div class='ticker-item'><b>BNBUSDT</b><span>721.02</span><em>-0.01802676 PnL</em></div><div class='ticker-item'><b>ETHUSDT</b><span>2022.5</span><em>0.0 PnL</em></div></section>
+
+  <section class="grid">
+    <div class="card span-12">
+      <div class="kpi-grid">
+        <div class="kpi"><small>Decision</small><b>PROFESSIONAL_OPERATOR_TRADING_DASHBOARD_READY_FOR_PRE_API_PRE_LIVE_SAFETY_ARCHITECTURE_REVIEW</b></div>
+        <div class="kpi"><small>Lifecycle Trades</small><b>3</b></div>
+        <div class="kpi"><small>Open / Closed</small><b>2 / 1</b></div>
+        <div class="kpi good"><small>Triggered Alerts</small><b>0</b></div>
+      </div>
+    </div>
+
+    <div class="card span-8">
+      <h3>Paper Equity / Runtime Visualization</h3>
+      <div class="chart">
+        <div class="candle" style="height:48%"></div><div class="candle" style="height:56%"></div><div class="candle" style="height:62%"></div><div class="candle" style="height:54%"></div>
+        <div class="candle" style="height:70%"></div><div class="candle" style="height:66%"></div><div class="candle" style="height:78%"></div><div class="candle" style="height:74%"></div>
+        <div class="candle" style="height:82%"></div><div class="candle" style="height:77%"></div><div class="candle" style="height:86%"></div><div class="candle" style="height:80%"></div>
+      </div>
+    </div>
+
+    <div class="card span-4">
+      <h3>Signal & Runtime Health</h3>
+      <div class="bars">
+        <div class='bar-row'><span>Win Rate</span><div class='bar'><i style='width:100%'></i></div><b>100.0%</b></div>
+        <div class='bar-row'><span>Signal Quality</span><div class='bar'><i style='width:100%'></i></div><b>100.0%</b></div>
+        <div class='bar-row'><span>PnL Recon</span><div class='bar'><i style='width:100%'></i></div><b>100.0%</b></div>
+        <div class='bar-row'><span>Lifecycle</span><div class='bar'><i style='width:100%'></i></div><b>100.0%</b></div>
+      </div>
+      <div class="health" style="margin-top:16px">
+        <div class="health-row"><span>Wallet Drift</span><b>0.00000000</b><i class="dot"></i></div>
+        <div class="health-row"><span>Realized PnL</span><b>0.00001691</b><i class="dot"></i></div>
+        <div class="health-row"><span>Unrealized PnL</span><b>-0.01802676</b><i class="dot"></i></div>
+        <div class="health-row"><span>Profit Factor</span><b>999.0</b><i class="dot"></i></div>
+      </div>
+    </div>
+
+    <div class="card span-7"><h3>Open Paper Positions</h3><table><thead><tr><th>Position Id</th><th>Symbol</th><th>Entry Price</th><th>Mark Or Close Price</th><th>Unrealized Pnl Usd</th><th>Exit Reason</th></tr></thead><tbody><tr><td>R19-0-POSITION-0002</td><td>BNBUSDT</td><td>721.15</td><td>721.02</td><td>-0.01802676</td><td>OPEN_POSITION_NOT_CLOSED</td></tr><tr><td>R19-0-POSITION-0003</td><td>ETHUSDT</td><td>2022.5</td><td>2022.5</td><td>0.0</td><td>OPEN_POSITION_NOT_CLOSED</td></tr></tbody></table></div>
+    <div class="card span-5"><h3>Closed Paper Trades</h3><table><thead><tr><th>Position Id</th><th>Symbol</th><th>Entry Price</th><th>Mark Or Close Price</th><th>Realized Pnl Usd</th><th>Exit Reason</th></tr></thead><tbody><tr><td>R19-0-POSITION-0001</td><td>BTCUSDT</td><td>73926.1</td><td>73926.11</td><td>1.691e-05</td><td>TIME_EXIT_SIMULATED_REVIEW</td></tr></tbody></table></div>
+    <div class="card span-6"><h3>Performance Metrics</h3><table><thead><tr><th>Metric Name</th><th>Metric Value</th><th>Metric Passed</th></tr></thead><tbody><tr><td>closed_trade_count</td><td>1</td><td>True</td></tr><tr><td>open_trade_count</td><td>2</td><td>True</td></tr><tr><td>win_rate_percent</td><td>100.0</td><td>True</td></tr><tr><td>profit_factor</td><td>999.0</td><td>True</td></tr><tr><td>total_realized_pnl_usd</td><td>1.691e-05</td><td>True</td></tr><tr><td>total_unrealized_pnl_usd</td><td>-0.01802676</td><td>True</td></tr><tr><td>total_paper_notional_usd</td><td>325.0</td><td>True</td></tr><tr><td>false_signal_rate_percent</td><td>0.0</td><td>True</td></tr></tbody></table></div>
+    <div class="card span-6"><h3>Alerts Center</h3><div class="alert-list">
+        <div class='alert-card normal'>
+          <div><b>DRAWDOWN_MONITOR</b><span>INFO</span></div>
+          <p>Unrealized paper drawdown threshold monitor.</p>
+          <small>unrealized_paper_pnl_usd: -0.01802676</small>
+        </div>
+        <div class='alert-card normal'>
+          <div><b>WALLET_DRIFT</b><span>CRITICAL</span></div>
+          <p>Wallet drift must remain zero.</p>
+          <small>max_wallet_drift_usd: 0.0</small>
+        </div>
+        <div class='alert-card normal'>
+          <div><b>PNL_RECONCILIATION</b><span>CRITICAL</span></div>
+          <p>PnL reconciliation must pass.</p>
+          <small>pnl_reconciliation_pass_percent: 100.0</small>
+        </div>
+        <div class='alert-card normal'>
+          <div><b>LIFECYCLE_INTEGRITY</b><span>CRITICAL</span></div>
+          <p>Lifecycle integrity must pass.</p>
+          <small>lifecycle_integrity_pass_percent: 100.0</small>
+        </div>
+        <div class='alert-card normal'>
+          <div><b>FALSE_SIGNAL_RATE</b><span>HIGH</span></div>
+          <p>False signal rate warning.</p>
+          <small>false_signal_rate_percent: 0.0</small>
+        </div>
+        <div class='alert-card normal'>
+          <div><b>REALIZED_PNL_INFO</b><span>INFO</span></div>
+          <p>Realized paper PnL informational alert.</p>
+          <small>realized_paper_pnl_usd: 1.691e-05</small>
+        </div>
+        <div class='alert-card normal'>
+          <div><b>LIVE_TRADING_LOCK</b><span>CRITICAL</span></div>
+          <p>Live trading remains locked.</p>
+          <small>live_trading_enabled: False</small>
+        </div></div></div>
+
+    <div class="card span-12"><h3>Export & Reports</h3>
+      <p class="muted">Local project files only. These links do not call any network or exchange endpoint.</p>
+      <p><a href="professional_dashboard_report.json">Professional Dashboard Report JSON</a> · <a href="professional_ui_sections.csv">UI Sections CSV</a> · <a href="professional_ui_controls.csv">UI Controls CSV</a> · <a href="professional_ui_checks.csv">UI Checks CSV</a></p>
+    </div>
+  </section>
+  <div class="footer">Read-only professional operator dashboard. API, private endpoints, signed requests, order submission and live trading are locked.</div>
+</main>
+</div>
+</body>
+</html>

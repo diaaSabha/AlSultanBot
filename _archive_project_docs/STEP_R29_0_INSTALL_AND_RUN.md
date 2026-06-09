@@ -1,0 +1,42 @@
+# Mega Step r29.0 — Install and Run
+
+```powershell
+python tools\audit_step_r29_0_cost_aware_exit_candidate_source_commit.py
+python -m unittest tests.test_cost_aware_exit_candidate_source_commit_review -v
+python -u -m data.cost_aware_exit_candidate_source_commit_review --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+source_commit_review_status=COST_AWARE_EXIT_CANDIDATE_SOURCE_COMMIT_REVIEW_COMPLETED
+source_commit_review_decision=COST_AWARE_EXIT_CANDIDATE_COMMITTED_FOR_DEFAULT_PAPER_RUNTIME_NO_LIVE_ACTIVATION
+version=0.45.7.27-r29.0
+policy_id=BREATHING_ROOM_TRAILING_CANDIDATE_R27_R2
+policy_scope=PAPER_RUNTIME_DEFAULT_ONLY
+source_commit_allowed=True
+paper_runtime_default_exit_policy_committed=True
+paper_runtime_default_enabled=True
+paper_runtime_default_policy_id=BREATHING_ROOM_TRAILING_CANDIDATE_R27_R2
+live_runtime_enabled=False
+real_order_enabled=False
+source_commit_review_passed=True
+critical_gate_fail_count=0
+high_gate_fail_count=0
+real_credentials_loaded=False
+api_key_input_allowed=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+next_paper_runtime_observation_after_commit_allowed=True
+next_real_credential_allowed=False
+next_private_endpoint_execution_allowed=False
+next_order_endpoint_activation_allowed=False
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

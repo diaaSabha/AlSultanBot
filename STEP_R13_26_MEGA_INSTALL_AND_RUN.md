@@ -1,0 +1,36 @@
+# Step r13.26-Mega — Install and Run
+
+```powershell
+python tools\audit_step_r13_26_mega_paper_order_contract.py
+python -m unittest tests.test_paperbroker_controlled_order_contract_review_mega -v
+python -u -m research.paperbroker_controlled_order_contract_review_mega --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+paperbroker_controlled_order_contract_review_mega_status=PAPERBROKER_CONTROLLED_ORDER_CONTRACT_REVIEW_MEGA_COMPLETED
+paperbroker_controlled_order_contract_review_mega_decision=PAPERBROKER_CONTROLLED_ORDER_CONTRACT_REVIEW_MEGA_READY_FOR_PAPER_ORDER_DRY_CONSTRUCTION_NO_SUBMIT
+source_observation_count=500
+contract_field_count>=28
+safety_rule_count>=16
+eligible_observation_count>0
+contract_frozen=True
+safety_envelope_frozen=True
+no_execution_freeze_applied=True
+paper_order_contract_review_passed=True
+paper_order_candidate_created=False
+paper_order_request_created=False
+paper_order_fill_created=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_paper_order_dry_construction_no_submit_allowed=True
+next_paper_order_submit_allowed=False
+next_paper_order_fill_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

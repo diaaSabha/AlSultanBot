@@ -1,0 +1,38 @@
+# r18.8 r1 — Install and Run
+
+```powershell
+python tools\audit_step_r18_8_paper_signal_runtime_alignment.py
+python -m unittest tests.test_paper_signal_runtime_alignment_review -v
+python -u -m data.paper_signal_runtime_alignment_review --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+paper_signal_runtime_alignment_status=PAPER_SIGNAL_RUNTIME_ALIGNMENT_REVIEW_COMPLETED
+paper_signal_runtime_alignment_decision=PAPER_SIGNAL_RUNTIME_ALIGNMENT_READY_FOR_SIGNAL_QUALITY_FALSE_SIGNAL_DIAGNOSTICS_REVIEW
+version=0.45.7.14-r18.8-r1 r1
+runtime_paper_signal_count>=5
+same_source_event_alignment_count=signal_market_alignment_count
+signal_market_alignment_pass_percent=100.0
+signal_wallet_alignment_count>=2
+signal_wallet_alignment_pass_percent=100.0
+signal_to_order_conversion_count=0
+wallet_alignment_order_request_count=0
+paper_signal_runtime_alignment_passed=True
+api_key_required=False
+api_key_input_allowed=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+external_submit_allowed=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+next_signal_quality_false_signal_diagnostics_review_allowed=True
+next_signal_to_position_bridge_allowed=False
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

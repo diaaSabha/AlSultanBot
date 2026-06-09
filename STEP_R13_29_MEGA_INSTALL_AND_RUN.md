@@ -1,0 +1,39 @@
+# Step r13.29-r2 — Install and Run
+
+```powershell
+python tools\audit_step_r13_29_mega_paper_position_lifecycle.py
+python -m unittest tests.test_paper_position_lifecycle_monitor_mega -v
+python -u -m research.paper_position_lifecycle_monitor_mega --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+paper_position_lifecycle_monitor_mega_status=PAPER_POSITION_LIFECYCLE_MONITOR_MEGA_COMPLETED
+paper_position_lifecycle_monitor_mega_decision=PAPER_POSITION_LIFECYCLE_MONITOR_MEGA_READY_FOR_PAPER_EXIT_DECISION_SIMULATION_REVIEW
+source_local_paper_fill_count>0
+paper_position_count>0
+paper_position_created=True
+position_valid_share_percent=100.0
+position_readback_match_percent=100.0
+position_reconciliation_diff_count=0
+total_position_exposure_percent<=20.0
+approved_exposure_basis=DRY_ORDER_APPROVED_NOTIONAL
+fill_cost_basis=SIMULATED_FILL_NOTIONAL_PLUS_FEES_SLIPPAGE
+concurrent_exposure_model=MAX_OPEN_PAPER_POSITIONS_X_MAX_APPROVED_NOTIONAL
+execution_drift_report_created=True
+close_order_violation_count=0
+real_order_violation_count=0
+paper_close_order_created=False
+market_close_order_created=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_paper_exit_decision_simulation_review_allowed=True
+next_paper_close_order_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

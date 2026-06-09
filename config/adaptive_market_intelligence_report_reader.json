@@ -1,0 +1,42 @@
+{
+  "version": "0.45.4.2",
+  "step_name": "Adaptive Market Intelligence Report Reader + Decision Explainability Review",
+  "mode": "RESEARCH_EXPLAINABILITY_ONLY_NO_RUNTIME",
+  "source_adaptive_market_intelligence_directory": "memory/adaptive_market_intelligence_mega_step/LOCAL-CLEANFULL-4540-ADAPTIVE-MARKET-INTELLIGENCE-MEGA-STEP",
+  "output_directory": "memory/adaptive_market_intelligence_report_reader",
+  "run_id": "LOCAL-CLEANFULL-4541-ADAPTIVE-MARKET-INTELLIGENCE-REPORT-READER",
+  "required_source_files": [
+    "adaptive_market_intelligence_report.json",
+    "canonical_dataset_manifest.csv",
+    "market_state_timeseries.csv",
+    "strategy_family_library.csv",
+    "adaptive_strategy_candidate_events.csv",
+    "strategy_regime_performance_matrix.csv",
+    "adaptive_selector_decisions.csv",
+    "online_strategy_health_monitor.csv",
+    "risk_leverage_governor_review.csv",
+    "recalibration_loop_plan.csv"
+  ],
+  "explainability_review": {
+    "minimum_allowed_cell_count": 1,
+    "maximum_allowed_share_percent": 35.0,
+    "minimum_disabled_cell_count": 1,
+    "minimum_recalibration_cell_count": 1,
+    "require_allowed_cells_have_health": true,
+    "require_allowed_cells_have_risk_review": true,
+    "require_disabled_reason_summary": true,
+    "require_market_state_distribution": true,
+    "require_no_runtime_unlock": true
+  },
+  "governance": {
+    "api_key_required": false,
+    "private_endpoint_used": false,
+    "signed_request_used": false,
+    "network_used": false,
+    "strategy_runtime_enabled": false,
+    "paper_trading_enabled": false,
+    "real_order_request_created": false,
+    "live_trading_enabled": false,
+    "risk_engine_final_authority": true
+  }
+}

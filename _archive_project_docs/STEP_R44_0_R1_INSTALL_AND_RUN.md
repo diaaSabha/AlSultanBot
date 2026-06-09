@@ -1,0 +1,58 @@
+# Mega Step r44.0-r1 — Install and Run
+
+```powershell
+python tools\audit_step_r44_0_r1_institutional_dynamic_sizing_completion.py
+python -m unittest tests.test_institutional_dynamic_sizing_engine_completion_pack -v
+python -u -m data.institutional_dynamic_sizing_engine_completion_pack --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Optional offline proof:
+
+```powershell
+python -u -m data.institutional_dynamic_sizing_engine_completion_pack --overwrite --progress --no-public-network
+```
+
+Expected approval:
+
+```text
+r44_r1_status=INSTITUTIONAL_DYNAMIC_SIZING_ENGINE_COMPLETION_PACK_COMPLETED
+r44_r1_decision=INSTITUTIONAL_DYNAMIC_SIZING_ENGINE_COMPLETION_READY_FOR_SHADOW_VALIDATION_NO_ACTIVATION
+version=0.45.7.42-r44.0-r1
+dynamic_policy_id=R44R1-INSTITUTIONAL-DYNAMIC-SIZING-ENGINE-0001
+paper_wallet_nav_source_loaded=True
+network_used=True
+public_data_source=BINANCE_PUBLIC_KLINES
+r44_0_draft_cleaned_and_not_used_as_baseline=True
+nav_total_equity_source_from_paper_wallet_created=True
+fractional_risk_capped_kelly_created=True
+atr_stop_distance_created=True
+volatility_scaled_position_size_created=True
+real_correlation_matrix_from_returns_created=True
+open_position_correlation_penalty_created=True
+official_market_state_regime_adapter_created=True
+liquidity_ceiling_from_adv_created=True
+cost_floor_minimum_viable_position_created=True
+break_even_return_per_symbol_created=True
+expected_move_vs_required_move_gate_created=True
+final_trade_skip_watch_decision_created=True
+pipeline_class_based_architecture_created=True
+fixed_micro_sizing_rejected_as_runtime_policy=True
+candidate_policy_runtime_activated=False
+capital_runtime_change_allowed=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+real_order_submitted=False
+live_trading_enabled=False
+r44_r1_passed=True
+critical_gate_fail_count=0
+high_gate_fail_count=0
+next_dynamic_sizing_shadow_validation_allowed=True
+next_candidate_runtime_activation_allowed=False
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```
+
+If `paper_wallet_nav_source_loaded=False`, do not approve. The next repair must create or reconnect the official Paper Wallet NAV source.

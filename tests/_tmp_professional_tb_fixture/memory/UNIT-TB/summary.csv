@@ -1,0 +1,3 @@
+direction,event_label_count,positive_label_count,negative_label_count,positive_label_share_percent,ambiguous_touch_count,median_net_return_bps,average_net_return_bps
+LONG,8,0,8,0.0,0,-5.007514,-5.007514
+SHORT,8,0,8,0.0,0,-34.992486,-34.992486

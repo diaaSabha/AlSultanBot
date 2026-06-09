@@ -1,0 +1,50 @@
+# Mega Step r33.0 — Install and Run
+
+```powershell
+python tools\audit_step_r33_0_mega_policy_commit_runtime_readiness.py
+python -m unittest tests.test_calibrated_candidate_paper_policy_commit_live_public_validation_runtime_readiness -v
+python -u -m data.calibrated_candidate_paper_policy_commit_live_public_validation_runtime_readiness --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected approval:
+
+```text
+r33_status=CALIBRATED_CANDIDATE_PAPER_POLICY_COMMIT_LIVE_PUBLIC_VALIDATION_RUNTIME_READINESS_COMPLETED
+r33_decision=CALIBRATED_CANDIDATE_READY_FOR_CONTROLLED_DEFAULT_PAPER_RUNTIME_NO_LIVE_ACTIVATION
+version=0.45.7.31-r33.0
+source_r32_r3_decision=CALIBRATED_REPAIR_CANDIDATE_SOURCE_COMMIT_READY_FOR_DEFAULT_PAPER_POLICY_REVIEW_NO_ACTIVATION
+source_r32_r3_candidate_id=R32R2R1-CAL-0003
+network_used=True
+public_network_requests_executed=True
+public_data_source=BINANCE_PUBLIC_KLINES
+closed_trade_count>=120
+45<=win_rate_percent<=87
+profit_factor>=1.20
+net_pnl_usd>0
+average_reward_risk_ratio>=1.0
+window_pass_share_percent>=75
+symbol_pass_share_percent>=75
+rollback_triggered=False
+candidate_committed_for_default_paper_policy_review=True
+candidate_default_paper_runtime_ready_candidate=True
+candidate_activation_allowed_now=False
+candidate_live_activation_allowed=False
+default_policy_change_applied=False
+runtime_policy_change_applied=False
+real_credentials_loaded=False
+api_key_input_allowed=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+real_order_submitted=False
+live_trading_enabled=False
+r33_passed=True
+critical_gate_fail_count=0
+high_gate_fail_count=0
+next_controlled_default_paper_runtime_commit_allowed=True
+next_policy_activation_allowed=False
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

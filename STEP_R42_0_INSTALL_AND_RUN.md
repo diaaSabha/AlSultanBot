@@ -1,0 +1,47 @@
+# Mega Step r42.0 — Install and Run
+
+```powershell
+python tools\audit_step_r42_0_controlled_micro_sizing_policy.py
+python -m unittest tests.test_controlled_micro_sizing_policy_review_candidate_freeze -v
+python -u -m data.controlled_micro_sizing_policy_review_candidate_freeze --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected approval:
+
+```text
+r42_status=CONTROLLED_MICRO_SIZING_POLICY_REVIEW_CANDIDATE_FREEZE_COMPLETED
+r42_decision=CONTROLLED_MICRO_SIZING_POLICY_CANDIDATE_READY_FOR_PAPER_RUNTIME_SHADOW_VALIDATION_NO_ACTIVATION
+version=0.45.7.40-r42.0
+source_r41_r2_passed=True
+candidate_policy_id=R42-MICRO-SIZING-CANDIDATE-0001
+policy_row_count>=3
+policy_row_pass_count=policy_row_count
+eligible_symbol_count>=3
+max_policy_position_cap_usd<=25
+max_risk_fraction_percent<=0.04
+kill_switch_rule_count>=6
+rollback_rule_count>=4
+candidate_freeze_passed=True
+review_gate_fail_count=0
+candidate_policy_frozen_for_review=True
+candidate_policy_runtime_activated=False
+candidate_policy_runtime_published=False
+capital_runtime_change_allowed=False
+paper_runtime_only=True
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+real_order_submitted=False
+live_trading_enabled=False
+r42_passed=True
+critical_gate_fail_count=0
+high_gate_fail_count=0
+next_paper_runtime_shadow_validation_allowed=True
+next_candidate_runtime_activation_allowed=False
+next_capital_runtime_change_allowed=False
+next_private_runtime_activation_allowed=False
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

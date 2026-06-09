@@ -1,0 +1,59 @@
+# Mega Step r44.1 — Install and Run
+
+```powershell
+python tools\audit_step_r44_1_dynamic_sizing_diagnostics.py
+python -m unittest tests.test_dynamic_sizing_shadow_validation_trade_eligibility_diagnostics -v
+python -u -m data.dynamic_sizing_shadow_validation_trade_eligibility_diagnostics --overwrite-output --progress
+python -m unittest discover -s tests
+```
+
+Optional offline proof:
+
+```powershell
+python -u -m data.dynamic_sizing_shadow_validation_trade_eligibility_diagnostics --overwrite-output --progress --no-public-network
+```
+
+Expected approval:
+
+```text
+r44_1_status=DYNAMIC_SIZING_SHADOW_VALIDATION_TRADE_ELIGIBILITY_DIAGNOSTICS_COMPLETED
+r44_1_decision=DYNAMIC_SIZING_DIAGNOSTICS_READY_FOR_ELIGIBILITY_CALIBRATION_REVIEW_NO_ACTIVATION
+version=0.45.7.43-r44.1
+source_r44_r1_passed=True
+network_used=True
+public_data_source=BINANCE_PUBLIC_KLINES
+diagnostic_row_count>0
+trade_decision_count>=0
+skip_decision_count>=0
+watch_decision_count>=0
+top_primary_blocker=<diagnostic>
+dynamic_sizing_shadow_validation_created=True
+trade_eligibility_diagnostics_created=True
+skip_reason_attribution_created=True
+kelly_eligibility_diagnostic_created=True
+atr_stop_distance_diagnostic_created=True
+volatility_sizing_diagnostic_created=True
+correlation_penalty_diagnostic_created=True
+regime_multiplier_diagnostic_created=True
+liquidity_ceiling_diagnostic_created=True
+cost_floor_minimum_viable_position_diagnostic_created=True
+break_even_return_diagnostic_created=True
+expected_move_vs_required_move_diagnostic_created=True
+trade_watch_skip_shadow_validation_created=True
+eligibility_calibration_map_created=True
+candidate_policy_runtime_activated=False
+capital_runtime_change_allowed=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+real_order_submitted=False
+live_trading_enabled=False
+r44_1_passed=True
+critical_gate_fail_count=0
+high_gate_fail_count=0
+next_eligibility_calibration_review_allowed=True
+next_dynamic_sizing_runtime_activation_allowed=False
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

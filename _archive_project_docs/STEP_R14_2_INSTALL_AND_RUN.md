@@ -1,0 +1,55 @@
+# Mega Step r14.2 — Install and Run
+
+```powershell
+python tools\audit_step_r14_2_no_submit_activation_readiness.py
+python -m unittest tests.test_no_submit_dry_readback_controlled_paper_lifecycle_activation_readiness_mega_pack -v
+python -u -m research.no_submit_dry_readback_controlled_paper_lifecycle_activation_readiness_mega_pack --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+no_submit_dry_readback_activation_readiness_status=NO_SUBMIT_DRY_READBACK_CONTROLLED_PAPER_LIFECYCLE_ACTIVATION_READINESS_MEGA_PACK_COMPLETED
+no_submit_dry_readback_activation_readiness_decision=NO_SUBMIT_DRY_READBACK_READY_FOR_LIMITED_CONTROLLED_PAPER_MODE_PILOT_REVIEW
+version=0.45.6.95-r14.2
+target_candidate_id=COMBINED_BALANCED_BREATHING_ROOM
+source_construction_decision=CONTROLLED_PAPER_CLOSE_ORDER_CONSTRUCTION_SAFETY_ENVELOPE_READY_FOR_NO_SUBMIT_DRY_READBACK_REVIEW
+source_draft_count=84
+draft_readback_count=84
+draft_readback_pass_percent=100.0
+source_warning_evidence_constructed_count=0
+source_blocked_evidence_constructed_count=0
+monitor_readiness_pass_percent=100.0
+risk_capital_chain_pass_percent=100.0
+operator_gate_pass_percent=100.0
+operator_approval_granted_now_count=0
+governance_audit_pass_percent=100.0
+total_dry_notional_usd=8400.0
+max_observed_dry_leverage=1.0
+daily_loss_guard_usd=150.0
+exposure_cap_usd=8400.0
+kill_switch_required=True
+operator_manual_approval_required_for_next_pilot=True
+readiness_marker=READY_FOR_LIMITED_CONTROLLED_PAPER_MODE_PILOT_REVIEW
+paper_lifecycle_runtime_enabled=False
+paper_mode_activation_allowed_now=False
+limited_controlled_paper_mode_started=False
+paper_close_order_created=False
+paper_close_order_submitted=False
+paper_close_order_sent_to_broker=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_limited_controlled_paper_mode_pilot_review_allowed=True
+next_limited_controlled_paper_mode_start_allowed=False
+next_paper_close_order_submit_allowed=False
+next_runtime_exit_logic_change_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

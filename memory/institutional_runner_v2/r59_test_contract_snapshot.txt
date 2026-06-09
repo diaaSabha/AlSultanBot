@@ -1,0 +1,514 @@
+========================================================================================================================
+tests/test_dynamic_regime_detector_r59_0.py
+========================================================================================================================
+import unittest
+from data.dynamic_regime_detector_r59_0 import DynamicRegimeDetectorR590, BREADTH_SYMBOLS
+
+class DynamicRegimeDetectorR590Tests(unittest.TestCase):
+    def test_uses_six_symbol_breadth(self):
+        self.assertEqual(BREADTH_SYMBOLS, ["BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT"])
+
+    def test_extreme_bull_scoring(self):
+        hist = {
+            "BTCUSDT": [100, 101, 102, 103],
+            "ETHUSDT": [100, 101, 102, 103],
+            "BNBUSDT": [100, 101, 102, 103],
+            "SOLUSDT": [100, 101, 102, 103],
+            "XRPUSDT": [100, 101, 102, 103],
+            "ADAUSDT": [100, 101, 102, 103],
+        }
+        d = DynamicRegimeDetectorR590(short_lookback=2).classify(hist)
+        self.assertEqual(d.detected_regime, "EXTREME_BULL")
+        self.assertGreaterEqual(d.confidence_points, 7)
+
+if __name__ == "__main__":
+    unittest.main()
+
+========================================================================================================================
+tests/test_regime_stability_guard_r59_0.py
+========================================================================================================================
+import unittest
+from data.regime_stability_guard_r59_0 import RegimeStabilityGuardR590
+
+class RegimeStabilityGuardR590Tests(unittest.TestCase):
+    def test_minimum_run_length_blocks_fast_transition(self):
+        g = RegimeStabilityGuardR590(confirmation_cycles=3, minimum_run_length=5, transition_cooldown=10)
+        first = g.update(1, "EXTREME_BULL", 8, 8, 1.0)
+        self.assertTrue(first.transition_accepted)
+        second = g.update(2, "BEAR", 8, 8, 1.0)
+        self.assertFalse(second.transition_accepted)
+        self.assertEqual(second.rejection_reason, "MINIMUM_RUN_LENGTH_NOT_MET")
+
+    def test_confirmation_cycles_pending(self):
+        g = RegimeStabilityGuardR590(confirmation_cycles=3, minimum_run_length=1, transition_cooldown=0, flip_flop_guard=False)
+        g.update(1, "SIDEWAYS", 8, 8, 1.0)
+        d = g.update(2, "BULL", 8, 8, 1.0)
+        self.assertFalse(d.transition_accepted)
+        self.assertEqual(d.confirmation_cycles_remaining, 2)
+
+if __name__ == "__main__":
+    unittest.main()
+
+========================================================================================================================
+tests/test_adaptive_edge_router_r59_0.py
+========================================================================================================================
+import unittest
+from data.adaptive_edge_router_r59_0 import AdaptiveEdgeRouterR590
+
+class AdaptiveEdgeRouterR590Tests(unittest.TestCase):
+    def test_extreme_bull_blocks_funding_short(self):
+        router = AdaptiveEdgeRouterR590()
+        edge = {"edge_id": "Edge #2", "edge_type": "FUNDING_SHORT", "edge_name": "FUNDING_UNWIND_SHORT_PUBLIC_OBSERVATION", "symbol": "ETHUSDT", "direction": "SHORT"}
+        d = router.route(edge, "EXTREME_BULL", "EXTREME_BULL", 8, 1.0)
+        self.assertFalse(d.allowed)
+        self.assertEqual(d.reason, "EXTREME_BULL_BLOCK_SHORT")
+
+    def test_high_volatility_reduces_trend_edge(self):
+        router = AdaptiveEdgeRouterR590()
+        edge = {"edge_id": "Edge #1", "edge_type": "TREND_BULL_LONG", "edge_name": "TREND_BULL_LONG_PUBLIC_OBSERVATION", "symbol": "BTCUSDT", "direction": "LONG"}
+        d = router.route(edge, "HIGH_VOLATILITY", "HIGH_VOLATILITY", 8, 1.0)
+        self.assertTrue(d.allowed)
+        self.assertEqual(d.risk_multiplier, 0.5)
+
+if __name__ == "__main__":
+    unittest.main()
+
+========================================================================================================================
+tests/test_edge_catalog_branded_dashboard_r59_0_r3.py
+========================================================================================================================
+import csv
+import importlib.util
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from data.adaptive_edge_router_r59_0 import EDGE_CATALOG_R59, AdaptiveEdgeRouterR590
+
+module_path = Path(__file__).resolve().parents[1] / "dashboard" / "regime_dashboard_branded_r59_0_r3.py"
+spec = importlib.util.spec_from_file_location("r59_0_r3_dashboard", module_path)
+mod = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = mod
+spec.loader.exec_module(mod)
+
+
+class EdgeCatalogBrandedDashboardR590R3Tests(unittest.TestCase):
+    def _write_csv(self, path, rows):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+            writer.writeheader()
+            writer.writerows(rows)
+
+    def test_active_catalog_has_three_official_edges_only(self):
+        edge_ids = sorted(set(edge["edge_id"] for edge in EDGE_CATALOG_R59))
+        self.assertEqual(edge_ids, ["Edge #1", "Edge #2", "Edge #3"])
+        self.assertFalse(any(edge["edge_id"] == "Edge #4" for edge in EDGE_CATALOG_R59))
+        self.assertFalse(any(edge["edge_type"] == "MEAN_REVERSION" for edge in EDGE_CATALOG_R59))
+
+    def test_sideways_catalog_no_edge_four(self):
+        router = AdaptiveEdgeRouterR590()
+        decisions = [router.route(edge, "SIDEWAYS", "SIDEWAYS", 5, 0.625) for edge in EDGE_CATALOG_R59]
+        self.assertEqual(len(decisions), 4)
+        self.assertFalse(any(d.edge_id == "Edge #4" for d in decisions))
+        self.assertEqual(sum(1 for d in decisions if d.allowed), 2)
+        self.assertEqual(sum(1 for d in decisions if d.decision == "REDUCED"), 1)
+        self.assertEqual(sum(1 for d in decisions if not d.allowed), 2)
+
+    def test_dashboard_has_logo_win_rate_and_filters_edge_four(self):
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            (d / "latest_runtime_status.json").write_text(json.dumps({
+                "detected_regime": "SIDEWAYS",
+                "active_regime": "SIDEWAYS",
+                "confidence_points": 5,
+                "confidence_ratio": 0.625,
+                "win_rate_percent": 66.6,
+                "closed_observation_count": 10,
+                "gross_public_price_pnl_usd": 1.1,
+                "net_after_estimated_costs_pnl_usd": 0.4,
+            }), encoding="utf-8")
+            self._write_csv(d / "r59_0_edge_permission_ledger.csv", [
+                {"cycle_id": "1", "edge_id": "Edge #2", "edge_name": "SHORT", "edge_type": "FUNDING_SHORT", "symbol": "ETHUSDT", "direction": "SHORT", "decision": "ALLOWED", "allowed": "True", "risk_multiplier": "1.0", "reason": "SIDEWAYS_ALLOW_FUNDING_SHORT"},
+                {"cycle_id": "1", "edge_id": "Edge #3", "edge_name": "VOL", "edge_type": "VOLATILITY_PULLBACK", "symbol": "SOLUSDT", "direction": "LONG", "decision": "REDUCED", "allowed": "True", "risk_multiplier": "0.5", "reason": "SIDEWAYS_VOLATILITY_PULLBACK_REDUCED"},
+                {"cycle_id": "1", "edge_id": "Edge #1", "edge_name": "TREND", "edge_type": "TREND_BULL_LONG", "symbol": "BTCUSDT", "direction": "LONG", "decision": "BLOCKED", "allowed": "False", "risk_multiplier": "0", "reason": "SIDEWAYS_BLOCK_TREND_CHASE"},
+                {"cycle_id": "1", "edge_id": "Edge #4", "edge_name": "MR", "edge_type": "MEAN_REVERSION", "symbol": "XRPUSDT", "direction": "LONG", "decision": "ALLOWED", "allowed": "True", "risk_multiplier": "1", "reason": "OLD"},
+            ])
+            self._write_csv(d / "r59_0_regime_transition_ledger.csv", [
+                {"cycle_id": "1", "timestamp": "x", "previous_regime": "UNKNOWN", "detected_regime": "SIDEWAYS", "active_regime": "SIDEWAYS", "confidence_points": "5", "confidence_ratio": "0.625", "transition_accepted": "True", "rejection_reason": "INITIAL", "cooldown_remaining": "10", "confirmation_cycles_remaining": "0", "active_run_length": "1"}
+            ])
+            (d / "r59_0_cost_report_only.json").write_text(json.dumps({"estimated_total_cost_usd": 1.0}), encoding="utf-8")
+            out = d / "dash.html"
+            summary = mod.render_dashboard(d, out)
+            self.assertTrue(out.exists())
+            html = out.read_text(encoding="utf-8")
+            self.assertIn("Win Rate", html)
+            self.assertIn("LOGO", html.upper())
+            self.assertEqual(summary["allowed_edge_count"], 1)
+            self.assertEqual(summary["reduced_edge_count"], 1)
+            self.assertEqual(summary["blocked_edge_count"], 1)
+            self.assertTrue(summary["edge_4_removed_from_active_catalog"])
+            self.assertFalse(summary["mean_reversion_active"])
+
+if __name__ == "__main__":
+    unittest.main()
+
+========================================================================================================================
+tests/test_regime_correct_edge3_router_r59_0_r6.py
+========================================================================================================================
+import unittest
+from data.adaptive_edge_router_r59_0 import route_edges, edge3_policy_contract
+
+def edge3(regime): return [r for r in route_edges(regime, 0.625) if r['edge_type'] == 'VOLATILITY_PULLBACK'][0]
+def eth(regime): return [r for r in route_edges(regime, 0.625) if r['edge_type'] == 'FUNDING_SHORT'][0]
+
+class RegimeCorrectEdge3RouterR590R6Tests(unittest.TestCase):
+    def test_edge3_blocked_in_sideways(self):
+        r = edge3('SIDEWAYS')
+        self.assertFalse(r['allowed']); self.assertEqual(r['decision'], 'BLOCKED'); self.assertEqual(r['risk_multiplier'], 0.0)
+        self.assertIn('MOVEMENT_TOO_SMALL_VS_COST', r['reason'])
+    def test_edge3_allowed_in_correct_regimes(self):
+        for regime in ['HIGH_VOLATILITY', 'BEAR', 'EXTREME_BULL', 'BULL']:
+            with self.subTest(regime=regime):
+                r = edge3(regime); self.assertTrue(r['allowed']); self.assertGreater(r['risk_multiplier'], 0.0)
+    def test_sideways_keeps_eth_primary_edge_only(self):
+        self.assertTrue(eth('SIDEWAYS')['allowed']); self.assertFalse(edge3('SIDEWAYS')['allowed'])
+        trend = [r for r in route_edges('SIDEWAYS', 0.625) if r['edge_type'] == 'TREND_BULL_LONG']
+        self.assertTrue(all(not r['allowed'] for r in trend))
+    def test_contract_safety_flags(self):
+        c = edge3_policy_contract()
+        self.assertTrue(c['dashboard_compatible']); self.assertTrue(c['paper_only'])
+        self.assertFalse(c['private_endpoint_used']); self.assertFalse(c['signed_request_used']); self.assertFalse(c['order_endpoint_used'])
+        self.assertFalse(c['real_order_submitted']); self.assertFalse(c['live_trading'])
+if __name__ == '__main__': unittest.main()
+
+========================================================================================================================
+tests/test_regime_evidence_bridge_r59_0_r8.py
+========================================================================================================================
+
+import json,tempfile,unittest
+from pathlib import Path
+import data.adaptive_edge_router_r59_0 as router
+class RegimeEvidenceBridgeR590R8Tests(unittest.TestCase):
+ def setUp(self):
+  self.td=tempfile.TemporaryDirectory(); router.DASHBOARD_DIR=Path(self.td.name); router.EVIDENCE_PATH=Path(self.td.name)/'r59_0_regime_evidence_latest.json'; router.BRIDGE_DECISION_PATH=Path(self.td.name)/'r59_0_regime_bridge_latest.json'
+ def tearDown(self): self.td.cleanup()
+ def write_evidence(self,regime): router.EVIDENCE_PATH.write_text(json.dumps({'evidence_available':True,'classifier_calibrated':True,'evidence_regime':regime,'version':'0.45.7.59-r59.0-r7b'}),encoding='utf-8')
+ def test_bull_evidence_overrides_sideways(self):
+  self.write_evidence('BULL'); edges=router.route_edges('SIDEWAYS',0.625); eth=[e for e in edges if e['edge_type']=='FUNDING_SHORT'][0]; trend=[e for e in edges if e['edge_type']=='TREND_BULL_LONG']; edge3=[e for e in edges if e['edge_type']=='VOLATILITY_PULLBACK'][0]
+  self.assertTrue(all(e['regime_bridge_used'] for e in edges)); self.assertFalse(eth['allowed']); self.assertTrue(all(e['allowed'] for e in trend)); self.assertTrue(edge3['allowed']); self.assertEqual(edge3['resolved_regime'],'BULL')
+ def test_sideways_without_mismatch_uses_sideways(self):
+  self.write_evidence('SIDEWAYS'); edges=router.route_edges('SIDEWAYS',0.625); eth=[e for e in edges if e['edge_type']=='FUNDING_SHORT'][0]; edge3=[e for e in edges if e['edge_type']=='VOLATILITY_PULLBACK'][0]
+  self.assertFalse(any(e['regime_bridge_used'] for e in edges)); self.assertTrue(eth['allowed']); self.assertFalse(edge3['allowed'])
+ def test_contract_safety(self):
+  c=router.bridge_contract(); self.assertTrue(c['dashboard_compatible']); self.assertFalse(c['dashboard_rebuild_required']); self.assertFalse(c['runner_logic_changed']); self.assertFalse(c['private_endpoint_used']); self.assertFalse(c['signed_request_used']); self.assertFalse(c['order_endpoint_used']); self.assertFalse(c['real_order_submitted']); self.assertFalse(c['live_trading'])
+if __name__=='__main__': unittest.main()
+
+========================================================================================================================
+tests/test_bull_entry_timing_gate_r59_0_r9.py
+========================================================================================================================
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from data.bull_entry_timing_r59_0_r9 import evaluate_symbol_timing, build_timing
+import data.adaptive_edge_router_r59_0 as router
+
+
+class BullEntryTimingGateR590R9Tests(unittest.TestCase):
+    def test_timing_blocks_overextended_without_pullback(self):
+        row = evaluate_symbol_timing({"symbol": "BTCUSDT", "last_price": 100.0, "high_price": 100.1, "low_price": 90.0, "price_change_percent": 2.0}, "TREND_BULL_LONG", 11, 25)
+        self.assertFalse(row["entry_allowed"])
+        self.assertIn("BULL_ENTRY_WAITING_FOR_PULLBACK", row["reason"])
+
+    def test_timing_allows_clear_pullback(self):
+        row = evaluate_symbol_timing({"symbol": "BTCUSDT", "last_price": 96.0, "high_price": 100.0, "low_price": 90.0, "price_change_percent": 2.0}, "TREND_BULL_LONG", 11, 25)
+        self.assertTrue(row["entry_allowed"])
+        self.assertIn("BULL_PULLBACK_ENTRY_ALLOWED", row["reason"])
+
+    def test_router_uses_pullback_gate_in_bull(self):
+        with tempfile.TemporaryDirectory() as td:
+            router.DASHBOARD_DIR = Path(td)
+            router.EVIDENCE_PATH = Path(td) / "r59_0_regime_evidence_latest.json"
+            router.BRIDGE_DECISION_PATH = Path(td) / "r59_0_regime_bridge_latest.json"
+            router.BULL_TIMING_PATH = Path(td) / "r59_0_bull_entry_timing_latest.json"
+            router.EVIDENCE_PATH.write_text(json.dumps({"evidence_available": True, "classifier_calibrated": True, "evidence_regime": "BULL", "version": "0.45.7.59-r59.0-r7b"}), encoding="utf-8")
+            router.BULL_TIMING_PATH.write_text(json.dumps({"bull_entry_timing_available": True, "symbol_timing": {
+                "BTCUSDT": {"entry_allowed": False, "reason": "BULL_ENTRY_WAITING_FOR_PULLBACK", "risk_multiplier": 0.0},
+                "BNBUSDT": {"entry_allowed": True, "reason": "BULL_PULLBACK_ENTRY_ALLOWED", "risk_multiplier": 0.75},
+                "SOLUSDT": {"entry_allowed": True, "reason": "BULL_PULLBACK_ENTRY_ALLOWED", "risk_multiplier": 0.75},
+            }}), encoding="utf-8")
+            edges = router.route_edges("SIDEWAYS", 0.625)
+            eth = [e for e in edges if e["edge_type"] == "FUNDING_SHORT"][0]
+            btc = [e for e in edges if e["symbol"] == "BTCUSDT"][0]
+            bnb = [e for e in edges if e["symbol"] == "BNBUSDT"][0]
+            sol = [e for e in edges if e["symbol"] == "SOLUSDT"][0]
+            self.assertFalse(eth["allowed"])
+            self.assertFalse(btc["allowed"])
+            self.assertTrue(bnb["allowed"])
+            self.assertTrue(sol["allowed"])
+            self.assertTrue(all(e["regime_bridge_used"] for e in edges))
+
+    def test_contract_safety(self):
+        c = router.r9_contract()
+        self.assertTrue(c["dashboard_compatible"])
+        self.assertFalse(c["dashboard_rebuild_required"])
+        self.assertFalse(c["runner_logic_changed"])
+        self.assertFalse(c["private_endpoint_used"])
+        self.assertFalse(c["signed_request_used"])
+        self.assertFalse(c["order_endpoint_used"])
+        self.assertFalse(c["real_order_submitted"])
+        self.assertFalse(c["live_trading"])
+        out = build_timing(False)
+        self.assertTrue(out["dashboard_compatible"])
+        self.assertFalse(out["runner_logic_changed"])
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+========================================================================================================================
+tests/test_bull_entry_timing_activation_guard_r59_0_r9b.py
+========================================================================================================================
+
+import unittest
+
+from data.bull_entry_timing_r59_0_r9 import evaluate_bull_timing
+
+class BullEntryTimingActivationGuardR590R9BTests(unittest.TestCase):
+    def test_sideways_disables_bull_timing(self):
+        out = evaluate_bull_timing("SIDEWAYS", {}, 11, 25)
+        self.assertFalse(out["bull_entry_timing_active"])
+        self.assertEqual(out["allowed_symbol_count"], 0)
+        for item in out["symbol_timing"].values():
+            self.assertFalse(item["entry_allowed"])
+            self.assertEqual(item["decision"], "BLOCKED")
+            self.assertEqual(item["reason"], "BULL_ENTRY_TIMING_DISABLED_NOT_BULL_REGIME")
+
+    def test_bear_highvol_unknown_disable_bull_timing(self):
+        for regime in ["BEAR", "EXTREME_BEAR", "HIGH_VOLATILITY", "UNKNOWN"]:
+            with self.subTest(regime=regime):
+                out = evaluate_bull_timing(regime, {}, 11, 25)
+                self.assertFalse(out["bull_entry_timing_active"])
+                self.assertEqual(out["allowed_symbol_count"], 0)
+
+    def test_bull_pullback_allows_entries(self):
+        payloads = {
+            "BTCUSDT": {"lastPrice": "97", "highPrice": "100", "lowPrice": "90", "priceChangePercent": "1.5"},
+            "BNBUSDT": {"lastPrice": "97", "highPrice": "100", "lowPrice": "90", "priceChangePercent": "1.2"},
+            "SOLUSDT": {"lastPrice": "97", "highPrice": "100", "lowPrice": "90", "priceChangePercent": "1.1"},
+        }
+        out = evaluate_bull_timing("BULL", payloads, 11, 25)
+        self.assertTrue(out["bull_entry_timing_active"])
+        self.assertEqual(out["allowed_symbol_count"], 3)
+        for item in out["symbol_timing"].values():
+            self.assertTrue(item["entry_allowed"])
+            self.assertEqual(item["reason"], "BULL_PULLBACK_ENTRY_ALLOWED")
+
+    def test_bull_no_pullback_waits(self):
+        payloads = {
+            "BTCUSDT": {"lastPrice": "99.9", "highPrice": "100", "lowPrice": "90", "priceChangePercent": "1.5"},
+            "BNBUSDT": {"lastPrice": "99.9", "highPrice": "100", "lowPrice": "90", "priceChangePercent": "1.2"},
+            "SOLUSDT": {"lastPrice": "99.9", "highPrice": "100", "lowPrice": "90", "priceChangePercent": "1.1"},
+        }
+        out = evaluate_bull_timing("BULL", payloads, 11, 25)
+        self.assertTrue(out["bull_entry_timing_active"])
+        self.assertEqual(out["allowed_symbol_count"], 0)
+        for item in out["symbol_timing"].values():
+            self.assertFalse(item["entry_allowed"])
+            self.assertIn(item["reason"], {"BULL_ENTRY_WAITING_FOR_PULLBACK", "BULL_ENTRY_24H_MOVE_OVEREXTENDED"})
+
+    def test_safety_flags(self):
+        out = evaluate_bull_timing("SIDEWAYS", {}, 11, 25)
+        self.assertTrue(out["dashboard_compatible"])
+        self.assertFalse(out["dashboard_rebuild_required"])
+        self.assertFalse(out["runner_logic_changed"])
+        self.assertFalse(out["router_logic_changed"])
+        self.assertFalse(out["private_endpoint_used"])
+        self.assertFalse(out["signed_request_used"])
+        self.assertFalse(out["order_endpoint_used"])
+        self.assertFalse(out["real_order_submitted"])
+        self.assertFalse(out["live_trading"])
+
+if __name__ == "__main__":
+    unittest.main()
+
+========================================================================================================================
+tests/test_cost_aware_observation_exit_gate_r59_0_r4.py
+========================================================================================================================
+import tempfile
+import unittest
+from data.regime_gated_runner_v2_r59_0_r4 import OpenObservation, build_parser, evaluate_close, observation_cost_usd, run
+
+class CostAwareExitGateR590R4Tests(unittest.TestCase):
+    def _obs(self):
+        return OpenObservation("x","Edge #1","TREND","TREND_BULL_LONG","BTCUSDT","LONG",1,"x",1,20,100.0,125.0,"BULL","BULL",6,0.75,1.0,0.175)
+
+    def test_observation_cost(self):
+        self.assertAlmostEqual(observation_cost_usd(125.0, 10, 2, 2), 0.175)
+
+    def test_cost_not_covered_holds(self):
+        args = build_parser().parse_args(["--cycles","1","--sleep-seconds","0","--min-hold-cycles","1"])
+        should_close, reason, diag = evaluate_close(self._obs(), 2, 100.05, "BULL", args)
+        self.assertFalse(should_close)
+        self.assertEqual(reason, "COST_NOT_COVERED_HOLD")
+        self.assertLess(diag["net_unrealized_after_costs_usd"], diag["required_net_profit_usd"])
+
+    def test_profit_target_closes(self):
+        args = build_parser().parse_args(["--cycles","1","--sleep-seconds","0","--min-hold-cycles","1"])
+        should_close, reason, diag = evaluate_close(self._obs(), 2, 101.0, "BULL", args)
+        self.assertTrue(should_close)
+        self.assertEqual(reason, "CLOSED_NET_PROFIT_TARGET")
+        self.assertGreater(diag["net_unrealized_after_costs_usd"], 0)
+
+    def test_smoke_safe_flags(self):
+        with tempfile.TemporaryDirectory() as td:
+            args = build_parser().parse_args(["--output-dir",td,"--overwrite","--cycles","5","--hours","0.0833","--sleep-seconds","0"])
+            report = run(args)
+            self.assertTrue(report["cost_aware_exit_gate_enabled"])
+            self.assertFalse(report["cost_report_only"])
+            self.assertTrue(report["cost_gate_enabled"])
+            self.assertFalse(report["private_endpoint_used"])
+            self.assertFalse(report["signed_request_used"])
+            self.assertFalse(report["order_endpoint_used"])
+            self.assertFalse(report["real_order_submitted"])
+            self.assertFalse(report["live_trading"])
+
+if __name__ == "__main__":
+    unittest.main()
+
+========================================================================================================================
+tests/test_regime_gated_runner_v2_r59_0.py
+========================================================================================================================
+import tempfile
+import unittest
+from data.regime_gated_runner_v2_r59_0 import build_parser, run
+
+class RegimeGatedRunnerV2R590Tests(unittest.TestCase):
+    def test_smoke_run_is_paper_only_safe(self):
+        with tempfile.TemporaryDirectory() as td:
+            args = build_parser().parse_args([
+                "--output-dir", td,
+                "--overwrite",
+                "--cycles", "5",
+                "--hours", "0.0833",
+                "--sleep-seconds", "0",
+            ])
+            report = run(args)
+            self.assertTrue(report["dynamic_regime_detector_enabled"])
+            self.assertTrue(report["regime_confidence_engine_enabled"])
+            self.assertTrue(report["regime_stability_guard_enabled"])
+            self.assertTrue(report["adaptive_edge_router_enabled"])
+            self.assertTrue(report["cost_report_only"])
+            self.assertFalse(report["private_endpoint_used"])
+            self.assertFalse(report["signed_request_used"])
+            self.assertFalse(report["order_endpoint_used"])
+            self.assertFalse(report["real_order_submitted"])
+            self.assertFalse(report["live_trading"])
+
+if __name__ == "__main__":
+    unittest.main()
+
+========================================================================================================================
+tests/test_ledger_dashboard_explainability_r59_0_r1.py
+========================================================================================================================
+
+import csv
+import importlib.util
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+module_path = Path(__file__).resolve().parents[1] / "dashboard" / "regime_dashboard_explainability_r59_0_r1.py"
+spec = importlib.util.spec_from_file_location("r59_0_r1_dashboard", module_path)
+mod = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = mod
+spec.loader.exec_module(mod)
+
+
+class LedgerDashboardExplainabilityR590R1Tests(unittest.TestCase):
+    def _write_csv(self, path, rows):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+            writer.writeheader()
+            writer.writerows(rows)
+
+    def test_summary_counts_allowed_reduced_blocked(self):
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            (d / "latest_runtime_status.json").write_text(json.dumps({
+                "detected_regime": "EXTREME_BULL",
+                "active_regime": "EXTREME_BULL",
+                "confidence_points": 8,
+                "max_points": 8,
+                "confidence_ratio": 1.0,
+                "cooldown_remaining": 0,
+                "confirmation_cycles_remaining": 0,
+                "gross_public_price_pnl_usd": 1.0,
+                "net_after_estimated_costs_pnl_usd": -1.0,
+            }), encoding="utf-8")
+            self._write_csv(d / "r59_0_edge_permission_ledger.csv", [
+                {"cycle_id": "10", "edge_id": "Edge #1", "edge_name": "TREND", "edge_type": "TREND_BULL_LONG", "symbol": "BTCUSDT", "direction": "LONG", "decision": "ALLOWED", "allowed": "True", "risk_multiplier": "1.0", "reason": "ALLOW_LONG"},
+                {"cycle_id": "10", "edge_id": "Edge #4", "edge_name": "MR", "edge_type": "MEAN_REVERSION", "symbol": "XRPUSDT", "direction": "LONG", "decision": "REDUCED", "allowed": "True", "risk_multiplier": "0.5", "reason": "REDUCED_50"},
+                {"cycle_id": "10", "edge_id": "Edge #2", "edge_name": "SHORT", "edge_type": "FUNDING_SHORT", "symbol": "ETHUSDT", "direction": "SHORT", "decision": "BLOCKED", "allowed": "False", "risk_multiplier": "0", "reason": "EXTREME_BULL_BLOCK_SHORT"},
+            ])
+            self._write_csv(d / "r59_0_regime_transition_ledger.csv", [
+                {"cycle_id": "10", "timestamp": "x", "previous_regime": "BULL", "detected_regime": "EXTREME_BULL", "active_regime": "EXTREME_BULL", "confidence_points": "8", "confidence_ratio": "1.0", "transition_accepted": "True", "rejection_reason": "CONFIRMED", "cooldown_remaining": "0", "confirmation_cycles_remaining": "0", "active_run_length": "10"}
+            ])
+            (d / "r59_0_cost_report_only.json").write_text(json.dumps({"estimated_total_cost_usd": 2.0}), encoding="utf-8")
+            out = d / "dash.html"
+            summary = mod.render_dashboard(d, out)
+            self.assertEqual(summary["allowed_edge_count"], 1)
+            self.assertEqual(summary["reduced_edge_count"], 1)
+            self.assertEqual(summary["blocked_edge_count"], 1)
+            self.assertEqual(summary["blocked_short_count"], 1)
+            self.assertFalse(summary["runner_logic_changed"])
+            self.assertFalse(summary["private_endpoint_used"])
+            self.assertTrue(out.exists())
+
+    def test_missing_sources_reports_blocker(self):
+        with tempfile.TemporaryDirectory() as td:
+            summary = mod.build_summary(Path(td))
+            self.assertIn("R59_0_SOURCE_OUTPUTS_MISSING", summary["blocker_summary"])
+            self.assertTrue(summary["ui_report_only"])
+            self.assertFalse(summary["runner_logic_changed"])
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+========================================================================================================================
+tests/test_stale_observation_resolution_r59_0_r5.py
+========================================================================================================================
+import json, tempfile, unittest
+from pathlib import Path
+from data.regime_gated_runner_v2_r59_0_r5 import build_parser, run
+
+class StaleObservationResolutionR590R5Tests(unittest.TestCase):
+    def test_stale_loss_closes_and_dashboard_compat_files_exist(self):
+        with tempfile.TemporaryDirectory() as td:
+            args = build_parser().parse_args(['--output-dir', td, '--overwrite', '--cycles', '36', '--sleep-seconds', '0', '--fee-bps-round-trip', '7', '--spread-bps-round-trip', '2', '--slippage-bps-round-trip', '2', '--minimum-net-profit-usd', '0.05', '--cost-coverage-multiplier', '1.0', '--min-hold-cycles', '2', '--max-ttl-cycles', '8', '--stale-grace-cycles', '2', '--stale-max-loss-usd', '0.25', '--market-mode', 'fixture', '--no-latest-publish'])
+            status = run(args); out = Path(td)
+            self.assertTrue(status['slot_freeze_protection_enabled'])
+            self.assertTrue(status['duplicate_open_prevention_enabled'])
+            self.assertGreaterEqual(status['stale_closed_count'], 1)
+            self.assertGreaterEqual(status['slot_freeze_prevented_count'], 1)
+            for name in ['r59_0_r4_open_observations.csv','r59_0_r4_closed_observations.csv','r59_0_r4_cost_hold_ledger.csv','r59_0_r4_portfolio_pnl_timeseries.csv']:
+                self.assertTrue((out/name).exists())
+            self.assertIn('CLOSED_STALE_MAX_TTL_LOSS_LIMIT', (out/'r59_0_r4_closed_observations.csv').read_text(encoding='utf-8'))
+            latest=json.loads((out/'latest_runtime_status.json').read_text(encoding='utf-8'))
+            self.assertFalse(latest['real_order_submitted']); self.assertFalse(latest['live_trading'])
+    def test_profit_target_still_requires_net_cost_coverage(self):
+        with tempfile.TemporaryDirectory() as td:
+            args = build_parser().parse_args(['--output-dir', td, '--overwrite', '--cycles', '18', '--sleep-seconds', '0', '--fee-bps-round-trip', '7', '--spread-bps-round-trip', '2', '--slippage-bps-round-trip', '2', '--minimum-net-profit-usd', '0.05', '--cost-coverage-multiplier', '1.0', '--min-hold-cycles', '2', '--max-ttl-cycles', '20', '--stale-max-loss-usd', '0.50', '--market-mode', 'fixture', '--no-latest-publish'])
+            status = run(args)
+            self.assertGreaterEqual(status['closed_observation_count'], 1)
+            closed=(Path(td)/'r59_0_r4_closed_observations.csv').read_text(encoding='utf-8')
+            self.assertIn('CLOSED_NET_PROFIT_TARGET', closed)
+            self.assertNotIn('CLOSED_STALE_MAX_TTL_COST_NOT_COVERED', closed)
+if __name__ == '__main__': unittest.main()

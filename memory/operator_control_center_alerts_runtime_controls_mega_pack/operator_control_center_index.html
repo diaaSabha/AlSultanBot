@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AlSultanBot Operator Control Center r22.0</title>
+<style>
+:root { --bg:#07111f; --card:#0d1b2d; --muted:#89a1bd; --text:#e8f1ff; --line:#1f3553; --ok:#1fbf75; --warn:#e6a23c; --bad:#ef4444; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Inter,Segoe UI,Arial,sans-serif; background:linear-gradient(135deg,#07111f,#0b1629); color:var(--text); }
+header { padding:28px 32px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:16px; align-items:center; }
+h1 { margin:0; font-size:24px; }
+h2 { margin:0 0 14px 0; font-size:16px; }
+.badge { padding:8px 12px; border-radius:999px; background:#10243d; color:var(--muted); border:1px solid var(--line); }
+.grid { display:grid; grid-template-columns:repeat(12,1fr); gap:16px; padding:20px 32px; }
+.card { background:rgba(13,27,45,.92); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:0 16px 40px rgba(0,0,0,.22); }
+.span-12 { grid-column:span 12; } .span-8 { grid-column:span 8; } .span-6 { grid-column:span 6; } .span-4 { grid-column:span 4; }
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.kpi { background:#08182b; border:1px solid var(--line); border-radius:14px; padding:14px; }
+.kpi small { color:var(--muted); display:block; margin-bottom:8px; }
+.kpi b { font-size:20px; }
+.controls { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.control { border:1px solid var(--line); border-radius:14px; padding:13px; color:var(--text); text-align:left; min-height:64px; }
+.control small { display:block; margin-top:6px; color:var(--muted); }
+.control.enabled { background:#0b2d22; cursor:pointer; }
+.control.locked { background:#2a1320; color:#f6b7c4; cursor:not-allowed; }
+.alerts { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.alert { border:1px solid var(--line); border-radius:14px; padding:12px; background:#0a1a2f; }
+.alert.ok { border-color:#174c38; }
+.alert.triggered { border-color:var(--bad); background:#2b1119; }
+.alert span { float:right; color:var(--muted); font-size:12px; }
+.alert p { margin:8px 0; color:var(--muted); }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th,td { text-align:left; padding:9px; border-bottom:1px solid var(--line); }
+th { color:var(--muted); font-weight:600; }
+.muted { color:var(--muted); }
+.footer { padding:20px 32px 36px; color:var(--muted); }
+a { color:#9bd1ff; }
+@media(max-width:1100px) { .span-8,.span-6,.span-4 { grid-column:span 12; } .kpis,.controls,.alerts { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+<div><h1>AlSultanBot Operator Control Center</h1><div class="muted">Operator Control Center + Alerts + Runtime Controls Mega-Pack — 0.45.7.18-r22.0</div></div>
+<div class="badge">Paper Runtime Only / No API / No Orders / No Live</div>
+</header>
+<main class="grid">
+<section class="card span-12">
+<div class="kpis">
+<div class="kpi"><small>Decision</small><b>OPERATOR_CONTROL_CENTER_READY_FOR_PRE_API_PRE_LIVE_SAFETY_ARCHITECTURE_REVIEW</b></div>
+<div class="kpi"><small>Lifecycle Trades</small><b>3</b></div>
+<div class="kpi"><small>Open / Closed</small><b>2 / 1</b></div>
+<div class="kpi"><small>Alerts Triggered</small><b>0</b></div>
+</div>
+</section>
+<section class="card span-12"><h2>Runtime Controls</h2><div class="controls"><button class='control enabled' >Start Paper Runtime View<small>ENABLED</small></button><button class='control enabled' >Stop Paper Runtime View<small>ENABLED</small></button><button class='control enabled' >Pause Monitoring View<small>ENABLED</small></button><button class='control enabled' >Resume Monitoring View<small>ENABLED</small></button><button class='control enabled' >Reset Local Paper Session View<small>ENABLED</small></button><button class='control enabled' >Export Reports<small>ENABLED</small></button><button class='control enabled' >Refresh Dashboard<small>ENABLED</small></button><button class='control locked' disabled>Connect API Key<small>LOCKED</small></button><button class='control locked' disabled>Enable Private Endpoints<small>LOCKED</small></button><button class='control locked' disabled>Enable Signed Requests<small>LOCKED</small></button><button class='control locked' disabled>Submit Order<small>LOCKED</small></button><button class='control locked' disabled>Enable Live Trading<small>LOCKED</small></button></div></section>
+<section class="card span-12"><h2>Alerts</h2><div class="alerts"><div class='alert ok'><b>DRAWDOWN_MONITOR</b><span>INFO</span><p>Unrealized paper drawdown threshold monitor.</p><small>unrealized_paper_pnl_usd: -0.01802676</small></div><div class='alert ok'><b>WALLET_DRIFT</b><span>CRITICAL</span><p>Wallet drift must remain zero.</p><small>max_wallet_drift_usd: 0.0</small></div><div class='alert ok'><b>PNL_RECONCILIATION</b><span>CRITICAL</span><p>PnL reconciliation must pass.</p><small>pnl_reconciliation_pass_percent: 100.0</small></div><div class='alert ok'><b>LIFECYCLE_INTEGRITY</b><span>CRITICAL</span><p>Lifecycle integrity must pass.</p><small>lifecycle_integrity_pass_percent: 100.0</small></div><div class='alert ok'><b>FALSE_SIGNAL_RATE</b><span>HIGH</span><p>False signal rate warning.</p><small>false_signal_rate_percent: 0.0</small></div><div class='alert ok'><b>REALIZED_PNL_INFO</b><span>INFO</span><p>Realized paper PnL informational alert.</p><small>realized_paper_pnl_usd: 1.691e-05</small></div><div class='alert ok'><b>LIVE_TRADING_LOCK</b><span>CRITICAL</span><p>Live trading remains locked.</p><small>live_trading_enabled: False</small></div></div></section>
+<section class="card span-6"><h2>Open Paper Positions</h2><table><thead><tr><th>position_id</th><th>symbol</th><th>entry_price</th><th>mark_or_close_price</th><th>unrealized_pnl_usd</th></tr></thead><tbody><tr><td>R19-0-POSITION-0002</td><td>BNBUSDT</td><td>721.15</td><td>721.02</td><td>-0.01802676</td></tr><tr><td>R19-0-POSITION-0003</td><td>ETHUSDT</td><td>2022.5</td><td>2022.5</td><td>0.0</td></tr></tbody></table></section>
+<section class="card span-6"><h2>Closed Paper Trades</h2><table><thead><tr><th>position_id</th><th>symbol</th><th>entry_price</th><th>mark_or_close_price</th><th>realized_pnl_usd</th><th>exit_reason</th></tr></thead><tbody><tr><td>R19-0-POSITION-0001</td><td>BTCUSDT</td><td>73926.1</td><td>73926.11</td><td>1.691e-05</td><td>TIME_EXIT_SIMULATED_REVIEW</td></tr></tbody></table></section>
+<section class="card span-8"><h2>Performance Metrics</h2><table><thead><tr><th>metric_name</th><th>metric_value</th><th>metric_passed</th></tr></thead><tbody><tr><td>closed_trade_count</td><td>1</td><td>True</td></tr><tr><td>open_trade_count</td><td>2</td><td>True</td></tr><tr><td>win_rate_percent</td><td>100.0</td><td>True</td></tr><tr><td>profit_factor</td><td>999.0</td><td>True</td></tr><tr><td>total_realized_pnl_usd</td><td>1.691e-05</td><td>True</td></tr><tr><td>total_unrealized_pnl_usd</td><td>-0.01802676</td><td>True</td></tr><tr><td>total_paper_notional_usd</td><td>325.0</td><td>True</td></tr><tr><td>false_signal_rate_percent</td><td>0.0</td><td>True</td></tr></tbody></table></section>
+<section class="card span-4"><h2>Exports</h2>
+<p><a href="operator_control_center_report.json">Operator Report JSON</a></p>
+<p><a href="operator_controls.csv">Controls CSV</a></p>
+<p><a href="operator_alerts.csv">Alerts CSV</a></p>
+<p><a href="operator_runtime_logs.csv">Runtime Logs CSV</a></p>
+</section>
+</main>
+<div class="footer">All unsafe controls are locked. This dashboard is read-only and local-project scoped.</div>
+</body>
+</html>

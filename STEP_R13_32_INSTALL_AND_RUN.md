@@ -1,0 +1,44 @@
+# Step r13.32 — Install and Run
+
+```powershell
+python tools\audit_step_r13_32_lifecycle_shadow_evaluation.py
+python -m unittest tests.test_exit_repair_paper_lifecycle_shadow_evaluation_mega_pack -v
+python -u -m research.exit_repair_paper_lifecycle_shadow_evaluation_mega_pack --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+exit_repair_paper_lifecycle_shadow_evaluation_status=EXIT_REPAIR_PAPER_LIFECYCLE_SHADOW_EVALUATION_MEGA_PACK_COMPLETED
+exit_repair_paper_lifecycle_shadow_evaluation_decision=EXIT_REPAIR_PAPER_LIFECYCLE_SHADOW_EVALUATION_READY_FOR_CONTROLLED_PAPER_MODE_READINESS_REVIEW
+version=0.45.6.82-r13.32
+target_candidate_id=COMBINED_BALANCED_BREATHING_ROOM
+lifecycle_shadow_record_count>=100
+observation_source_match_percent=100.0
+repaired_shadow_total_net_pnl_usd>0
+repaired_shadow_average_bps>0
+shadow_delta_total_net_pnl_usd>0
+shadow_delta_average_bps>0
+positive_delta_share_percent>=55.0
+false_improvement_percent<=30.0
+readonly_guard_pass_percent=100.0
+no_influence_guard_pass_percent=100.0
+shadow_evaluation_influence_allowed=False
+bridge_influence_allowed=False
+observation_influence_allowed=False
+virtual_trader_decision_override_allowed=False
+orchestrator_influence_allowed=False
+risk_engine_influence_allowed=False
+paper_close_order_created=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_controlled_paper_mode_readiness_review_allowed=True
+next_runtime_exit_logic_change_allowed=False
+next_paper_close_order_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

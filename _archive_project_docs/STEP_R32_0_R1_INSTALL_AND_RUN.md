@@ -1,0 +1,48 @@
+# Mega Step r32.0 r1 — Install and Run
+
+```powershell
+python tools\audit_step_r32_0_r1_window_failure_repair_review.py
+python -m unittest tests.test_long_observation_stability_attribution_window_failure_repair_review -v
+python -u -m data.long_observation_stability_attribution_window_failure_repair_review --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Official approval requires:
+
+```text
+network_used=True
+public_network_requests_executed=True
+public_data_source=BINANCE_PUBLIC_KLINES
+repair_candidate_activation_allowed=False
+default_policy_change_applied=False
+runtime_policy_change_applied=False
+```
+
+Expected:
+
+```text
+repair_review_status=LONG_OBSERVATION_STABILITY_ATTRIBUTION_WINDOW_FAILURE_REPAIR_REVIEW_COMPLETED
+repair_review_decision=WINDOW_FAILURE_ATTRIBUTION_REPAIR_CANDIDATE_READY_FOR_LIVE_PUBLIC_RERUN_NO_ACTIVATION
+version=0.45.7.30-r32.0-r1
+source_r32_decision=LONGER_LIVE_PUBLIC_PAPER_RUNTIME_OBSERVATION_ROLLBACK_REQUIRED_NO_ACTIVATION
+network_used=True
+public_network_requests_executed=True
+public_data_source=BINANCE_PUBLIC_KLINES
+window_attribution_count>=8
+failed_window_count>0
+repair_candidate_count>=3
+repair_candidate_activation_allowed=False
+default_policy_change_applied=False
+runtime_policy_change_applied=False
+repair_review_passed=True
+critical_gate_fail_count=0
+high_gate_fail_count=0
+real_credentials_loaded=False
+api_key_input_allowed=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+real_order_submitted=False
+live_trading_enabled=False
+blocker_summary=[]
+```

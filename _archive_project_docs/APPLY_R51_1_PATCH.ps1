@@ -1,0 +1,5 @@
+Write-Host "Apply this patch by copying the included research, data, tests, tools, and docs folders into the project root."
+Write-Host "Then run:"
+Write-Host "python tools/audit_r51_1_edge_evidence_post_replay_triage.py"
+Write-Host "python -m unittest tests.test_edge_evidence_post_replay_triage_r51_1"
+Write-Host "python -u -m data.edge_evidence_post_replay_triage_r51_1 --overwrite-output --progress"

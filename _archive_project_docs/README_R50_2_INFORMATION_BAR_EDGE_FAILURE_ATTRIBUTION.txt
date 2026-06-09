@@ -1,0 +1,24 @@
+r50.2 — Information-Bar Edge Failure Attribution + Directional Signal Diagnostics
+
+Copy files into project root, then run:
+
+cd C:\Users\Razer\Desktop\AlSultanBot_CleanFull_Rebuild_v0_45_4_2
+
+python -m unittest tests.test_information_bar_edge_failure_attribution_r50_2
+python tools\audit_r50_2_information_bar_edge_failure_attribution.py
+python -u -m data.information_bar_edge_failure_attribution_r50_2 --overwrite-output --progress
+
+Then inspect:
+
+Get-Content memory\information_bar_edge_failure_attribution_r50_2\r50_2_information_bar_edge_failure_attribution_report.json
+Get-Content memory\information_bar_edge_failure_attribution_r50_2\r50_2_console_diagnostic_summary.txt
+Get-Content memory\information_bar_edge_failure_attribution_r50_2\r50_2_candidate_failure_attribution.csv
+Get-Content memory\information_bar_edge_failure_attribution_r50_2\r50_2_directional_signal_diagnostics.csv
+Get-Content memory\information_bar_edge_failure_attribution_r50_2\r50_2_alpha_gate_failure_breakdown.csv
+Get-Content memory\information_bar_edge_failure_attribution_r50_2\r50_2_horizon_diagnostic.csv
+Get-Content memory\information_bar_edge_failure_attribution_r50_2\r50_2_regime_breakdown.csv
+Get-Content memory\information_bar_edge_failure_attribution_r50_2\r50_2_adverse_selection_postmortem.csv
+Get-Content memory\information_bar_edge_failure_attribution_r50_2\r50_2_source_status.csv
+Get-Content memory\information_bar_edge_failure_attribution_r50_2\r50_2_integrity_audit.csv
+
+This step is diagnostic only. It does not redesign, tune, create orders, start paper trading, or publish runtime parameters.

@@ -1,0 +1,37 @@
+# Mega Step r21.0 — Install and Run
+
+```powershell
+python tools\audit_step_r21_0_full_paper_runtime_performance.py
+python -m unittest tests.test_full_paper_trading_runtime_observation_performance_validation_mega_pack -v
+python -u -m data.full_paper_trading_runtime_observation_performance_validation_mega_pack --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+full_paper_runtime_status=FULL_PAPER_TRADING_RUNTIME_OBSERVATION_PERFORMANCE_VALIDATION_MEGA_PACK_COMPLETED
+full_paper_runtime_decision=FULL_PAPER_TRADING_RUNTIME_READY_FOR_OPERATOR_CONTROL_CENTER_ALERTS_REVIEW
+version=0.45.7.17-r21.0
+lifecycle_trade_count>=1
+closed_paper_trade_count>=1
+lifecycle_integrity_pass_percent=100.0
+pnl_reconciliation_pass_percent=100.0
+wallet_drift_pass_percent=100.0
+order_request_count=0
+real_order_submitted_count=0
+full_paper_runtime_passed=True
+api_key_required=False
+api_key_input_allowed=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+external_submit_allowed=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+next_operator_control_center_alerts_mega_pack_allowed=True
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

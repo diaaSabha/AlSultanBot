@@ -1,0 +1,63 @@
+{
+  "version": "0.45.4.2",
+  "step": "CleanFull v0.45.4.2 Market State Labeler Validation + State Transition Diagnostics / Real Data Only / No Runtime",
+  "source_adaptive_market_intelligence_directory": "memory/adaptive_market_intelligence_mega_step/LOCAL-CLEANFULL-4540-ADAPTIVE-MARKET-INTELLIGENCE-MEGA-STEP",
+  "source_explainability_directory_optional": "memory/adaptive_market_intelligence_report_reader/LOCAL-CLEANFULL-4541-ADAPTIVE-MARKET-INTELLIGENCE-REPORT-READER",
+  "required_source_files": [
+    "adaptive_market_intelligence_report.json",
+    "canonical_dataset_manifest.csv",
+    "market_state_timeseries.csv",
+    "strategy_regime_performance_matrix.csv",
+    "adaptive_selector_decisions.csv",
+    "online_strategy_health_monitor.csv",
+    "risk_leverage_governor_review.csv",
+    "recalibration_loop_plan.csv"
+  ],
+  "validation_policy": {
+    "minimum_market_state_observations": 1000,
+    "minimum_state_count": 4,
+    "maximum_single_state_share_percent": 75.0,
+    "maximum_low_edge_share_percent_review": 70.0,
+    "minimum_transition_count": 25,
+    "minimum_median_state_run_length": 1.0,
+    "maximum_transition_flip_rate_percent": 35.0,
+    "required_states": [
+      "BREAKOUT_EXPANSION",
+      "LOW_EDGE_NO_TRADE",
+      "RANGE_MEAN_REVERSION",
+      "RISK_OFF_SELL_PRESSURE",
+      "TRENDING_UP_ROTATION"
+    ],
+    "allowed_cell_alignment_required": true,
+    "defensive_states": [
+      "LOW_EDGE_NO_TRADE",
+      "RISK_OFF_SELL_PRESSURE",
+      "VOLATILITY_CHAOS"
+    ],
+    "constructive_states": [
+      "BREAKOUT_EXPANSION",
+      "RANGE_MEAN_REVERSION",
+      "TRENDING_UP_ROTATION"
+    ]
+  },
+  "output_files": [
+    "market_state_labeler_validation_report.json",
+    "market_state_distribution_validation.csv",
+    "market_state_transition_matrix.csv",
+    "market_state_run_length_summary.csv",
+    "market_state_allowed_cell_alignment.csv",
+    "market_state_transition_diagnostics.csv",
+    "market_state_timeseries_enriched.csv"
+  ],
+  "governance": {
+    "api_key_required": false,
+    "private_endpoint_used": false,
+    "signed_request_used": false,
+    "network_used": false,
+    "strategy_runtime_enabled": false,
+    "paper_trading_enabled": false,
+    "real_order_request_created": false,
+    "live_trading_enabled": false,
+    "risk_engine_final_authority": true
+  }
+}

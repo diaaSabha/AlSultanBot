@@ -1,0 +1,41 @@
+# Mega Step r39.0 — Install and Run
+
+```powershell
+python tools\audit_step_r39_0_read_only_private_regime_rso.py
+python -m unittest tests.test_read_only_private_architecture_regime_rso_pipeline_order_audit -v
+python -u -m data.read_only_private_architecture_regime_rso_pipeline_order_audit --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected approval:
+
+```text
+r39_status=READ_ONLY_PRIVATE_ARCHITECTURE_REGIME_RSO_PIPELINE_ORDER_AUDIT_COMPLETED
+r39_decision=READ_ONLY_PRIVATE_ARCHITECTURE_REGIME_RSO_PIPELINE_ORDER_AUDIT_READY_FOR_DESIGN_REVIEW_NO_RUNTIME_ACTIVATION
+version=0.45.7.37-r39.0
+source_r38_decision=PRE_PRIVATE_PRE_LIVE_READINESS_AUDIT_READY_FOR_READ_ONLY_PRIVATE_ARCHITECTURE_REVIEW_NO_ACTIVATION
+source_r38_passed=True
+architecture_contract_fail_count=0
+regime_attribution_count>=1
+failed_regime_count>=0
+rso_pipeline_artifact_count>=9
+artifact_dependency_manifest_created=True
+readiness_gate_fail_count=0
+architecture_review_only=True
+design_review_only=True
+real_credentials_loaded=False
+api_key_input_allowed=False
+private_endpoint_used=False
+signed_request_used=False
+order_endpoint_used=False
+real_order_submitted=False
+live_trading_enabled=False
+r39_passed=True
+critical_gate_fail_count=0
+high_gate_fail_count=0
+next_read_only_private_design_review_allowed=True
+next_private_runtime_activation_allowed=False
+next_real_order_allowed=False
+next_live_trading_allowed=False
+blocker_summary=[]
+```

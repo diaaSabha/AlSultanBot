@@ -1,0 +1,77 @@
+{
+  "version": "0.45.4.2",
+  "step": "CleanFull v0.45.4.2 Context Filter Calibration / Threshold Sweep / No Strategy Runtime",
+  "mode": "CONTEXT_FILTER_CALIBRATION_THRESHOLD_SWEEP_DIAGNOSTIC_ONLY",
+  "source_policy": {
+    "source_filtered_events_path": "memory/contextual_trigger_filter_smoke/LOCAL-CLEANFULL-4535-CONTEXTUAL-TRIGGER-FILTER/contextual_trigger_filtered_events.csv",
+    "source_expectancy_report_path": "memory/context_expectancy_review/LOCAL-CLEANFULL-4536-CONTEXT-EXPECTANCY-REVIEW/context_expectancy_review_report.json",
+    "minimum_source_filtered_events": 1000,
+    "minimum_candidate_events": 25,
+    "minimum_context_family_count": 3
+  },
+  "calibration_policy": {
+    "max_events_smoke": 0,
+    "round_trip_cost_bps": 20.0,
+    "required_net_bps": 25.0,
+    "primary_metric": "expectancy_over_drawdown",
+    "minimum_events_per_candidate": 50,
+    "minimum_positive_expectancy_usd": 0.0,
+    "minimum_profit_factor": 1.0,
+    "minimum_positive_share_lift_percent": 0.0,
+    "minimum_expectancy_lift_usd": 0.0,
+    "top_candidates_per_family": 10,
+    "baseline_bucket": "ALL_EVENTS",
+    "candidate_grid": {
+      "WICK_LIQUIDITY_SWEEP": {
+        "wick_min_ratio": [0.45, 0.55, 0.65, 0.75],
+        "require_sweep_recovery": [true]
+      },
+      "BREAKOUT_VOLUME_CONFIRMATION": {
+        "breakout_min_volume_ratio": [1.25, 1.50, 1.75, 2.00, 2.50],
+        "require_breakout": [true]
+      },
+      "COMPRESSION_BREAKOUT_SETUP": {
+        "compression_max_range_percent": [0.80, 1.00, 1.25, 1.50, 1.80],
+        "compression_max_atr_ratio": [0.55, 0.65, 0.75, 0.82, 0.95]
+      },
+      "CROSS_SECTIONAL_TOP_GAINER": {
+        "cross_sectional_z_threshold": [1.50, 1.75, 2.00, 2.25, 2.50, 3.00]
+      },
+      "RANGE_MEAN_REVERSION_CONTEXT": {
+        "range_max_directional_efficiency": [0.20, 0.30, 0.42],
+        "range_max_width_percent": [2.50, 3.50, 4.50],
+        "range_edge_zone": [0.15, 0.22, 0.30]
+      }
+    }
+  },
+  "output_policy": {
+    "memory_report_directory": "memory/context_filter_calibration_threshold_sweep",
+    "run_id": "LOCAL-CLEANFULL-4539-CONTEXT-FILTER-CALIBRATION",
+    "report_filename": "context_filter_calibration_report.json",
+    "candidate_sweep_filename": "context_filter_calibration_candidate_sweep.csv",
+    "best_candidates_filename": "context_filter_calibration_best_candidates.csv",
+    "family_decision_filename": "context_filter_calibration_family_decision_map.csv",
+    "retained_events_filename": "context_filter_calibration_retained_events.csv"
+  },
+  "governance": {
+    "runtime_enabled": false,
+    "strategy_runtime_enabled": false,
+    "backtest_engine_enabled": false,
+    "network_used": false,
+    "public_network_requests_executed": false,
+    "api_key_required": false,
+    "private_endpoints_allowed": false,
+    "signed_requests_allowed": false,
+    "real_order_request_created": false,
+    "real_order_submitted": false,
+    "paper_order_request_created": false,
+    "paper_order_fill_created": false,
+    "live_trading_enabled": false,
+    "ml_introduced": false,
+    "ev_introduced": false,
+    "kelly_introduced": false,
+    "leverage_execution_introduced": false,
+    "strategy_router_activated": false,
+    "orchestrator_bridge_created": false
+  }
+}

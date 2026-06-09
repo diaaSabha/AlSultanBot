@@ -1,0 +1,39 @@
+# Step r13.24-r1 — Install and Run
+
+```powershell
+python tools\audit_step_r13_24_mega_paperbroker_shadow_dry_run.py
+python -m unittest tests.test_paperbroker_shadow_dry_run_readback_reconciliation_mega -v
+python -u -m research.paperbroker_shadow_dry_run_readback_reconciliation_mega --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+paperbroker_shadow_dry_run_readback_reconciliation_mega_status=PAPERBROKER_SHADOW_DRY_RUN_READBACK_RECONCILIATION_MEGA_COMPLETED
+paperbroker_shadow_dry_run_readback_reconciliation_mega_decision=PAPERBROKER_SHADOW_DRY_RUN_READBACK_RECONCILIATION_MEGA_READY_FOR_CONTROLLED_PAPERBROKER_SHADOW_OBSERVATION_NO_ORDERS
+source_lifecycle_record_count=2000
+shadow_dry_record_count=500
+shadow_dry_selection_mode=BALANCED_SYMBOL_TIMEFRAME_STATE_ROUND_ROBIN
+candidate_symbol_count>=6
+candidate_timeframe_count>=3
+candidate_state_count>=3
+readback_match_percent=100.0
+reconciliation_diff_count=0
+order_violation_count=0
+paperbroker_shadow_dry_records_created=True
+paperbroker_shadow_execution_enabled=False
+paper_execution_enabled=False
+paper_order_request_created=False
+paper_order_fill_created=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_controlled_paperbroker_shadow_observation_no_orders_allowed=True
+next_paperbroker_shadow_execution_allowed=False
+next_paper_order_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

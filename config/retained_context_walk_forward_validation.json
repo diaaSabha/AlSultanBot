@@ -1,0 +1,63 @@
+{
+  "version": "0.45.4.2",
+  "step": "CleanFull v0.45.4.2 Non-Overlapping Walk-Forward Validation / Retained Context Only",
+  "source_policy": {
+    "source_prep_directory": "memory/walk_forward_prep_review/LOCAL-CLEANFULL-4538-WALK-FORWARD-PREP-REVIEW",
+    "source_prep_report_filename": "walk_forward_prep_review_report.json",
+    "source_candidate_config_filename": "walk_forward_candidate_config.json",
+    "source_calibration_directory": "memory/context_filter_calibration_threshold_sweep/LOCAL-CLEANFULL-4537-CONTEXT-FILTER-CALIBRATION",
+    "source_retained_events_filename": "context_filter_calibration_retained_events.csv",
+    "required_prep_status": "WALK_FORWARD_PREP_REVIEW_COMPLETED",
+    "required_prep_decision": "WALK_FORWARD_PREP_REVIEW_READY_FOR_RETAINED_CONTEXT_WALK_FORWARD",
+    "required_best_context_family": "BREAKOUT_VOLUME_CONFIRMATION",
+    "minimum_retained_event_count": 250
+  },
+  "walk_forward_policy": {
+    "window_days": 30,
+    "step_days": 30,
+    "minimum_window_count": 6,
+    "minimum_events_per_active_window": 10,
+    "minimum_passing_window_percent": 35.0,
+    "minimum_median_window_expectancy_usd": 0.0,
+    "minimum_median_window_profit_factor": 1.0,
+    "minimum_positive_label_share_percent": 35.0,
+    "maximum_zero_event_window_percent": 35.0,
+    "use_all_window_denominator": true,
+    "non_overlapping_windows_required": true,
+    "zero_trade_windows_disqualified": true
+  },
+  "output_policy": {
+    "memory_report_directory": "memory/retained_context_walk_forward_validation",
+    "run_id": "LOCAL-CLEANFULL-4539-RETAINED-CONTEXT-WALK-FORWARD",
+    "report_filename": "retained_context_walk_forward_report.json",
+    "window_matrix_filename": "retained_context_walk_forward_window_matrix.csv",
+    "symbol_timeframe_window_filename": "retained_context_walk_forward_symbol_timeframe_matrix.csv"
+  },
+  "governance": {
+    "runtime_enabled": false,
+    "strategy_runtime_enabled": false,
+    "backtest_engine_enabled": false,
+    "heavy_backtest_executed": false,
+    "walk_forward_executed": true,
+    "walk_forward_scope": "RETAINED_CONTEXT_ONLY_EXISTING_LABELS_NO_STRATEGY_RUNTIME",
+    "network_used": false,
+    "public_network_requests_executed": false,
+    "api_key_required": false,
+    "private_endpoints_allowed": false,
+    "signed_requests_allowed": false,
+    "account_route_allowed": false,
+    "execution_route_allowed": false,
+    "withdrawal_route_allowed": false,
+    "real_order_request_created": false,
+    "real_order_submitted": false,
+    "paper_order_request_created": false,
+    "paper_order_fill_created": false,
+    "live_trading_enabled": false,
+    "ml_introduced": false,
+    "ev_introduced": false,
+    "kelly_introduced": false,
+    "leverage_execution_introduced": false,
+    "strategy_router_activated": false,
+    "orchestrator_bridge_created": false
+  }
+}

@@ -1,0 +1,43 @@
+# Step r13.30-r3 — Install and Run
+
+```powershell
+python tools\audit_step_r13_30_r3_exit_repair_simulation.py
+python -m unittest tests.test_exit_logic_repair_candidate_simulation -v
+python -u -m research.exit_logic_repair_candidate_simulation --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+exit_logic_repair_candidate_simulation_status=EXIT_LOGIC_REPAIR_CANDIDATE_SIMULATION_COMPLETED
+exit_logic_repair_candidate_simulation_decision=EXIT_LOGIC_REPAIR_CANDIDATE_SIMULATION_READY_FOR_ROBUSTNESS_PRECHECK_REVIEW
+source_attributed_exit_count>0
+simulation_candidate_count>=5
+simulation_record_count>0
+baseline_net_pnl_usd=<printed>
+baseline_profit_factor=<printed>
+best_candidate_found=True
+best_candidate_id=<printed>
+best_candidate_net_pnl_usd>0
+best_candidate_profit_factor>1.0
+best_candidate_average_net_bps>0
+best_candidate_net_pnl_improvement_usd>0
+positive_candidate_count>0
+recommended_candidate_count>0
+time_decay_candidate_tested=True
+atr_trailing_candidate_tested=True
+hold_veto_noise_filter_tested=True
+combined_balanced_candidate_tested=True
+paper_close_order_created=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_robustness_precheck_review_allowed=True
+next_full_monte_carlo_walk_forward_allowed=False
+next_paper_close_order_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

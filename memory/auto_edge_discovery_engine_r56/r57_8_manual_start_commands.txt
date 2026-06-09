@@ -1,0 +1,14 @@
+# r57.8 created approval and manual-start package only.
+# Do not run a portfolio runner from this step.
+# Next step must remain separate:
+# R57_9_MANUAL_CONTROLLED_PAPER_PORTFOLIO_START_PACKAGE_NO_REAL_ORDERS
+
+# Current approved portfolio:
+# selected_candidate_id=R57_2_LONG_R57_2_MARKET_BREADTH_UPSIDE_Q90
+# selected_mechanism=MARKET_WIDE_UPSIDE_BREADTH
+# short_total_risk_budget_percent=80.0
+# long_hedge_risk_budget_percent=20.0
+# max_paper_capital_usd=10000.0
+# max_paper_positions=3
+
+# Manual start is intentionally not implemented here.

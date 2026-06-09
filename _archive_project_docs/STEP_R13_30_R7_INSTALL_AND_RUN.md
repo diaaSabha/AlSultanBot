@@ -1,0 +1,39 @@
+# Step r13.30-r7 — Install and Run
+
+```powershell
+python tools\audit_step_r13_30_r7_shadow_replay.py
+python -m unittest tests.test_exit_repair_shadow_replay_contract_validation -v
+python -u -m research.exit_repair_shadow_replay_contract_validation --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected:
+
+```text
+exit_repair_shadow_replay_contract_validation_status=EXIT_REPAIR_SHADOW_REPLAY_CONTRACT_VALIDATION_COMPLETED
+exit_repair_shadow_replay_contract_validation_decision=EXIT_REPAIR_SHADOW_REPLAY_CONTRACT_VALIDATION_READY_FOR_VIRTUAL_TRADER_READONLY_BRIDGE_REVIEW
+version=0.45.6.79-r13.30-r7-r1
+target_candidate_id=COMBINED_BALANCED_BREATHING_ROOM
+source_freeze_decision=EXIT_REPAIR_CONTRACT_FREEZE_READY_FOR_SHADOW_REPLAY_CONTRACT_VALIDATION
+shadow_replay_record_count=120
+shadow_replay_match_percent=100.0
+shadow_replay_max_pnl_diff_usd=0.0
+shadow_replay_max_bps_diff=0.0
+shadow_replay_net_pnl_usd=<matches source>
+shadow_replay_profit_factor=<matches source>
+shadow_replay_average_net_bps=<matches source>
+replay_net_pnl_reconciliation_passed=True
+replay_profit_factor_reconciliation_passed=True
+replay_average_bps_reconciliation_passed=True
+paper_close_order_created=False
+real_order_request_created=False
+real_order_submitted=False
+live_trading_enabled=False
+runtime_publish_allowed=False
+config_write_allowed=False
+next_virtual_trader_readonly_bridge_review_allowed=True
+next_runtime_exit_logic_change_allowed=False
+next_paper_close_order_allowed=False
+next_real_order_allowed=False
+blocker_summary=[]
+```

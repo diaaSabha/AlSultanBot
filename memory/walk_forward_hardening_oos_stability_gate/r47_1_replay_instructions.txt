@@ -1,0 +1,8 @@
+Mega Step r47.1 — Walk-Forward Hardening + OOS Stability Gate
+Run commands:
+python tools/audit_r47_1_walk_forward_hardening_oos_stability_gate.py
+python -m unittest tests.test_walk_forward_hardening_oos_stability_gate
+python -u -m data.walk_forward_hardening_oos_stability_gate --overwrite-output --progress
+python -m unittest discover -s tests
+
+This step is review-only. Do not activate runtime, risk increase, capital changes, Kelly, orders, or live trading.

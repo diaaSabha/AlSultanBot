@@ -1,0 +1,28 @@
+# Step r13.16-r3 — Install and Run
+
+```powershell
+python tools\audit_step_r13_16_r3_large_sample_diversification.py
+python -m unittest tests.test_large_sample_diversification_sensitivity_rerun -v
+python -u -m research.large_sample_diversification_sensitivity_rerun --overwrite --progress
+python -m unittest discover -s tests
+```
+
+Expected likely result based on r13.16-r2:
+
+```text
+large_sample_diversification_sensitivity_status=LARGE_SAMPLE_DIVERSIFICATION_SENSITIVITY_RERUN_COMPLETED
+large_sample_record_count=50000
+large_sample_candidate_count=645
+candidate_state_count=3
+candidate_symbol_count=8
+candidate_timeframe_count=3
+state_diversification_passed=True
+symbol_diversification_passed=False
+timeframe_diversification_passed=False
+large_sample_diversification_sensitivity_decision=LARGE_SAMPLE_DIVERSIFICATION_SENSITIVITY_READY_FOR_SYMBOL_TIMEFRAME_DIVERSIFICATION_REPAIR
+next_symbol_timeframe_diversification_repair_required=True
+next_paperbroker_shadow_review_allowed=False
+runtime_publish_allowed=False
+config_write_allowed=False
+blocker_summary=[]
+```
